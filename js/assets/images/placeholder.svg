@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCFBFA"/>
+      <stop offset="100%" stop-color="#F8EDEF"/>
+    </linearGradient>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#bgGrad)"/>
+  <g transform="translate(250, 230)">
+    <!-- Petals -->
+    <path d="M 0 -80 C -30 -40 -30 0 0 0 C 30 0 30 -40 0 -80" fill="#D9A7B5" opacity="0.85"/>
+    <path d="M 0 80 C -30 40 -30 0 0 0 C 30 0 30 40 0 80" fill="#D9A7B5" opacity="0.85"/>
+    <path d="M -80 0 C -40 -30 0 -30 0 0 C 0 30 -40 30 -80 0" fill="#D9A7B5" opacity="0.85"/>
+    <path d="M 80 0 C 40 -30 0 -30 0 0 C 0 30 40 30 80 0" fill="#D9A7B5" opacity="0.85"/>
+    <path d="M -56 -56 C -45 -15 0 0 0 0 C 0 0 -15 -45 -56 -56" fill="#A8B6A0" opacity="0.9"/>
+    <path d="M 56 56 C 45 15 0 0 0 0 C 0 0 15 45 56 56" fill="#A8B6A0" opacity="0.9"/>
+    <path d="M 56 -56 C 15 -45 0 0 0 0 C 0 0 45 -15 56 -56" fill="#A8B6A0" opacity="0.9"/>
+    <path d="M -56 56 C -15 45 0 0 0 0 C 0 0 -45 15 -56 56" fill="#A8B6A0" opacity="0.9"/>
+    <!-- Flower Center -->
+    <circle cx="0" cy="0" r="18" fill="#454044"/>
+    <circle cx="0" cy="0" r="14" fill="#F8EDEF"/>
+  </g>
+  <text x="250" y="340" font-family="'Playfair Display', Georgia, serif" font-size="28" font-weight="700" letter-spacing="8" fill="#454044" text-anchor="middle">FLORE</text>
+  <text x="250" y="370" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" letter-spacing="4" fill="#D9A7B5" text-anchor="middle">FRESH FLOWER MARKET</text>
+</svg>
