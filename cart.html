@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang Belanja - FLORE Florist & Home Decor</title>
+  <meta name="description" content="Keranjang belanja pesanan bunga segar, buket kustom, vas, dan aksesoris di FLORE Sukoharjo & Solo.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .cart-table-wrapper {
+      background-color: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cart-table th {
+      text-align: left;
+      padding: 1rem 0.8rem;
+      border-bottom: 2px solid var(--border-light);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-charcoal-muted);
+    }
+    .cart-table td {
+      padding: 1.2rem 0.8rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: middle;
+    }
+    .cart-product-cell {
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+    }
+    .cart-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-md);
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border-light);
+    }
+    .cart-product-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--color-charcoal);
+      line-height: 1.3;
+      margin-bottom: 0.3rem;
+    }
+    .cart-var-tags {
+      font-size: 0.78rem;
+      color: var(--color-dusty-rose-dark);
+      line-height: 1.45;
+    }
+    .cart-remove-btn {
+      color: var(--color-charcoal-muted);
+      font-size: 1.25rem;
+      transition: color var(--transition-fast);
+      padding: 0.4rem;
+    }
+    .cart-remove-btn:hover {
+      color: var(--color-danger);
+    }
+    /* Summary Card */
+    .cart-summary-box {
+      background-color: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-medium);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 100px;
+    }
+    .cart-summary-title {
+      font-size: 1.35rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    .summary-row.total-row {
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 2px solid var(--border-light);
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .summary-row.total-row strong {
+      font-family: var(--font-serif);
+      color: var(--color-charcoal);
+    }
+    .promo-input-group {
+      display: flex;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-left">
+        <span class="topbar-badge">Solo Raya & Sukoharjo</span>
+        <span>Pengiriman Bunga Segar Berpendingin Khusus | Siap Kirim Hari Ini</span>
+      </div>
+      <div class="topbar-right">
+        <a href="https://wa.me/6287733956596" class="topbar-link" target="_blank" rel="noopener">
+          <i class="ri-whatsapp-line"></i> Order via WhatsApp: 0877-3395-6596
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <button type="button" class="mobile-menu-toggle" aria-label="Buka Menu Navigasi">
+          <i class="ri-menu-line"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo">
+          <span class="brand-name">FLORE</span>
+          <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop / All Products</a></li>
+          <li><a href="bouquets.html" class="nav-link">Bouquets</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="journal.html" class="nav-link">Journal</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="header-action-btn header-search-trigger" aria-label="Cari Bunga">
+            <i class="ri-search-line"></i>
+          </button>
+          <button type="button" class="header-action-btn header-wishlist-trigger" aria-label="Wishlist Favorit">
+            <i class="ri-heart-line"></i>
+            <span class="badge-count wishlist-count-badge hidden">0</span>
+          </button>
+          <a href="cart.html" class="header-action-btn" aria-label="Keranjang Belanja">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="badge-count cart-count-badge hidden">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-backdrop">
+    <div class="mobile-nav-drawer">
+      <div class="mobile-nav-header">
+        <div>
+          <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
+          <div style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</div>
+        </div>
+        <button type="button" class="mobile-nav-close" aria-label="Tutup Menu">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html" class="mobile-nav-link">Home <i class="ri-arrow-right-s-line"></i></a>
+        <a href="shop.html" class="mobile-nav-link">Shop / All Products <i class="ri-arrow-right-s-line"></i></a>
+        <a href="bouquets.html" class="mobile-nav-link">Ready Bouquets <i class="ri-arrow-right-s-line"></i></a>
+        <a href="about.html" class="mobile-nav-link">About FLORE <i class="ri-arrow-right-s-line"></i></a>
+        <a href="journal.html" class="mobile-nav-link">Floral Journal & Tips <i class="ri-arrow-right-s-line"></i></a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Lokasi <i class="ri-arrow-right-s-line"></i></a>
+        <a href="cart.html" class="mobile-nav-link active" style="margin-top: 1rem; background-color: var(--color-soft-blush);">
+          <span><i class="ri-shopping-bag-line" style="margin-right: 6px;"></i> Keranjang Belanja</span>
+          <span class="badge-count cart-count-badge" style="position: static;">0</span>
+        </a>
+      </div>
+      <div class="mobile-nav-footer">
+        <div class="mobile-nav-contact">
+          <strong>FLORE Studio Sukoharjo</strong><br>
+          Jl. Jend. Sudirman No. 88, Jombor, Sukoharjo.<br>
+          <span style="font-size: 0.8rem; color: var(--color-charcoal-muted);">Buka Setiap Hari: 08.00 - 20.00 WIB</span>
+        </div>
+        <a href="https://wa.me/6287733956596" target="_blank" class="btn btn-whatsapp btn-sm btn-block">
+          <i class="ri-whatsapp-line"></i> Chat WhatsApp Florist
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop">
+    <div class="search-modal-box">
+      <div class="search-input-header">
+        <i class="ri-search-line"></i>
+        <input type="text" class="search-live-input" placeholder="Cari mawar, buket wisuda, lily, vas kaca..." autocomplete="off">
+        <button type="button" class="search-modal-close-btn" aria-label="Tutup Pencarian"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="search-results-container">
+        <p class="text-center text-muted" style="padding: 2rem 0;">Ketik nama bunga atau kata kunci untuk mulai mencari...</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container">
+        <span class="section-subtitle">Daftar Belanja Anda</span>
+        <h1 class="page-title">Shopping Cart</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <span>Keranjang Belanja</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOPPING CART CONTENT -->
+    <section class="section">
+      <div class="container">
+        <!-- Main Cart Container (filled or empty state) -->
+        <div id="cart-content-wrapper">
+          <div class="cart-layout">
+            <!-- Left: Table of Items -->
+            <div class="cart-items-column">
+              <div class="cart-table-wrapper">
+                <table class="cart-table">
+                  <thead>
+                    <tr>
+                      <th style="width: 45%;">Produk</th>
+                      <th>Harga</th>
+                      <th>Jumlah</th>
+                      <th>Subtotal</th>
+                      <th style="width: 5%;"></th>
+                    </tr>
+                  </thead>
+                  <tbody id="cart-table-tbody">
+                    <!-- Dynamically populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                <a href="shop.html" class="btn btn-outline">
+                  <i class="ri-arrow-left-line"></i> Lanjut Belanja Bunga
+                </a>
+                <button type="button" id="btn-clear-cart" class="btn btn-outline" style="color: var(--color-danger); border-color: #F0C9CE;">
+                  <i class="ri-delete-bin-line"></i> Kosongkan Keranjang
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Order Summary Sidebar -->
+            <div class="cart-summary-column">
+              <div class="cart-summary-box">
+                <h3 class="cart-summary-title">Ringkasan Pesanan</h3>
+
+                <div class="summary-row">
+                  <span>Subtotal Produk (<span id="cart-total-qty">0</span> item)</span>
+                  <strong id="cart-subtotal-display">Rp 0</strong>
+                </div>
+
+                <div class="summary-row">
+                  <span>Metode Pengiriman</span>
+                  <span style="font-size: 0.85rem; color: var(--color-charcoal-muted);">Dipilih saat checkout</span>
+                </div>
+
+                <!-- Promo Voucher Simulator -->
+                <div style="margin: 1.2rem 0; padding: 1rem; background-color: var(--color-soft-blush); border-radius: var(--radius-sm); border: 1px dashed var(--color-dusty-rose);">
+                  <div style="font-size: 0.82rem; font-weight: 600; color: var(--color-dusty-rose-dark); margin-bottom: 0.4rem;">
+                    <i class="ri-coupon-2-line"></i> Punya Kode Promo?
+                  </div>
+                  <div class="promo-input-group">
+                    <input type="text" id="promo-code-input" class="form-control" placeholder="Contoh: FLOREBLOOM" style="padding: 0.5rem 0.8rem; font-size: 0.85rem; text-transform: uppercase;">
+                    <button type="button" id="btn-apply-promo" class="btn btn-primary btn-sm">Gunakan</button>
+                  </div>
+                  <div id="promo-status-msg" style="font-size: 0.75rem; color: var(--color-sage-green-dark); font-weight: 600; display: none;">
+                    <i class="ri-checkbox-circle-fill"></i> Bonus Free Flower Food & Kartu Foil aktif!
+                  </div>
+                </div>
+
+                <div class="summary-row total-row">
+                  <span>Total Sementara</span>
+                  <strong id="cart-grandtotal-display" style="font-size: 1.5rem; color: var(--color-charcoal);">Rp 0</strong>
+                </div>
+
+                <a href="checkout.html" class="btn btn-primary btn-lg btn-block" style="margin-top: 1.8rem;">
+                  <span>Lanjutkan ke Checkout</span>
+                  <i class="ri-arrow-right-line"></i>
+                </a>
+
+                <div style="text-align: center; margin-top: 1.2rem; font-size: 0.8rem; color: var(--color-charcoal-muted); line-height: 1.5;">
+                  <i class="ri-lock-line"></i> Checkout aman & nyaman langsung via WhatsApp Admin FLORE
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Empty State Container -->
+        <div id="cart-empty-state" class="empty-state" style="display: none;">
+          <div class="empty-state-icon"><i class="ri-shopping-cart-line"></i></div>
+          <h3>Keranjang Belanja Anda Kosong</h3>
+          <p>Belum ada bunga atau buket yang dipilih. Mari jelajahi keindahan koleksi bunga segar dan perlengkapan dekorasi kami.</p>
+          <a href="shop.html" class="btn btn-primary btn-lg">
+            <i class="ri-store-2-line"></i> Mulai Belanja Sekarang
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">FLORE</span>
+          <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: var(--color-dusty-rose); text-transform: uppercase; margin-top: 2px;">Fresh Flower Market & Home Decor</div>
+          <p class="footer-description">
+            "A Little Bloom, A Lot of Beauty." Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah untuk wilayah Sukoharjo, Solo, dan sekitarnya.
+          </p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="TikTok"><i class="ri-tiktok-line"></i></a>
+            <a href="https://wa.me/6287733956596" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+            <a href="mailto:halo@floreflorist.com" class="footer-social-btn" aria-label="Email"><i class="ri-mail-line"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigasi Utama</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="shop.html" class="footer-link">Shop / All Products</a></li>
+            <li><a href="bouquets.html" class="footer-link">Ready Bouquets</a></li>
+            <li><a href="custom-bouquet.html" class="footer-link">Custom Bouquet Studio</a></li>
+            <li><a href="about.html" class="footer-link">About FLORE</a></li>
+            <li><a href="journal.html" class="footer-link">Floral Journal</a></li>
+            <li><a href="contact.html" class="footer-link">Contact & Lokasi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Koleksi Bunga</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=fresh-flowers" class="footer-link">Fresh Cut Flowers</a></li>
+            <li><a href="shop.html?category=leaves-greenery" class="footer-link">Foliage & Greenery</a></li>
+            <li><a href="shop.html?category=bouquets" class="footer-link">Buket Hadiah & Wisuda</a></li>
+            <li><a href="shop.html?category=vases-pots" class="footer-link">Vas Kaca & Keramik</a></li>
+            <li><a href="shop.html?category=accessories" class="footer-link">Flower Food & Gunting</a></li>
+            <li><a href="cart.html" class="footer-link">Keranjang Belanja</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Studio & Layanan</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <i class="ri-map-pin-2-line"></i>
+              <span>Jl. Jenderal Sudirman No. 88, Gabusan, Jombor, Kec. Bendosari, Kabupaten Sukoharjo, Jawa Tengah 57512</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-whatsapp-line"></i>
+              <span>WhatsApp Admin: <a href="https://wa.me/6287733956596" target="_blank" style="color: var(--color-dusty-rose); font-weight: 600;">0877-3395-6596</a></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-time-line"></i>
+              <span>Senin - Minggu: 08.00 - 20.00 WIB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div>
+            &copy; 2026 FLORE Florist Indonesia. Hak Cipta Dilindungi Undang-Undang.
+          </div>
+          <div>
+            Sistem Pemesanan Tahap 1: Terhubung Resmi ke WhatsApp Admin FLORE.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <a href="https://wa.me/6287733956596" class="floating-whatsapp-btn" target="_blank" rel="noopener" aria-label="Hubungi Florist via WhatsApp">
+    <i class="ri-whatsapp-line"></i>
+    <span class="floating-whatsapp-tooltip">Chat Florist FLORE</span>
+  </a>
+
+  <button type="button" class="back-to-top-btn" aria-label="Kembali ke atas">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- Core Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Cart Page Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCartTable();
+
+      window.addEventListener("flore:cart-updated", () => {
+        renderCartTable();
+      });
+
+      document.getElementById("btn-clear-cart")?.addEventListener("click", () => {
+        if (confirm("Apakah Anda yakin ingin mengosongkan seluruh keranjang belanja?")) {
+          FLORE_CART.clearCart();
+          renderCartTable();
+        }
+      });
+
+      document.getElementById("btn-apply-promo")?.addEventListener("click", () => {
+        const input = document.getElementById("promo-code-input");
+        const msg = document.getElementById("promo-status-msg");
+        if (!input || !msg) return;
+
+        const code = input.value.trim().toUpperCase();
+        if (code === "FLOREBLOOM") {
+          msg.style.display = "block";
+          FLORE_UI.showToast("Kode Promo FLOREBLOOM berhasil diterapkan! Bonus telah ditambahkan.", "success");
+        } else {
+          FLORE_UI.showToast("Kode promo tidak valid atau telah kedaluwarsa.", "warning");
+        }
+      });
+    });
+
+    function renderCartTable() {
+      const cart = FLORE_CART.getCart();
+      const tbody = document.getElementById("cart-table-tbody");
+      const contentWrap = document.getElementById("cart-content-wrapper");
+      const emptyState = document.getElementById("cart-empty-state");
+
+      if (!cart || cart.length === 0) {
+        if (contentWrap) contentWrap.style.display = "none";
+        if (emptyState) emptyState.style.display = "block";
+        return;
+      }
+
+      if (contentWrap) contentWrap.style.display = "block";
+      if (emptyState) emptyState.style.display = "none";
+
+      let tbodyHtml = "";
+      cart.forEach(item => {
+        let varDetailsHtml = "";
+        if (item.customData) {
+          let flowersHtml = "";
+          if (Array.isArray(item.customData.flowers) && item.customData.flowers.length > 0) {
+            flowersHtml = item.customData.flowers.map((f, idx) =>
+              `<div>${idx + 1}. <strong>${f.flowerName}</strong> — ${f.gradeName} • ${f.color} • ${f.stems} tgk (${FLORE_CONFIG.formatRupiah(f.lineTotal)})</div>`
+            ).join("");
+          } else if (item.customData.flowerName) {
+            flowersHtml = `<div>Bunga: <strong>${item.customData.flowerName}</strong> (${item.customData.stemCount} Tangkai, ${item.customData.flowerColor})</div>`;
+          }
+
+          varDetailsHtml = `
+            <div class="cart-var-tags">
+              ${flowersHtml}
+              <div style="margin-top: 3px;">Wrapping: ${item.customData.wrappingType} (${item.customData.wrappingColor})</div>
+              <div>Pita: ${item.customData.ribbonType} | Kartu: ${item.customData.greetingCard}</div>
+              ${item.customData.cardMessage && item.customData.cardMessage !== '-' ? `<div style="font-style: italic; color: var(--color-charcoal-muted);">"${item.customData.cardMessage}"</div>` : ''}
+            </div>
+          `;
+        } else if (item.selectedVariations && Object.keys(item.selectedVariations).length > 0) {
+          const varList = Object.entries(item.selectedVariations).map(([k, v]) => `<span>${k}: <strong>${v}</strong></span>`).join(" • ");
+          varDetailsHtml = `<div class="cart-var-tags">${varList}</div>`;
+        }
+
+        const formattedUnit = FLORE_CONFIG.formatRupiah(item.unitPrice);
+        const lineTotal = FLORE_CONFIG.formatRupiah(item.subtotal || item.unitPrice * item.quantity);
+
+        tbodyHtml += `
+          <tr data-cart-id="${item.cartItemId}">
+            <td class="cart-product-cell" data-label="Produk">
+              <img src="${item.image}" alt="${item.name}" class="cart-thumb" onerror="this.src='assets/images/placeholder.svg'">
+              <div>
+                <h4 class="cart-product-title">${item.name}</h4>
+                ${varDetailsHtml}
+              </div>
+            </td>
+            <td data-label="Harga">${formattedUnit}</td>
+            <td data-label="Jumlah">
+              <div class="quantity-control">
+                <button type="button" class="qty-btn cart-qty-minus" data-id="${item.cartItemId}"><i class="ri-subtract-line"></i></button>
+                <input type="number" class="qty-input" value="${item.quantity}" readonly>
+                <button type="button" class="qty-btn cart-qty-plus" data-id="${item.cartItemId}"><i class="ri-add-line"></i></button>
+              </div>
+            </td>
+            <td data-label="Subtotal"><strong style="color: var(--color-charcoal);">${lineTotal}</strong></td>
+            <td data-label="Hapus">
+              <button type="button" class="cart-remove-btn" data-id="${item.cartItemId}" aria-label="Hapus item">
+                <i class="ri-close-circle-line"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = tbodyHtml;
+
+      const subtotal = FLORE_CART.getSubtotal();
+      const totalCount = FLORE_CART.getTotalCount();
+
+      document.getElementById("cart-total-qty").textContent = totalCount;
+      document.getElementById("cart-subtotal-display").textContent = FLORE_CONFIG.formatRupiah(subtotal);
+      document.getElementById("cart-grandtotal-display").textContent = FLORE_CONFIG.formatRupiah(subtotal);
+
+      tbody.querySelectorAll(".cart-qty-minus").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const item = cart.find(i => i.cartItemId === id);
+          if (item && item.quantity > 1) {
+            FLORE_CART.updateQuantity(id, item.quantity - 1);
+            renderCartTable();
+          } else if (item && item.quantity === 1) {
+            if (confirm(`Hapus ${item.name} dari keranjang?`)) {
+              FLORE_CART.removeFromCart(id);
+              renderCartTable();
+            }
+          }
+        });
+      });
+
+      tbody.querySelectorAll(".cart-qty-plus").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const item = cart.find(i => i.cartItemId === id);
+          if (item) {
+            FLORE_CART.updateQuantity(id, item.quantity + 1);
+            renderCartTable();
+          }
+        });
+      });
+
+      tbody.querySelectorAll(".cart-remove-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          FLORE_CART.removeFromCart(id);
+          renderCartTable();
+        });
+      });
+    }
+  </script>
+</body>
+</html>

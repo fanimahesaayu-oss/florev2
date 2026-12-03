@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Floral Journal & Inspirasi Bunga - FLORE Florist</title>
+  <meta name="description" content="Inspirasi rangkaian bunga, panduan merawat bunga segar agar awet 14 hari, makna filosofis warna bunga, dan tips dekorasi interior rumah.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .article-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(69, 64, 68, 0.75);
+      backdrop-filter: blur(8px);
+      z-index: 2500;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--transition-smooth);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1.5rem;
+    }
+    .article-modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .article-modal-box {
+      background-color: var(--color-white);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 780px;
+      max-height: 88vh;
+      box-shadow: var(--shadow-lg);
+      overflow-y: auto;
+      padding: 3rem;
+      position: relative;
+    }
+    .article-modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      background-color: var(--bg-surface);
+      color: var(--color-charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+    .article-modal-close:hover {
+      background-color: var(--color-soft-blush);
+      color: var(--color-dusty-rose-dark);
+    }
+    .article-body-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--color-charcoal);
+    }
+    .article-body-text h3 {
+      font-size: 1.4rem;
+      margin: 1.8rem 0 0.8rem;
+    }
+    .article-body-text p {
+      margin-bottom: 1.2rem;
+    }
+    .article-body-text ul {
+      list-style: disc;
+      padding-left: 1.5rem;
+      margin-bottom: 1.4rem;
+    }
+    .article-body-text li {
+      margin-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-left">
+        <span class="topbar-badge">Solo Raya & Sukoharjo</span>
+        <span>Edukasi & Inspirasi Flora | FLORE Botanical Journal</span>
+      </div>
+      <div class="topbar-right">
+        <a href="https://wa.me/6287733956596" class="topbar-link" target="_blank" rel="noopener">
+          <i class="ri-whatsapp-line"></i> Order via WhatsApp: 0877-3395-6596
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <button type="button" class="mobile-menu-toggle" aria-label="Buka Menu Navigasi">
+          <i class="ri-menu-line"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo">
+          <span class="brand-name">FLORE</span>
+          <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop / All Products</a></li>
+          <li><a href="bouquets.html" class="nav-link">Bouquets</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="journal.html" class="nav-link active">Journal</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="header-action-btn header-search-trigger" aria-label="Cari Bunga">
+            <i class="ri-search-line"></i>
+          </button>
+          <button type="button" class="header-action-btn header-wishlist-trigger" aria-label="Wishlist Favorit">
+            <i class="ri-heart-line"></i>
+            <span class="badge-count wishlist-count-badge hidden">0</span>
+          </button>
+          <a href="cart.html" class="header-action-btn" aria-label="Keranjang Belanja">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="badge-count cart-count-badge hidden">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-backdrop">
+    <div class="mobile-nav-drawer">
+      <div class="mobile-nav-header">
+        <div>
+          <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
+          <div style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</div>
+        </div>
+        <button type="button" class="mobile-nav-close" aria-label="Tutup Menu">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html" class="mobile-nav-link">Home <i class="ri-arrow-right-s-line"></i></a>
+        <a href="shop.html" class="mobile-nav-link">Shop / All Products <i class="ri-arrow-right-s-line"></i></a>
+        <a href="bouquets.html" class="mobile-nav-link">Ready Bouquets <i class="ri-arrow-right-s-line"></i></a>
+        <a href="about.html" class="mobile-nav-link">About FLORE <i class="ri-arrow-right-s-line"></i></a>
+        <a href="journal.html" class="mobile-nav-link active">Floral Journal & Tips <i class="ri-arrow-right-s-line"></i></a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Lokasi <i class="ri-arrow-right-s-line"></i></a>
+        <a href="cart.html" class="mobile-nav-link" style="margin-top: 1rem; background-color: var(--color-soft-blush);">
+          <span><i class="ri-shopping-bag-line" style="margin-right: 6px;"></i> Keranjang Belanja</span>
+          <span class="badge-count cart-count-badge" style="position: static;">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container">
+        <span class="section-subtitle">Botanical Stories & Guides</span>
+        <h1 class="page-title">The FLORE Journal</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <span>Floral Journal</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNAL ARTICLES SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Koleksi Tulisan Florist</span>
+          <h2 class="section-title">Inspirasi, Tips & Makna Tersembunyi</h2>
+          <div class="divider-flower"><i class="ri-book-read-line"></i></div>
+          <p class="section-description">
+            Panduan lengkap merawat keindahan bunga segar di rumah serta mengenal makna di balik setiap rangkaian bunga.
+          </p>
+        </div>
+
+        <!-- Articles Grid -->
+        <div class="journal-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+          
+          <!-- Article 1 -->
+          <article class="journal-card" data-article="care-tips">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Tips Merawat Bunga Segar" class="journal-card-image">
+            <div class="journal-card-body">
+              <div class="journal-meta">
+                <span>Tips Florist</span>
+                <span>•</span>
+                <span>5 Menit Baca</span>
+              </div>
+              <h3 class="journal-title">
+                <a href="#care-tips" class="open-article-btn" data-id="care-tips">Rahasia Bunga Segar di Vas Bertahan Hingga 14 Hari</a>
+              </h3>
+              <p class="journal-excerpt">
+                Bunga potong segar sering layu prematur karena penanganan awal yang kurang tepat. Pelajari teknik potong tangkai 45 derajat dan manajemen kebersihan air vas.
+              </p>
+              <button type="button" class="journal-readmore open-article-btn" data-id="care-tips">
+                <span>Baca Artikel Lengkap</span>
+                <i class="ri-arrow-right-line"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Article 2 -->
+          <article class="journal-card" data-article="color-meanings">
+            <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80" alt="Makna Warna Bunga" class="journal-card-image">
+            <div class="journal-card-body">
+              <div class="journal-meta">
+                <span>Filosofi Bunga</span>
+                <span>•</span>
+                <span>4 Menit Baca</span>
+              </div>
+              <h3 class="journal-title">
+                <a href="#color-meanings" class="open-article-btn" data-id="color-meanings">Bahasa Rahasia Warna Bunga: Memilih Pesan Tanpa Kata</a>
+              </h3>
+              <p class="journal-excerpt">
+                Merah untuk gairah asmara, peach untuk rasa syukur yang hangat, dan putih untuk ketulusan suci. Panduan memilih warna bunga yang selaras dengan pesan hati Anda.
+              </p>
+              <button type="button" class="journal-readmore open-article-btn" data-id="color-meanings">
+                <span>Baca Artikel Lengkap</span>
+                <i class="ri-arrow-right-line"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Article 3 -->
+          <article class="journal-card" data-article="bouquet-inspiration">
+            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80" alt="Inspirasi Buket Hadiah" class="journal-card-image">
+            <div class="journal-card-body">
+              <div class="journal-meta">
+                <span>Inspirasi Buket</span>
+                <span>•</span>
+                <span>6 Menit Baca</span>
+              </div>
+              <h3 class="journal-title">
+                <a href="#bouquet-inspiration" class="open-article-btn" data-id="bouquet-inspiration">Inspirasi Buket Hadiah: Dari Wisuda Kampus Solo Hingga Anniversary</a>
+              </h3>
+              <p class="journal-excerpt">
+                Bagaimana mengombinasikan bunga matahari ceria untuk kelulusan sahabat, atau mawar pastel dan baby's breath awan sutra untuk perayaan hari jadi romantis.
+              </p>
+              <button type="button" class="journal-readmore open-article-btn" data-id="bouquet-inspiration">
+                <span>Baca Artikel Lengkap</span>
+                <i class="ri-arrow-right-line"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Article 4 -->
+          <article class="journal-card" data-article="home-decor">
+            <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80" alt="Dekorasi Interior Rumah" class="journal-card-image">
+            <div class="journal-card-body">
+              <div class="journal-meta">
+                <span>Home Decor</span>
+                <span>•</span>
+                <span>5 Menit Baca</span>
+              </div>
+              <h3 class="journal-title">
+                <a href="#home-decor" class="open-article-btn" data-id="home-decor">Seni Menata Vas & Greenery untuk Nuansa Ruang Bernapas Tenang</a>
+              </h3>
+              <p class="journal-excerpt">
+                Transformasi meja makan, konsol foyer, dan sudut kamar mandi Anda menjadi oase asri dengan paduan vas silinder bergaris dan dedaunan eucalyptus aromatik.
+              </p>
+              <button type="button" class="journal-readmore open-article-btn" data-id="home-decor">
+                <span>Baca Artikel Lengkap</span>
+                <i class="ri-arrow-right-line"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Article 5 -->
+          <article class="journal-card" data-article="first-date">
+            <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80" alt="Bunga untuk First Date" class="journal-card-image">
+            <div class="journal-card-body">
+              <div class="journal-meta">
+                <span>Panduan Hadiah</span>
+                <span>•</span>
+                <span>4 Menit Baca</span>
+              </div>
+              <h3 class="journal-title">
+                <a href="#first-date" class="open-article-btn" data-id="first-date">Jangan Berlebihan! Etika Memberi Bunga di Kencan Pertama</a>
+              </h3>
+              <p class="journal-excerpt">
+                Hindari memberi buket raksasa 50 mawar merah yang justru membuat pasangan canggung. Ketahui ukuran petite yang manis dan pemilihan jenis bunga yang bersahaja.
+              </p>
+              <button type="button" class="journal-readmore open-article-btn" data-id="first-date">
+                <span>Baca Artikel Lengkap</span>
+                <i class="ri-arrow-right-line"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ARTICLE MODAL READER -->
+  <div class="article-modal-backdrop" id="article-reader-modal">
+    <div class="article-modal-box">
+      <button type="button" class="article-modal-close" id="btn-close-article-modal" aria-label="Tutup Artikel">
+        <i class="ri-close-line"></i>
+      </button>
+
+      <div class="journal-meta" id="modal-article-meta" style="margin-bottom: 0.8rem;">
+        Kategori • Waktu Baca
+      </div>
+
+      <h2 id="modal-article-title" style="margin-bottom: 1.5rem; line-height: 1.3;">
+        Judul Artikel
+      </h2>
+
+      <div style="margin-bottom: 2rem; border-radius: var(--radius-md); overflow: hidden; max-height: 380px;">
+        <img id="modal-article-image" src="" alt="Cover Artikel" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+
+      <div class="article-body-text" id="modal-article-content">
+        <!-- Full HTML text -->
+      </div>
+
+      <div style="margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border-light); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <span style="font-size: 0.85rem; color: var(--color-charcoal-muted);">Tertarik dengan bunga di artikel ini?</span>
+        </div>
+        <a href="shop.html" class="btn btn-primary">
+          <i class="ri-store-2-line"></i> Belanja Bunga di Katalog FLORE
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">FLORE</span>
+          <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: var(--color-dusty-rose); text-transform: uppercase; margin-top: 2px;">Fresh Flower Market & Home Decor</div>
+          <p class="footer-description">
+            "A Little Bloom, A Lot of Beauty." Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah untuk wilayah Sukoharjo, Solo, dan sekitarnya.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigasi Utama</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="shop.html" class="footer-link">Shop / All Products</a></li>
+            <li><a href="bouquets.html" class="footer-link">Ready Bouquets</a></li>
+            <li><a href="custom-bouquet.html" class="footer-link">Custom Bouquet Studio</a></li>
+            <li><a href="cart.html" class="footer-link">Keranjang Belanja</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Informasi Toko</h4>
+          <ul class="footer-links">
+            <li><a href="about.html" class="footer-link">Profil FLORE</a></li>
+            <li><a href="journal.html" class="footer-link">Tips Perawatan Bunga</a></li>
+            <li><a href="contact.html" class="footer-link">Kontak Studio</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Studio Sukoharjo</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <i class="ri-map-pin-2-line"></i>
+              <span>Jl. Jenderal Sudirman No. 88, Jombor, Sukoharjo, Solo Raya</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-whatsapp-line"></i>
+              <span>WhatsApp: 0877-3395-6596</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div>&copy; 2026 FLORE Florist Indonesia.</div>
+          <div>Jurnal Floral & Edukasi Bunga Segar.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <a href="https://wa.me/6287733956596" class="floating-whatsapp-btn" target="_blank" rel="noopener" aria-label="Hubungi Florist via WhatsApp">
+    <i class="ri-whatsapp-line"></i>
+    <span class="floating-whatsapp-tooltip">Chat Florist FLORE</span>
+  </a>
+
+  <button type="button" class="back-to-top-btn" aria-label="Kembali ke atas">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- Core Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Journal Articles Content Database & Modal Logic -->
+  <script>
+    const JOURNAL_ARTICLES_DATA = {
+      "care-tips": {
+        category: "Tips Florist FLORE",
+        readTime: "5 Menit Baca",
+        title: "Rahasia Bunga Segar di Dalam Vas Bertahan Hingga 14 Hari",
+        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
+        content: `
+          <p>Menerima buket bunga yang mekar indah adalah momen yang sangat membahagiakan. Namun, seringkali dalam 2-3 hari bunga mulai menunduk layu. Tahukah Anda bahwa dengan beberapa langkah sederhana, bunga segar potong dapat bertahan mekar prima hingga 10 sampai 14 hari?</p>
+          
+          <h3>1. Potong Batang dengan Sudut 45 Derajat</h3>
+          <p>Saat Anda memotong batang secara lurus rata, pangkal batang akan menempel rapat ke dasar vas, menutup pori-pori pembuluh kapiler yang menyerap air. Selalu potong batang dengan sudut 45 derajat sepanjang 1-2 cm di bawah air mengalir. Sudut miring ini melipatgandakan luas permukaan penyerapan air dan mencegah gelembung udara mengunci batang.</p>
+
+          <h3>2. Gunakan Vas Kaca yang Benar-Benar Bersih</h3>
+          <p>Bakteri mikroskopis adalah musuh utama bunga potong. Sebelum memasukkan bunga, cuci vas dengan sabun dan air hangat sampai tidak ada residu lumut atau kotoran. Air yang bersih akan menjamin batang tidak berlendir.</p>
+
+          <h3>3. Buang Seluruh Daun Rendaman</h3>
+          <p>Setiap lembar daun yang tenggelam di bawah garis permukaan air akan membusuk dalam hitungan jam. Pembusukan ini memicu ledakan bakteri yang menyumbat tangkai bunga dan menimbulkan bau tidak sedap. Pastikan tangkai yang berada di dalam air bersih dari helai dedaunan.</p>
+
+          <h3>4. Rahasia Flower Food</h3>
+          <p>Nutrisi bubuk seperti Chrysal mengandung tiga formula vital: gula sebagai asupan fotosintesis kelopak mekar, bactericide untuk membunuh mikroba air, dan asam sitrat penstabil pH air. Gunakan takaran 1 sachet per 1 liter air sejuk.</p>
+
+          <h3>5. Lokasi Peletakan yang Tepat</h3>
+          <p>Jauhkan vas dari hembusan kipas angin langsung, ventilasi AC, dan sinar matahari terik jendela siang hari. Jauhkan pula dari wadah buah pisang atau apel karena buah matang melepaskan gas etilen yang mempercepat penuaan bunga.</p>
+        `
+      },
+      "color-meanings": {
+        category: "Filosofi & Bahasa Bunga",
+        readTime: "4 Menit Baca",
+        title: "Bahasa Rahasia Warna Bunga: Memilih Pesan Tanpa Kata",
+        image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=1000&q=80",
+        content: `
+          <p>Sejak era Victoria di Eropa abad ke-19, bunga telah menjadi sarana komunikasi rahasia yang dikenal sebagai <em>floriography</em>. Di FLORE, kami menyusun setiap buket dengan pemahaman mendalam tentang harmoni warna dan getaran maknanya.</p>
+
+          <h3>Merah Merona (Classic Crimson Red)</h3>
+          <p>Simbol cinta yang membara, gairah, rasa hormat mendalam, dan komitmen sejati. Sangat sempurna untuk momen anniversary, lamaran, atau merayakan pencapaian besar pasangan hidup Anda.</p>
+
+          <h3>Dusty Rose & Soft Pink</h3>
+          <p>Melambangkan kelembutan, rasa kagum (admiration), keanggunan, dan rasa terima kasih yang tulus. Menjadi pilihan paling aman dan disukai untuk kado ulang tahun sahabat, hari ibu, atau ungkapan simpati manis.</p>
+
+          <h3>Putih Bersih (Pure White)</h3>
+          <p>Melambangkan ketulusan suci, awal baru yang cerah, kepolosan, dan kedamaian hati. Bunga putih seperti Lily Casablanca dan Mawar Putih selalu menjadi elemen utama dalam pernikahan sakral dan wisuda kelulusan.</p>
+
+          <h3>Kuning Mentari (Sunny Yellow)</h3>
+          <p>Membawa energi keceriaan, optimisme, kehangatan persahabatan, dan harapan baru. Sangat cocok dihadiahkan saat mengunjungi teman yang sedang sakit (Get Well Soon) atau kado kelulusan sidang skripsi.</p>
+
+          <h3>Ungu Lilac & Lavender</h3>
+          <p>Perlambang pesona magis, keagungan misterius, dan cinta pada pandangan pertama. Memberikan impresi elegan yang tidak pasaran bagi orang dengan selera estetika tinggi.</p>
+        `
+      },
+      "bouquet-inspiration": {
+        category: "Inspirasi Buket Hadiah",
+        readTime: "6 Menit Baca",
+        title: "Inspirasi Buket Hadiah: Dari Wisuda Kampus Solo Hingga Anniversary",
+        image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1000&q=80",
+        content: `
+          <p>Memilih buket bunga yang tepat untuk momen yang tepat adalah seni tersendiri. Di studio FLORE, kami merangkai berbagai gaya buket yang disesuaikan dengan konteks perayaan Anda di wilayah Solo Raya.</p>
+
+          <h3>1. Buket Wisuda Kelulusan Kampus</h3>
+          <p>Wilayah Solo Raya dikelilingi kampus ternama seperti UNS, UMS, ISI Surakarta, dan Univ. Veteran Sukoharjo. Untuk momen kelulusan yang meriah di bawah terik matahari, buket bunga matahari <strong>(Golden Sunflower Sunshine)</strong> adalah pilihan nomor satu karena bunganya kokoh, tidak mudah layu saat sesi foto wisuda seharian, dan memancarkan aura kebanggaan cerah.</p>
+
+          <h3>2. Buket Anniversary & Ulang Tahun Romantis</h3>
+          <p>Kombinasi klasik <strong>Mawar Merah Grade A</strong> dengan lapisan wrapping Korean Matte warna dusty rose atau charcoal black menghadirkan kontras visual dramatis ala majalah mode. Dilengkapi pita satin tebal dan kartu wax seal bertuliskan pesan cinta Anda.</p>
+
+          <h3>3. Buket Permintaan Maaf (I'm Sorry Bouquet)</h3>
+          <p>Hindari bunga warna mencolok jika ingin meminta maaf dengan tulus. Pilih buket bernuansa lembut seperti <strong>Tulip Pastel Pink</strong> atau Lily Putih Casablanca yang menebarkan wangi menenangkan hati sang penerima.</p>
+        `
+      },
+      "home-decor": {
+        category: "Home Decor & Styling",
+        readTime: "5 Menit Baca",
+        title: "Seni Menata Vas & Greenery untuk Nuansa Ruang Bernapas Tenang",
+        image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1000&q=80",
+        content: `
+          <p>Rumah adalah tempat kita melepaskan penat setelah seharian beraktivitas di luar. Menghadirkan elemen alam seperti daun eucalyptus dan bunga segar dalam vas pilihan mampu mentransformasi energi ruangan menjadi lebih tenang dan sejuk.</p>
+
+          <h3>Aturan Ketinggian 1.5 Kali</h3>
+          <p>Aturan proporsi klasik florist menentukan bahwa tinggi tangkai bunga idealnya adalah 1.5 kali dari tinggi vas yang Anda gunakan. Hal ini menciptakan keseimbangan visual yang pas tanpa membuat vas tampak timpang atau mudah roboh.</p>
+
+          <h3>Pilih Karakter Vas Sesuai Ruangan</h3>
+          <ul>
+            <li><strong>Meja Kerja:</strong> Gunakan Minimalist Bud Vase kecil dengan 1-2 tangkai mawar atau tulip agar tidak memakan ruang dokumen kerja.</li>
+            <li><strong>Meja Makan:</strong> Pilih Compote Footed Vase melebar agar rangkaian bunga tidak menghalangi kontak mata antar orang yang sedang bersantap.</li>
+            <li><strong>Foyer & Ruang Tamu:</strong> Vas keramik Nordic Donut atau Sculptural Arch memberikan titik fokal seni yang menarik perhatian tamu seketika.</li>
+          </ul>
+
+          <h3>Keajaiban Daun Eucalyptus</h3>
+          <p>Satu ikat daun Eucalyptus Cinerea tidak hanya terlihat estetik dengan daun bulat peraknya, namun juga melepaskan aroma menthol aromaterapi alami yang membersihkan pernapasan dan mengusir serangga secara bersahaja.</p>
+        `
+      },
+      "first-date": {
+        category: "Etika Hadiah Floral",
+        readTime: "4 Menit Baca",
+        title: "Jangan Berlebihan! Etika Memberi Bunga di Kencan Pertama",
+        image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1000&q=80",
+        content: `
+          <p>Memberi bunga saat pertama kali berkencan adalah gestur pria sejati yang sangat menawan, asalkan dilakukan dengan takaran yang tepat. Berikut adalah saran dari Master Florist FLORE:</p>
+
+          <h3>1. Hindari Buket Raksasa yang Merepotkan</h3>
+          <p>Membawa buket raksasa 50 tangkai ke restoran kafe justru akan membuat pasangan merasa canggung dan kesulitan menaruh buket tersebut di kursi meja makan. Pilih buket ukuran <strong>Petite (3-5 tangkai)</strong> atau setangkai mawar Grade A mekar yang dibungkus rapi.</p>
+
+          <h3>2. Jangan Terlalu Agresif dengan Warna Merah Tua</h3>
+          <p>Mawar merah tua sering mengesankan cinta mati yang terlalu terburu-buru. Untuk first date, warna-warna lembut seperti peach, soft blush pink, atau bunga tulip bernuansa pastel jauh lebih mengisyaratkan apresiasi yang manis tanpa tekanan emosional.</p>
+
+          <h3>3. Berikan di Waktu yang Tepat</h3>
+          <p>Berikan bunga di awal perjumpaan dengan senyuman tulus, lalu tawarkan untuk membantunya membawakan atau meletakkannya di tempat aman selama Anda berdua menikmati obrolan hangat.</p>
+        `
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const modal = document.getElementById("article-reader-modal");
+      const closeBtn = document.getElementById("btn-close-article-modal");
+
+      function openArticle(articleId) {
+        const data = JOURNAL_ARTICLES_DATA[articleId];
+        if (!data) return;
+
+        document.getElementById("modal-article-meta").textContent = `${data.category} • ${data.readTime}`;
+        document.getElementById("modal-article-title").textContent = data.title;
+        document.getElementById("modal-article-image").src = data.image;
+        document.getElementById("modal-article-content").innerHTML = data.content;
+
+        modal.classList.add("is-open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        document.body.style.overflow = "";
+      }
+
+      document.querySelectorAll(".open-article-btn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const id = btn.getAttribute("data-id");
+          openArticle(id);
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      // Buka otomatis jika hash ada di URL (e.g. journal.html#care-tips)
+      const hash = window.location.hash.replace("#", "");
+      if (hash && JOURNAL_ARTICLES_DATA[hash]) {
+        openArticle(hash);
+      }
+    });
+  </script>
+</body>
+</html>

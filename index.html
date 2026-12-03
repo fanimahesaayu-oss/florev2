@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FLORE - Fresh Flower Market & Home Decor | Toko Bunga Sukoharjo & Solo</title>
+  <meta name="description" content="Toko bunga modern artisanal di Sukoharjo dan Solo Raya. Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-left">
+        <span class="topbar-badge">Solo Raya & Sukoharjo</span>
+        <span>Pengiriman Bunga Segar Berpendingin Khusus | Siap Kirim Hari Ini</span>
+      </div>
+      <div class="topbar-right">
+        <a href="https://wa.me/6287733956596" class="topbar-link" target="_blank" rel="noopener">
+          <i class="ri-whatsapp-line"></i> Order via WhatsApp: 0877-3395-6596
+        </a>
+        <span style="opacity: 0.3;">|</span>
+        <span>Jam Operasional: 08.00 - 20.00 WIB</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header & Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-menu-toggle" aria-label="Buka Menu Navigasi">
+          <i class="ri-menu-line"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="index.html" class="brand-logo">
+          <span class="brand-name">FLORE</span>
+          <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link active">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop / All Products</a></li>
+          <li><a href="bouquets.html" class="nav-link">Bouquets</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="journal.html" class="nav-link">Journal</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+          <button type="button" class="header-action-btn header-search-trigger" aria-label="Cari Bunga">
+            <i class="ri-search-line"></i>
+          </button>
+          <button type="button" class="header-action-btn header-wishlist-trigger" aria-label="Wishlist Favorit">
+            <i class="ri-heart-line"></i>
+            <span class="badge-count wishlist-count-badge hidden">0</span>
+          </button>
+          <a href="cart.html" class="header-action-btn" aria-label="Keranjang Belanja">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="badge-count cart-count-badge hidden">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-backdrop">
+    <div class="mobile-nav-drawer">
+      <div class="mobile-nav-header">
+        <div>
+          <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
+          <div style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</div>
+        </div>
+        <button type="button" class="mobile-nav-close" aria-label="Tutup Menu">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html" class="mobile-nav-link active">Home <i class="ri-arrow-right-s-line"></i></a>
+        <a href="shop.html" class="mobile-nav-link">Shop / All Products <i class="ri-arrow-right-s-line"></i></a>
+        <a href="bouquets.html" class="mobile-nav-link">Ready Bouquets <i class="ri-arrow-right-s-line"></i></a>
+        <a href="about.html" class="mobile-nav-link">About FLORE <i class="ri-arrow-right-s-line"></i></a>
+        <a href="journal.html" class="mobile-nav-link">Floral Journal & Tips <i class="ri-arrow-right-s-line"></i></a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Lokasi <i class="ri-arrow-right-s-line"></i></a>
+        <a href="cart.html" class="mobile-nav-link" style="margin-top: 1rem; background-color: var(--color-soft-blush);">
+          <span><i class="ri-shopping-bag-line" style="margin-right: 6px;"></i> Keranjang Belanja</span>
+          <span class="badge-count cart-count-badge" style="position: static;">0</span>
+        </a>
+      </div>
+      <div class="mobile-nav-footer">
+        <div class="mobile-nav-contact">
+          <strong>FLORE Studio Sukoharjo</strong><br>
+          Jl. Jend. Sudirman No. 88, Jombor, Sukoharjo, Solo Raya.<br>
+          <span style="font-size: 0.8rem; color: var(--color-charcoal-muted);">Buka Setiap Hari: 08.00 - 20.00 WIB</span>
+        </div>
+        <a href="https://wa.me/6287733956596" target="_blank" class="btn btn-whatsapp btn-sm btn-block">
+          <i class="ri-whatsapp-line"></i> Chat WhatsApp Florist
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal Backdrop -->
+  <div class="search-modal-backdrop">
+    <div class="search-modal-box">
+      <div class="search-input-header">
+        <i class="ri-search-line"></i>
+        <input type="text" class="search-live-input" placeholder="Cari mawar, buket wisuda, lily, vas kaca..." autocomplete="off">
+        <button type="button" class="search-modal-close-btn" aria-label="Tutup Pencarian"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="search-results-container">
+        <p class="text-center text-muted" style="padding: 2rem 0;">Ketik nama bunga atau kata kunci untuk mulai mencari...</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-label">
+              <i class="ri-sparkling-fill"></i>
+              <span>Fresh Flower Market & Home Decor</span>
+            </div>
+            <h1 class="hero-title">
+              A Little Bloom,<br>
+              <span>A Lot of Beauty.</span>
+            </h1>
+            <p class="hero-description">
+              Hadirkan keanggunan alami bunga potong segar kualitas premium langsung dari kebun terpilih ke meja Anda. Kami merangkai setiap kuntum dengan ketulusan hati untuk merayakan setiap momen berharga di Sukoharjo, Solo, dan sekitarnya.
+            </p>
+            <div class="hero-buttons">
+              <a href="shop.html" class="btn btn-primary btn-lg">
+                <i class="ri-store-2-line"></i> Belanja Bunga Segar
+              </a>
+              <a href="custom-bouquet.html" class="btn btn-outline btn-lg">
+                <i class="ri-palette-line"></i> Rangkai Buket Sendiri
+              </a>
+            </div>
+            <div class="hero-stats">
+              <div class="hero-stat-item">
+                <span class="stat-number">100%</span>
+                <span class="stat-label">Bunga Segar Petik Pagi</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="stat-number">72+</span>
+                <span class="stat-label">Koleksi Flora & Dekor</span>
+              </div>
+              <div class="hero-stat-item">
+                <span class="stat-number">4.9/5</span>
+                <span class="stat-label">Rating Pelanggan Puas</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-media-wrapper">
+            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=80" alt="FLORE Artisanal Fresh Flowers" class="hero-main-image">
+            <div class="hero-floating-card">
+              <div class="floating-icon"><i class="ri-truck-line"></i></div>
+              <div class="floating-text">
+                <h5>Florist Van Dedicated</h5>
+                <p>Pengantaran berpendingin khusus di Sukoharjo & Solo.</p>
+              </div>
+            </div>
+            <div class="hero-floating-badge">
+              <i class="ri-medal-fill"></i>
+              <span>Grade A & Premium Floristry</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED CATEGORIES -->
+    <section class="section section-bg-surface">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Koleksi Terpilih</span>
+          <h2 class="section-title">Jelajahi Berdasarkan Kategori</h2>
+          <div class="divider-flower"><i class="ri-flower-line"></i></div>
+          <p class="section-description">
+            Temukan bunga potong segar, buket siap pesan, vas kaca estetik, hingga perlengkapan perawatan bunga berkualitas tinggi.
+          </p>
+        </div>
+
+        <div class="category-grid" id="home-categories-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BEST SELLERS SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Paling Diminati</span>
+          <h2 class="section-title">Best Sellers Pekan Ini</h2>
+          <div class="divider-flower"><i class="ri-heart-line"></i></div>
+          <p class="section-description">
+            Rangkaian buket dan bunga segar favorit yang paling sering dipesan oleh para pecinta estetika di Solo Raya.
+          </p>
+        </div>
+
+        <div class="products-grid" id="home-bestsellers-grid">
+          <!-- Dynamically populated by JS from FLORE_PRODUCTS (Best Seller badge) -->
+        </div>
+
+        <div class="text-center" style="margin-top: 3.5rem;">
+          <a href="shop.html" class="btn btn-outline btn-lg">
+            <span>Lihat Semua Katalog Produk (72 Produk)</span>
+            <i class="ri-arrow-right-line"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMOTIONAL BANNER -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="promo-banner">
+          <div class="promo-grid">
+            <div class="promo-content">
+              <span class="badge badge-signature" style="margin-bottom: 1.2rem;">Spesial Musim Mekar FLORE</span>
+              <h2>Buket Cantik dengan Hadiah Gratis Kartu Foil & Flower Food</h2>
+              <p>
+                Setiap pemesanan buket bunga ukuran Deluxe & Grandeur via WhatsApp mendapatkan <b>Gratis Flower Food Pengawet Segar</b> dan <b>Luxury Greeting Card berstempel Wax Seal asli</b>.
+              </p>
+              <div class="promo-code-box">
+                <i class="ri-coupon-3-line" style="color: var(--color-dusty-rose); font-size: 1.2rem;"></i>
+                <span>Gunakan Catatan:</span>
+                <span class="promo-code-text">FLOREBLOOM</span>
+              </div>
+              <div>
+                <a href="bouquets.html" class="btn btn-primary btn-lg">
+                  <i class="ri-gift-line"></i> Pesan Buket Sekarang
+                </a>
+              </div>
+            </div>
+            <div style="text-align: center;">
+              <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=700&q=80" alt="Buket Bunga Cantik FLORE" style="max-height: 340px; border-radius: var(--radius-lg); object-fit: cover; box-shadow: var(--shadow-lg); border: 4px solid rgba(255, 255, 255, 0.2); margin: 0 auto;">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW ARRIVALS SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Koleksi Terbaru</span>
+          <h2 class="section-title">New Arrivals & Seasonal Flowers</h2>
+          <div class="divider-flower"><i class="ri-sparkling-line"></i></div>
+          <p class="section-description">
+            Varian bunga segar langka, dedaunan aromatik, dan vas keramik Skandinavia yang baru saja tiba di studio kami.
+          </p>
+        </div>
+
+        <div class="products-grid" id="home-newarrivals-grid">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND INTRODUCTION & VALUE PROPOSITIONS -->
+    <section class="section section-bg-blush">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Filosofi & Komitmen</span>
+          <h2 class="section-title">Mengapa Memilih FLORE?</h2>
+          <div class="divider-flower"><i class="ri-shield-check-line"></i></div>
+          <p class="section-description">
+            Kami percaya bahwa sekuntum bunga memiliki kekuatan magis untuk merajut kedekatan rasa, menghidupkan senyuman, dan mentransformasi suasana ruangan.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-box">
+            <div class="feature-icon"><i class="ri-plant-line"></i></div>
+            <h3 class="feature-title">Fresh Petik Pagi</h3>
+            <p class="feature-text">
+              Bunga dipanen langsung dari perkebunan dataran tinggi mitra kami dan disimpan dalam suhu rantai dingin optimal agar tiba dalam kondisi paling prima.
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon"><i class="ri-palette-line"></i></div>
+            <h3 class="feature-title">Artisanal Floristry</h3>
+            <p class="feature-text">
+              Dirangkai satu per satu secara teliti oleh perangkai bunga berpengalaman, mengedepankan komposisi warna elegan dan estetika minimalis modern.
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon"><i class="ri-caravan-line"></i></div>
+            <h3 class="feature-title">Kurir Khusus Bunga</h3>
+            <p class="feature-text">
+              Pengiriman wilayah Sukoharjo, Solo, dan sekitarnya menggunakan armada berpendingin khusus untuk menjamin buket tidak layu atau tertiup angin di jalan.
+            </p>
+          </div>
+
+          <div class="feature-box">
+            <div class="feature-icon"><i class="ri-whatsapp-line"></i></div>
+            <h3 class="feature-title">Konsultasi Ramah</h3>
+            <p class="feature-text">
+              Pemesanan instan dan nyaman terhubung langsung ke WhatsApp Florist. Fleksibel menentukan waktu pengantaran kejutan bagi orang terkasih.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECOMMENDED PRODUCTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Pilihan Editor</span>
+          <h2 class="section-title">Rekomendasi Dekorasi Rumah</h2>
+          <div class="divider-flower"><i class="ri-home-4-line"></i></div>
+          <p class="section-description">
+            Padu padan vas keramik Nordic dan dedaunan segar untuk menciptakan atmosfer hunian yang tenang dan berkelas.
+          </p>
+        </div>
+
+        <div class="products-grid" id="home-recommended-grid">
+          <!-- Dynamically populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMER TESTIMONIALS -->
+    <section class="section section-bg-surface">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Cerita Senyuman</span>
+          <h2 class="section-title">Apa Kata Mereka Tentang FLORE</h2>
+          <div class="divider-flower"><i class="ri-chat-smile-2-line"></i></div>
+          <p class="section-description">
+            Kebahagiaan para pelanggan di Sukoharjo dan Solo Raya saat menerima rangkaian bunga segar kami.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-rating">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Pesan buket Classic Red Rose untuk anniversary pernikahan di Solo. Bunganya segar luar biasa, wrapping dusty rose-nya rapi dan sangat mewah! Istri saya sampai terharu. Pelayanan via WhatsApp sangat ramah dan tepat waktu."
+            </p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Pelanggan FLORE" class="author-avatar">
+              <div class="author-info">
+                <h5>Annisa Pratiwi</h5>
+                <p>Konsumen Solo Baru, Sukoharjo</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-rating">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Fitur Custom Bouquet Studio di website FLORE juara banget! Saya bisa tentukan sendiri bunga matahari, jumlah tangkai, sampai warna wrapping dan kartu ucapan. Estimasi harganya transparan dan langsung nyambung ke WA admin tanpa ribet."
+            </p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80" alt="Pelanggan FLORE" class="author-avatar">
+              <div class="author-info">
+                <h5>Bagus Dananjaya</h5>
+                <p>Alumni UNS Solo (Hadiah Wisuda)</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-rating">
+              <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+            </div>
+            <p class="testimonial-quote">
+              "Vas keramik Nordic Donut dan daun Eucalyptus Cinerea-nya bikin ruang tamu rumah saya di Kartasura kelihatan kayak kafe estetik di Pinterest. Daunnya wangi menthol alami dan tahan berminggu-minggu."
+            </p>
+            <div class="testimonial-author">
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=150&q=80" alt="Pelanggan FLORE" class="author-avatar">
+              <div class="author-info">
+                <h5>dr. Cynthia Wulandari</h5>
+                <p>Pecinta Home Decor, Kartasura</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FLORAL INSPIRATION / JOURNAL HIGHLIGHTS -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header text-center">
+          <span class="section-subtitle">Catatan Dari Florist</span>
+          <h2 class="section-title">Inspirasi & Edukasi Bunga</h2>
+          <div class="divider-flower"><i class="ri-book-open-line"></i></div>
+          <p class="section-description">
+            Pelajari makna filosofis di balik setiap kuntum bunga dan tips praktis agar bunga dalam vas Anda bertahan mekar lebih lama.
+          </p>
+        </div>
+
+        <div class="journal-grid">
+          <article class="journal-card">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Tips Merawat Bunga" class="journal-card-image">
+            <div class="journal-card-body">
+              <div class="journal-meta">
+                <span>Tips Florist</span>
+                <span>•</span>
+                <span>5 Menit Baca</span>
+              </div>
+              <h3 class="journal-title">
+                <a href="journal.html#care-tips">Rahasia Bunga Segar di Dalam Vas Bertahan Hingga 14 Hari</a>
+              </h3>
+              <p class="journal-excerpt">
+                Memotong tangkai dengan sudut 45 derajat, mengganti air bersih tiap dua hari, dan trik menggunakan nutrisi chrysal untuk memperpanjang masa mekar kelopak mawar.
+              </p>
+              <a href="journal.html#care-tips" class="journal-readmore">
+                <span>Baca Selengkapnya</span>
+                <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="journal-card">
+            <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=600&q=80" alt="Makna Warna Bunga" class="journal-card-image">
+            <div class="journal-card-body">
+              <div class="journal-meta">
+                <span>Filosofi Bunga</span>
+                <span>•</span>
+                <span>4 Menit Baca</span>
+              </div>
+              <h3 class="journal-title">
+                <a href="journal.html#color-meanings">Makna Tersembunyi di Balik Spektrum Warna Tulip dan Mawar</a>
+              </h3>
+              <p class="journal-excerpt">
+                Jangan salah memilih warna untuk momen spesial Anda! Kenali bahasa rahasia warna bunga mulai dari putih suci, dusty pink romantis, hingga kuning ceria.
+              </p>
+              <a href="journal.html#color-meanings" class="journal-readmore">
+                <span>Baca Selengkapnya</span>
+                <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="journal-card">
+            <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=600&q=80" alt="Dekorasi Rumah dengan Vas" class="journal-card-image">
+            <div class="journal-card-body">
+              <div class="journal-meta">
+                <span>Home Decor</span>
+                <span>•</span>
+                <span>6 Menit Baca</span>
+              </div>
+              <h3 class="journal-title">
+                <a href="journal.html#home-decor">Panduan Menata Vas Estetik untuk Interior Bernuansa Skandinavia</a>
+              </h3>
+              <p class="journal-excerpt">
+                Bagaimana cara memilih jenis vas (bud vase, silinder kaca, atau keramik matte) yang selaras dengan tema furnitur ruang tamu modern minimalis.
+              </p>
+              <a href="journal.html#home-decor" class="journal-readmore">
+                <span>Baca Selengkapnya</span>
+                <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEWSLETTER SUBSCRIPTION -->
+    <section class="section-sm">
+      <div class="container">
+        <div class="newsletter-box">
+          <span class="badge badge-bestseller" style="margin-bottom: 0.8rem;">FLORE Society</span>
+          <h3>Dapatkan Inspirasi Rangkaian & Akses Promo Rahasia</h3>
+          <p>
+            Daftarkan email Anda untuk menerima inspirasi dekorasi bunga musiman dan voucher diskon khusus pelanggan setia wilayah Sukoharjo & Solo.
+          </p>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Masukkan alamat email Anda..." required>
+            <button type="submit" class="btn btn-primary">
+              <i class="ri-mail-send-line"></i> Berlangganan
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Complete Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">FLORE</span>
+          <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: var(--color-dusty-rose); text-transform: uppercase; margin-top: 2px;">Fresh Flower Market & Home Decor</div>
+          <p class="footer-description">
+            "A Little Bloom, A Lot of Beauty." Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah untuk wilayah Sukoharjo, Solo, dan sekitarnya.
+          </p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="TikTok"><i class="ri-tiktok-line"></i></a>
+            <a href="https://wa.me/6287733956596" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+            <a href="mailto:halo@floreflorist.com" class="footer-social-btn" aria-label="Email"><i class="ri-mail-line"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigasi Utama</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="shop.html" class="footer-link">Shop / All Products</a></li>
+            <li><a href="bouquets.html" class="footer-link">Ready Bouquets</a></li>
+            <li><a href="custom-bouquet.html" class="footer-link">Custom Bouquet Studio</a></li>
+            <li><a href="about.html" class="footer-link">About FLORE</a></li>
+            <li><a href="journal.html" class="footer-link">Floral Journal</a></li>
+            <li><a href="contact.html" class="footer-link">Contact & Lokasi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Koleksi Bunga</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=fresh-flowers" class="footer-link">Fresh Cut Flowers</a></li>
+            <li><a href="shop.html?category=leaves-greenery" class="footer-link">Foliage & Greenery</a></li>
+            <li><a href="shop.html?category=bouquets" class="footer-link">Buket Hadiah & Wisuda</a></li>
+            <li><a href="shop.html?category=vases-pots" class="footer-link">Vas Kaca & Keramik</a></li>
+            <li><a href="shop.html?category=accessories" class="footer-link">Flower Food & Gunting</a></li>
+            <li><a href="cart.html" class="footer-link">Keranjang Belanja</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Studio & Layanan</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <i class="ri-map-pin-2-line"></i>
+              <span>Jl. Jenderal Sudirman No. 88, Gabusan, Jombor, Kec. Bendosari, Kabupaten Sukoharjo, Jawa Tengah 57512</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-whatsapp-line"></i>
+              <span>WhatsApp Admin: <a href="https://wa.me/6287733956596" target="_blank" style="color: var(--color-dusty-rose); font-weight: 600;">0877-3395-6596</a></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-time-line"></i>
+              <span>Senin - Minggu: 08.00 - 20.00 WIB</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-truck-line"></i>
+              <span>Area Layanan: Sukoharjo, Surakarta (Solo), Karanganyar, Boyolali, Klaten, Wonogiri, Sragen.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div>
+            &copy; 2026 FLORE Florist Indonesia. Hak Cipta Dilindungi Undang-Undang.
+          </div>
+          <div>
+            Sistem Pemesanan Tahap 1: Terhubung Resmi ke WhatsApp Admin FLORE.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Action Button -->
+  <a href="https://wa.me/6287733956596" class="floating-whatsapp-btn" target="_blank" rel="noopener" aria-label="Hubungi Florist via WhatsApp">
+    <i class="ri-whatsapp-line"></i>
+    <span class="floating-whatsapp-tooltip">Chat Florist FLORE</span>
+  </a>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="back-to-top-btn" aria-label="Kembali ke atas">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- Core Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Homepage Rendering Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // 1. Render Kategori Pilihan
+      const catGrid = document.getElementById("home-categories-grid");
+      if (catGrid && FLORE_CATEGORIES) {
+        let catHtml = "";
+        FLORE_CATEGORIES.filter(c => c.id !== "all").forEach(cat => {
+          catHtml += `
+            <a href="shop.html?category=${cat.id}" class="category-card">
+              <div class="category-icon-wrap"><i class="${cat.icon}"></i></div>
+              <h3 class="category-name">${cat.name}</h3>
+              <div class="category-count">${cat.count} Produk Pilihan</div>
+              <span class="category-link-btn">Lihat Koleksi <i class="ri-arrow-right-line"></i></span>
+            </a>
+          `;
+        });
+        catGrid.innerHTML = catHtml;
+      }
+
+      // 2. Render Best Sellers (4 produk)
+      const bestSellersGrid = document.getElementById("home-bestsellers-grid");
+      if (bestSellersGrid) {
+        const bestSellers = FLORE_DB.getByBadge("Best Seller").slice(0, 4);
+        bestSellersGrid.innerHTML = bestSellers.map(p => renderProductCard(p)).join("");
+      }
+
+      // 3. Render New Arrivals (4 produk)
+      const newArrivalsGrid = document.getElementById("home-newarrivals-grid");
+      if (newArrivalsGrid) {
+        const newArrivals = FLORE_PRODUCTS.filter(p => p.badge && (p.badge.includes("New") || p.badge.includes("Signature"))).slice(0, 4);
+        newArrivalsGrid.innerHTML = newArrivals.map(p => renderProductCard(p)).join("");
+      }
+
+      // 4. Render Recommended (4 produk dekor / vas)
+      const recGrid = document.getElementById("home-recommended-grid");
+      if (recGrid) {
+        const recs = FLORE_DB.getByCategory("vases-pots").slice(0, 4);
+        recGrid.innerHTML = recs.map(p => renderProductCard(p)).join("");
+      }
+    });
+  </script>
+</body>
+</html>

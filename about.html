@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tentang Kami - FLORE Florist & Home Decor</title>
+  <meta name="description" content="Cerita brand, visi, misi, dan filosofi keindahan artisanal di balik FLORE. Toko bunga modern terpercaya di Sukoharjo dan Solo Raya.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 5rem;
+    }
+    .about-img-frame {
+      border-radius: 200px 200px 24px 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      border: 8px solid var(--color-white);
+      height: 520px;
+    }
+    .about-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .vision-mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+      margin: 3.5rem 0;
+    }
+    .vision-card {
+      background-color: var(--color-white);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+    .vision-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-full);
+      background-color: var(--color-soft-blush);
+      color: var(--color-dusty-rose-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .value-card {
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 2.2rem;
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+    .value-number {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--color-dusty-rose);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-left">
+        <span class="topbar-badge">Solo Raya & Sukoharjo</span>
+        <span>Studio Florist Artisanal | Buka Setiap Hari 08.00 - 20.00 WIB</span>
+      </div>
+      <div class="topbar-right">
+        <a href="https://wa.me/6287733956596" class="topbar-link" target="_blank" rel="noopener">
+          <i class="ri-whatsapp-line"></i> Order via WhatsApp: 0877-3395-6596
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <button type="button" class="mobile-menu-toggle" aria-label="Buka Menu Navigasi">
+          <i class="ri-menu-line"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo">
+          <span class="brand-name">FLORE</span>
+          <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop / All Products</a></li>
+          <li><a href="bouquets.html" class="nav-link">Bouquets</a></li>
+          <li><a href="about.html" class="nav-link active">About Us</a></li>
+          <li><a href="journal.html" class="nav-link">Journal</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="header-action-btn header-search-trigger" aria-label="Cari Bunga">
+            <i class="ri-search-line"></i>
+          </button>
+          <button type="button" class="header-action-btn header-wishlist-trigger" aria-label="Wishlist Favorit">
+            <i class="ri-heart-line"></i>
+            <span class="badge-count wishlist-count-badge hidden">0</span>
+          </button>
+          <a href="cart.html" class="header-action-btn" aria-label="Keranjang Belanja">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="badge-count cart-count-badge hidden">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-backdrop">
+    <div class="mobile-nav-drawer">
+      <div class="mobile-nav-header">
+        <div>
+          <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
+          <div style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</div>
+        </div>
+        <button type="button" class="mobile-nav-close" aria-label="Tutup Menu">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html" class="mobile-nav-link">Home <i class="ri-arrow-right-s-line"></i></a>
+        <a href="shop.html" class="mobile-nav-link">Shop / All Products <i class="ri-arrow-right-s-line"></i></a>
+        <a href="bouquets.html" class="mobile-nav-link">Ready Bouquets <i class="ri-arrow-right-s-line"></i></a>
+        <a href="about.html" class="mobile-nav-link active">About FLORE <i class="ri-arrow-right-s-line"></i></a>
+        <a href="journal.html" class="mobile-nav-link">Floral Journal & Tips <i class="ri-arrow-right-s-line"></i></a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Lokasi <i class="ri-arrow-right-s-line"></i></a>
+        <a href="cart.html" class="mobile-nav-link" style="margin-top: 1rem; background-color: var(--color-soft-blush);">
+          <span><i class="ri-shopping-bag-line" style="margin-right: 6px;"></i> Keranjang Belanja</span>
+          <span class="badge-count cart-count-badge" style="position: static;">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop">
+    <div class="search-modal-box">
+      <div class="search-input-header">
+        <i class="ri-search-line"></i>
+        <input type="text" class="search-live-input" placeholder="Cari mawar, buket wisuda, lily, vas kaca..." autocomplete="off">
+        <button type="button" class="search-modal-close-btn" aria-label="Tutup Pencarian"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="search-results-container">
+        <p class="text-center text-muted" style="padding: 2rem 0;">Ketik nama bunga atau kata kunci untuk mulai mencari...</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container">
+        <span class="section-subtitle">Our Heritage & Passion</span>
+        <h1 class="page-title">Tentang FLORE</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <span>Tentang Kami</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRAND STORY SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="about-story-grid">
+          <div class="about-img-frame">
+            <img src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=900&q=80" alt="Florist FLORE Merangkai Bunga">
+          </div>
+
+          <div>
+            <span class="section-subtitle">Cerita Perjalanan Kami</span>
+            <h2 class="section-title">Merajut Kehangatan Rasa Lewat Sentuhan Keindahan Flora</h2>
+            <div class="divider-flower" style="justify-content: flex-start; margin-left: 0;"><i class="ri-flower-line"></i></div>
+            
+            <p style="font-size: 1.05rem; line-height: 1.8;">
+              Berdiri di jantung <b>Kabupaten Sukoharjo</b> dan melayani keindahan seluruh kawasan <b>Solo Raya</b>, <strong>FLORE</strong> lahir dari kecintaan mendalam terhadap seni floristry modern yang bersih, anggun, dan bernyawa.
+            </p>
+
+            <p style="font-size: 1.05rem; line-height: 1.8;">
+              Bagi kami, bunga bukan sekadar objek dekoratif yang dipotong. Setiap kuntum mawar, lekuk kelopak lily, dan desau daun eucalyptus adalah duta perasaan yang tak sanggup diutarakan oleh kata-kata. Kami menghadirkan konsep perpaduan antara <em>Fresh Flower Market</em> berkualitas tinggi langsung dari petani perkebunan dataran tinggi dengan kurasi perlengkapan <em>Home Decor</em> estetik yang mempercantik hunian Anda.
+            </p>
+
+            <div style="background-color: var(--color-soft-blush); padding: 1.5rem; border-radius: var(--radius-md); border-left: 4px solid var(--color-dusty-rose); margin-top: 1.5rem;">
+              <h4 style="font-family: var(--font-serif); font-size: 1.25rem; margin-bottom: 0.3rem;">"A Little Bloom, A Lot of Beauty."</h4>
+              <p style="font-size: 0.9rem; margin: 0; color: var(--color-charcoal-light);">
+                Sebuah kuncup mungil yang mekar mampu menghadirkan sejuta kebahagiaan dan kehangatan abadi di tengah kesibukan hidup kita.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISION & MISSION -->
+        <div class="vision-mission-grid">
+          <div class="vision-card">
+            <div class="vision-icon"><i class="ri-eye-line"></i></div>
+            <h3>Visi Kami</h3>
+            <p style="font-size: 1.02rem; line-height: 1.8; margin-top: 1rem;">
+              Menjadi destinasi florist modern dan kurator home decor floral nomor satu di Jawa Tengah, khususnya Sukoharjo dan Solo Raya, yang dikenal atas kesegaran bunga prima, ketulusan pelayanan, dan estetika desain rangkaian yang tak tertandingi.
+            </p>
+          </div>
+
+          <div class="vision-card">
+            <div class="vision-icon"><i class="ri-compass-3-line"></i></div>
+            <h3>Misi Kami</h3>
+            <ul style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; font-size: 0.98rem; line-height: 1.7; padding-left: 1.2rem; list-style: disc;">
+              <li>Menjaga rantai dingin (cold-chain) terstandar agar seluruh bunga potong tiba dalam kondisi paling segar di tangan konsumen.</li>
+              <li>Memberikan kebebasan berekspresi kepada pembeli melalui fitur Custom Bouquet Studio untuk merangkai buket personal yang unik.</li>
+              <li>Menyediakan proses pemesanan yang cepat, manusiawi, dan tanpa hambatan teknis melalui integrasi WhatsApp Click to Chat.</li>
+              <li>Mendukung para petani bunga lokal di dataran tinggi Jawa Tengah melalui kemitraan yang berkelanjutan dan adil.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- OUR VALUES -->
+        <div style="margin-top: 5rem;">
+          <div class="section-header text-center">
+            <span class="section-subtitle">Pilar Karakter Brand</span>
+            <h2 class="section-title">Nilai & Komitmen FLORE</h2>
+            <div class="divider-flower"><i class="ri-medal-line"></i></div>
+          </div>
+
+          <div class="values-grid">
+            <div class="value-card">
+              <div class="value-number">01</div>
+              <h4>Uncompromising Freshness</h4>
+              <p style="font-size: 0.88rem; color: var(--color-charcoal-light); margin-top: 0.5rem;">
+                Hanya bunga potong Grade A dan varietas unggul yang lolos uji sortir harian kami. Kuncup yang cacat tidak akan pernah masuk ke dalam buket Anda.
+              </p>
+            </div>
+
+            <div class="value-card">
+              <div class="value-number">02</div>
+              <h4>Artisanal Craftsmanship</h4>
+              <p style="font-size: 0.88rem; color: var(--color-charcoal-light); margin-top: 0.5rem;">
+                Setiap rangkaian buket adalah hasil karya seni rupa floral tangan manusia, bukan hasil produksi pabrikan massal yang seragam tanpa jiwa.
+              </p>
+            </div>
+
+            <div class="value-card">
+              <div class="value-number">03</div>
+              <h4>Local Heart, Global Aesthetic</h4>
+              <p style="font-size: 0.88rem; color: var(--color-charcoal-light); margin-top: 0.5rem;">
+                Berakar kuat melayani masyarakat Solo dan Sukoharjo dengan mengadopsi standar tren tata bunga editorial Skandinavia dan Korea yang anggun.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA STUDIO VISIT -->
+    <section class="section-sm section-bg-blush text-center">
+      <div class="container container-narrow">
+        <h2>Ingin Berdiskusi Langsung dengan Florist Kami?</h2>
+        <p style="margin: 1rem auto 2rem; max-width: 580px;">
+          Punya ide rangkaian khusus untuk pernikahan intim, dekorasi panggung, atau buket kejutan anniversary? Florist FLORE siap membantu merancang buket terbaik sesuai anggaran Anda.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="https://wa.me/6287733956596" target="_blank" class="btn btn-whatsapp btn-lg">
+            <i class="ri-whatsapp-line"></i> Konsultasi Bunga via WhatsApp
+          </a>
+          <a href="custom-bouquet.html" class="btn btn-outline btn-lg">
+            <i class="ri-palette-line"></i> Coba Rangkai Buket Sendiri
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">FLORE</span>
+          <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: var(--color-dusty-rose); text-transform: uppercase; margin-top: 2px;">Fresh Flower Market & Home Decor</div>
+          <p class="footer-description">
+            "A Little Bloom, A Lot of Beauty." Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah untuk wilayah Sukoharjo, Solo, dan sekitarnya.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigasi Utama</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="shop.html" class="footer-link">Shop / All Products</a></li>
+            <li><a href="bouquets.html" class="footer-link">Ready Bouquets</a></li>
+            <li><a href="custom-bouquet.html" class="footer-link">Custom Bouquet Studio</a></li>
+            <li><a href="cart.html" class="footer-link">Keranjang Belanja</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Informasi Toko</h4>
+          <ul class="footer-links">
+            <li><a href="about.html" class="footer-link">Profil FLORE</a></li>
+            <li><a href="journal.html" class="footer-link">Tips Perawatan Bunga</a></li>
+            <li><a href="contact.html" class="footer-link">Kontak Studio</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Studio Sukoharjo</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <i class="ri-map-pin-2-line"></i>
+              <span>Jl. Jenderal Sudirman No. 88, Jombor, Sukoharjo, Solo Raya</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-whatsapp-line"></i>
+              <span>WhatsApp: 0877-3395-6596</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div>&copy; 2026 FLORE Florist Indonesia.</div>
+          <div>Sukoharjo & Solo Raya.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <a href="https://wa.me/6287733956596" class="floating-whatsapp-btn" target="_blank" rel="noopener" aria-label="Hubungi Florist via WhatsApp">
+    <i class="ri-whatsapp-line"></i>
+    <span class="floating-whatsapp-tooltip">Chat Florist FLORE</span>
+  </a>
+
+  <button type="button" class="back-to-top-btn" aria-label="Kembali ke atas">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- Core Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

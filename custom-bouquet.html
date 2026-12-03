@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Bouquet Studio - Rangkai Buket Sendiri | FLORE Florist</title>
+  <meta name="description" content="Rangkai buket bunga impian Anda sendiri dengan kombinasi beberapa jenis bunga sekaligus. Tentukan grade, warna, jumlah tangkai, wrapping, pita, dan kartu ucapan personal.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .custom-bouquet-workspace {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .step-card {
+      background-color: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      padding: 2.2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .step-number {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-full);
+      background-color: var(--color-dusty-rose);
+      color: var(--color-white);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-title-text h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.15rem;
+    }
+    .step-title-text p {
+      font-size: 0.85rem;
+      color: var(--color-charcoal-muted);
+      margin: 0;
+    }
+    .flower-pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.5rem;
+    }
+    .flower-pick-card {
+      border: 1.5px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      text-align: center;
+      transition: all var(--transition-fast);
+      background-color: var(--color-white);
+    }
+    .flower-pick-card:hover {
+      border-color: var(--color-dusty-rose);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+    .flower-pick-img {
+      width: 100%;
+      height: 82px;
+      object-fit: cover;
+    }
+    .flower-pick-info {
+      padding: 0.5rem 0.35rem;
+    }
+    .flower-pick-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 0.2rem;
+    }
+    .flower-pick-price {
+      font-size: 0.72rem;
+      color: var(--color-dusty-rose-dark);
+      font-weight: 700;
+    }
+    /* Sticky Preview Board */
+    .custom-preview-board {
+      position: sticky;
+      top: 100px;
+      background-color: var(--color-white);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-md);
+    }
+    .preview-image-wrap {
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+      height: 220px;
+      position: relative;
+    }
+    .preview-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .preview-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin: 1.2rem 0;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+    }
+    .preview-summary-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      gap: 0.8rem;
+    }
+    .preview-summary-item strong {
+      color: var(--color-charcoal);
+      text-align: right;
+      max-width: 62%;
+    }
+    .preview-price-total {
+      background-color: var(--color-soft-blush);
+      border-radius: var(--radius-md);
+      padding: 1.2rem;
+      text-align: center;
+      margin-bottom: 1.2rem;
+    }
+    .preview-card-display {
+      background-color: #FAF9F6;
+      border: 1px dashed var(--color-dusty-rose);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.95rem;
+      color: var(--color-charcoal);
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-left">
+        <span class="topbar-badge">Solo Raya & Sukoharjo</span>
+        <span>Pengiriman Bunga Segar Berpendingin Khusus | Siap Kirim Hari Ini</span>
+      </div>
+      <div class="topbar-right">
+        <a href="https://wa.me/6287733956596" class="topbar-link" target="_blank" rel="noopener">
+          <i class="ri-whatsapp-line"></i> Order via WhatsApp: 0877-3395-6596
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <button type="button" class="mobile-menu-toggle" aria-label="Buka Menu Navigasi">
+          <i class="ri-menu-line"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo">
+          <span class="brand-name">FLORE</span>
+          <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop / All Products</a></li>
+          <li><a href="bouquets.html" class="nav-link active">Bouquets</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="journal.html" class="nav-link">Journal</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="header-action-btn header-search-trigger" aria-label="Cari Bunga">
+            <i class="ri-search-line"></i>
+          </button>
+          <button type="button" class="header-action-btn header-wishlist-trigger" aria-label="Wishlist Favorit">
+            <i class="ri-heart-line"></i>
+            <span class="badge-count wishlist-count-badge hidden">0</span>
+          </button>
+          <a href="cart.html" class="header-action-btn" aria-label="Keranjang Belanja">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="badge-count cart-count-badge hidden">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-backdrop">
+    <div class="mobile-nav-drawer">
+      <div class="mobile-nav-header">
+        <div>
+          <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
+          <div style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</div>
+        </div>
+        <button type="button" class="mobile-nav-close" aria-label="Tutup Menu">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html" class="mobile-nav-link">Home <i class="ri-arrow-right-s-line"></i></a>
+        <a href="shop.html" class="mobile-nav-link">Shop / All Products <i class="ri-arrow-right-s-line"></i></a>
+        <a href="bouquets.html" class="mobile-nav-link active">Ready Bouquets <i class="ri-arrow-right-s-line"></i></a>
+        <a href="about.html" class="mobile-nav-link">About FLORE <i class="ri-arrow-right-s-line"></i></a>
+        <a href="journal.html" class="mobile-nav-link">Floral Journal & Tips <i class="ri-arrow-right-s-line"></i></a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Lokasi <i class="ri-arrow-right-s-line"></i></a>
+        <a href="cart.html" class="mobile-nav-link" style="margin-top: 1rem; background-color: var(--color-soft-blush);">
+          <span><i class="ri-shopping-bag-line" style="margin-right: 6px;"></i> Keranjang Belanja</span>
+          <span class="badge-count cart-count-badge" style="position: static;">0</span>
+        </a>
+      </div>
+      <div class="mobile-nav-footer">
+        <div class="mobile-nav-contact">
+          <strong>FLORE Studio Sukoharjo</strong><br>
+          Jl. Jend. Sudirman No. 88, Jombor, Sukoharjo.<br>
+          <span style="font-size: 0.8rem; color: var(--color-charcoal-muted);">Buka Setiap Hari: 08.00 - 20.00 WIB</span>
+        </div>
+        <a href="https://wa.me/6287733956596" target="_blank" class="btn btn-whatsapp btn-sm btn-block">
+          <i class="ri-whatsapp-line"></i> Chat WhatsApp Florist
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop">
+    <div class="search-modal-box">
+      <div class="search-input-header">
+        <i class="ri-search-line"></i>
+        <input type="text" class="search-live-input" placeholder="Cari mawar, buket wisuda, lily, vas kaca..." autocomplete="off">
+        <button type="button" class="search-modal-close-btn" aria-label="Tutup Pencarian"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="search-results-container">
+        <p class="text-center text-muted" style="padding: 2rem 0;">Ketik nama bunga atau kata kunci untuk mulai mencari...</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="custom-bouquet-builder">
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container">
+        <span class="section-subtitle">Bespoke Floral Workshop</span>
+        <h1 class="page-title">Custom Bouquet Studio</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <a href="bouquets.html">Bouquets</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <span>Rangkai Buket Sendiri</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM BUILDER WORKSPACE -->
+    <section class="section">
+      <div class="container">
+        <div class="custom-bouquet-workspace">
+          <!-- LEFT: STEP-BY-STEP CONFIGURATOR -->
+          <div class="custom-steps-column">
+            
+            <!-- Step 1: Multi-Flower Selection -->
+            <div class="step-card">
+              <div class="step-header">
+                <div class="step-number">1</div>
+                <div class="step-title-text">
+                  <h3>Pilih Komposisi Bunga (Bisa Lebih dari Satu Jenis)</h3>
+                  <p>Atur jenis bunga, grade, warna, dan jumlah tangkai secara independen untuk setiap bunga.</p>
+                </div>
+              </div>
+
+              <!-- Daftar Pilihan Bunga Aktif -->
+              <div id="custom-flower-rows-container" class="custom-flower-rows-list">
+                <!-- Diisi dinamis oleh custom-bouquet.js -->
+              </div>
+
+              <!-- Tombol Tambah Jenis Bunga -->
+              <button type="button" id="btn-add-flower-row" class="btn btn-block btn-add-flower-row">
+                <i class="ri-add-circle-line"></i> Tambah Jenis Bunga
+              </button>
+
+              <!-- Quick Pick Visual Palette -->
+              <div style="margin-top: 1.8rem; padding-top: 1.4rem; border-top: 1px solid var(--border-light);">
+                <div style="font-size: 0.85rem; font-weight: 600; color: var(--color-charcoal-light);">
+                  <i class="ri-sparkling-line" style="color: var(--color-dusty-rose-dark);"></i> Tambah Cepat dari Galeri Bunga:
+                </div>
+                <div class="flower-pick-grid">
+                  <div class="flower-pick-card" data-id="rose">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Mawar Segar" class="flower-pick-img">
+                    <div class="flower-pick-info">
+                      <div class="flower-pick-name">+ Mawar Segar</div>
+                      <div class="flower-pick-price">Rp 15.000 / tgk</div>
+                    </div>
+                  </div>
+
+                  <div class="flower-pick-card" data-id="tulip">
+                    <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=400&q=80" alt="Tulip Belanda" class="flower-pick-img">
+                    <div class="flower-pick-info">
+                      <div class="flower-pick-name">+ Tulip Holland</div>
+                      <div class="flower-pick-price">Rp 35.000 / tgk</div>
+                    </div>
+                  </div>
+
+                  <div class="flower-pick-card" data-id="lily">
+                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80" alt="Lily Casablanca" class="flower-pick-img">
+                    <div class="flower-pick-info">
+                      <div class="flower-pick-name">+ Lily Oriental</div>
+                      <div class="flower-pick-price">Rp 45.000 / tgk</div>
+                    </div>
+                  </div>
+
+                  <div class="flower-pick-card" data-id="sunflower">
+                    <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=400&q=80" alt="Bunga Matahari" class="flower-pick-img">
+                    <div class="flower-pick-info">
+                      <div class="flower-pick-name">+ Bunga Matahari</div>
+                      <div class="flower-pick-price">Rp 20.000 / tgk</div>
+                    </div>
+                  </div>
+
+                  <div class="flower-pick-card" data-id="hydrangea">
+                    <img src="https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=400&q=80" alt="Hydrangea" class="flower-pick-img">
+                    <div class="flower-pick-info">
+                      <div class="flower-pick-name">+ Hydrangea</div>
+                      <div class="flower-pick-price">Rp 38.000 / tgk</div>
+                    </div>
+                  </div>
+
+                  <div class="flower-pick-card" data-id="lisianthus">
+                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80" alt="Lisianthus" class="flower-pick-img">
+                    <div class="flower-pick-info">
+                      <div class="flower-pick-name">+ Lisianthus</div>
+                      <div class="flower-pick-price">Rp 24.000 / tgk</div>
+                    </div>
+                  </div>
+
+                  <div class="flower-pick-card" data-id="babys-breath">
+                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=400&q=80" alt="Baby's Breath" class="flower-pick-img">
+                    <div class="flower-pick-info">
+                      <div class="flower-pick-name">+ Baby's Breath</div>
+                      <div class="flower-pick-price">Rp 25.000 / bndl</div>
+                    </div>
+                  </div>
+
+                  <div class="flower-pick-card" data-id="carnation">
+                    <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=400&q=80" alt="Carnation" class="flower-pick-img">
+                    <div class="flower-pick-info">
+                      <div class="flower-pick-name">+ Anyelir</div>
+                      <div class="flower-pick-price">Rp 14.000 / tgk</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Wrapping Paper & Warna -->
+            <div class="step-card">
+              <div class="step-header">
+                <div class="step-number">2</div>
+                <div class="step-title-text">
+                  <h3>Bahan & Warna Kertas Wrapping</h3>
+                  <p>Sentuhan estetika pembungkus bergaya floral couture Korea.</p>
+                </div>
+              </div>
+
+              <div class="variation-group">
+                <label class="variation-label">Tipe Kertas Pembungkus</label>
+                <div class="variation-options-grid">
+                  <button type="button" class="variation-btn wrap-type-btn active" data-id="korean-matte">Korean Matte Waterproof Film (+Rp 20.000)</button>
+                  <button type="button" class="variation-btn wrap-type-btn" data-id="rustic-kraft">Natural Rustic Brown Kraft (+Rp 15.000)</button>
+                  <button type="button" class="variation-btn wrap-type-btn" data-id="frosted-cellophane">Frosted Cloud Cellophane (+Rp 22.000)</button>
+                  <button type="button" class="variation-btn wrap-type-btn" data-id="velvet-dual">Dual-Tone Velvet Paper (+Rp 28.000)</button>
+                </div>
+              </div>
+
+              <div class="variation-group" style="margin-top: 1.5rem;">
+                <label class="variation-label">Pilihan Warna Wrapping</label>
+                <div class="variation-options-grid">
+                  <button type="button" class="variation-btn wrap-color-btn active" data-id="dusty-rose">
+                    <span class="color-swatch-circle" style="background-color: #D9A7B5;"></span> Dusty Rose
+                  </button>
+                  <button type="button" class="variation-btn wrap-color-btn" data-id="sage-green">
+                    <span class="color-swatch-circle" style="background-color: #A8B6A0;"></span> Sage Green
+                  </button>
+                  <button type="button" class="variation-btn wrap-color-btn" data-id="soft-blush">
+                    <span class="color-swatch-circle" style="background-color: #F8EDEF;"></span> Soft Blush
+                  </button>
+                  <button type="button" class="variation-btn wrap-color-btn" data-id="pure-white">
+                    <span class="color-swatch-circle" style="background-color: #FFFFFF;"></span> Pure White
+                  </button>
+                  <button type="button" class="variation-btn wrap-color-btn" data-id="midnight-black">
+                    <span class="color-swatch-circle" style="background-color: #2B282B;"></span> Midnight Charcoal
+                  </button>
+                  <button type="button" class="variation-btn wrap-color-btn" data-id="warm-kraft">
+                    <span class="color-swatch-circle" style="background-color: #C8AD7F;"></span> Earthy Kraft
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Pita & Kartu Ucapan Personal -->
+            <div class="step-card">
+              <div class="step-header">
+                <div class="step-number">3</div>
+                <div class="step-title-text">
+                  <h3>Pita & Kartu Ucapan Personal</h3>
+                  <p>Sampaikan pesan tulus terdalam Anda yang akan kami cetak rapi pada kartu.</p>
+                </div>
+              </div>
+
+              <div class="variation-group">
+                <label class="variation-label">Jenis Pita Pembungkus</label>
+                <div class="variation-options-grid">
+                  <button type="button" class="variation-btn ribbon-type-btn active" data-id="satin-double">Satin Double-Face (+Rp 8.000)</button>
+                  <button type="button" class="variation-btn ribbon-type-btn" data-id="organza-sheer">Sheer Organza Shimmer (+Rp 10.000)</button>
+                  <button type="button" class="variation-btn ribbon-type-btn" data-id="rustic-jute">Rustic Twine Jute (+Rp 5.000)</button>
+                  <button type="button" class="variation-btn ribbon-type-btn" data-id="velvet-luxe">Luxe Velvet Ribbon (+Rp 14.000)</button>
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 1.5rem;">
+                <label class="form-label" for="custom-card-select">Desain Kartu Ucapan</label>
+                <select id="custom-card-select" class="form-control form-select">
+                  <option value="birthday">Happy Birthday Gold Foil (+Rp 10.000)</option>
+                  <option value="graduation">Happy Graduation & Success (+Rp 10.000)</option>
+                  <option value="anniversary">Happy Anniversary My Love (+Rp 10.000)</option>
+                  <option value="congratulations">Congratulations on Your Special Day (+Rp 10.000)</option>
+                  <option value="blank">Kartu Polos FLORE (Tulis Sendiri - Gratis)</option>
+                  <option value="none">Tanpa Kartu Ucapan</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="custom-card-message">
+                  Isi Pesan Kartu Ucapan
+                  <span style="font-weight: 400; color: var(--color-charcoal-muted);">(Maksimal 250 karakter)</span>
+                </label>
+                <textarea id="custom-card-message" class="form-control" rows="3" maxlength="250" placeholder="Tuliskan ucapan selamat atau pesan manis Anda di sini...">Selamat ulang tahun! Semoga hari-harimu selalu mekar seindah bunga ini.</textarea>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: LIVE STICKY PREVIEW BOARD (RINGKASAN KOMPOSISI BUKET) -->
+          <div class="custom-preview-column">
+            <div class="custom-preview-board">
+              <span class="section-subtitle" style="text-align: center; margin-bottom: 0.4rem;">Ringkasan Komposisi</span>
+              <h3 style="text-align: center; margin-bottom: 1.2rem;">Buket Kustom Anda</h3>
+
+              <div class="preview-image-wrap">
+                <img id="custom-preview-image" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Preview Buket">
+              </div>
+
+              <!-- Price Box -->
+              <div class="preview-price-total">
+                <div style="font-size: 0.85rem; color: var(--color-charcoal-muted); text-transform: uppercase; letter-spacing: 0.05em;">Estimasi Total Biaya</div>
+                <div id="custom-total-price" style="font-size: 2.1rem; font-weight: 700; color: var(--color-charcoal); font-family: var(--font-serif); margin-top: 4px;">
+                  Rp 0
+                </div>
+                <div style="font-size: 0.75rem; color: var(--color-sage-green-dark); margin-top: 4px;">
+                  <i class="ri-check-line"></i> Termasuk jasa perangkaian & foliage pelengkap
+                </div>
+              </div>
+
+              <!-- Multi-flower Composition List -->
+              <div style="margin-bottom: 1rem;">
+                <div style="font-size: 0.85rem; font-weight: 600; color: var(--color-charcoal); margin-bottom: 0.4rem; display: flex; justify-content: space-between;">
+                  <span>Komposisi Bunga:</span>
+                  <span id="summary-total-stems" style="color: var(--color-dusty-rose-dark);">0 Tangkai</span>
+                </div>
+                <div id="summary-flowers-composition" style="max-height: 200px; overflow-y: auto; padding-right: 4px;">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <!-- Summary Finishing Items -->
+              <div class="preview-summary-list">
+                <div class="preview-summary-item">
+                  <span>Jasa Aransemen & Foliage:</span>
+                  <strong id="summary-craft-fee">Rp 0</strong>
+                </div>
+                <div class="preview-summary-item">
+                  <span>Kertas Wrapping:</span>
+                  <strong id="summary-wrapping">Korean Matte Film</strong>
+                </div>
+                <div class="preview-summary-item">
+                  <span>Pita Pembungkus:</span>
+                  <strong id="summary-ribbon">Satin Double-Face</strong>
+                </div>
+                <div class="preview-summary-item">
+                  <span>Kartu Ucapan:</span>
+                  <strong id="summary-card">Happy Birthday Foil</strong>
+                </div>
+              </div>
+
+              <!-- Greeting Card Live Preview -->
+              <div style="margin-top: 0.8rem;">
+                <div style="font-size: 0.82rem; font-weight: 600; color: var(--color-charcoal-light); margin-bottom: 0.3rem;">
+                  <i class="ri-mail-line"></i> Pratinjau Kartu Ucapan:
+                </div>
+                <div class="preview-card-display" id="preview-card-message">
+                  Selamat ulang tahun! Semoga hari-harimu selalu mekar seindah bunga ini.
+                </div>
+              </div>
+
+              <!-- Add to Cart & Checkout CTAs -->
+              <div style="display: flex; flex-direction: column; gap: 0.7rem; margin-top: 1.6rem;">
+                <button type="button" id="add-custom-bouquet-to-cart" class="btn btn-primary btn-lg btn-block">
+                  <i class="ri-shopping-cart-2-line"></i> Masukkan ke Keranjang Belanja
+                </button>
+                <button type="button" id="checkout-custom-bouquet-now" class="btn btn-outline btn-block">
+                  <i class="ri-flashlight-line"></i> Langsung ke Checkout
+                </button>
+              </div>
+
+              <div style="text-align: center; margin-top: 1rem; font-size: 0.78rem; color: var(--color-charcoal-muted);">
+                <i class="ri-shield-check-line"></i> Dirangkai eksklusif sesuai komposisi Anda di studio Sukoharjo
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">FLORE</span>
+          <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: var(--color-dusty-rose); text-transform: uppercase; margin-top: 2px;">Fresh Flower Market & Home Decor</div>
+          <p class="footer-description">
+            "A Little Bloom, A Lot of Beauty." Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah untuk wilayah Sukoharjo, Solo, dan sekitarnya.
+          </p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="TikTok"><i class="ri-tiktok-line"></i></a>
+            <a href="https://wa.me/6287733956596" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+            <a href="mailto:halo@floreflorist.com" class="footer-social-btn" aria-label="Email"><i class="ri-mail-line"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigasi Utama</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="shop.html" class="footer-link">Shop / All Products</a></li>
+            <li><a href="bouquets.html" class="footer-link">Ready Bouquets</a></li>
+            <li><a href="custom-bouquet.html" class="footer-link">Custom Bouquet Studio</a></li>
+            <li><a href="about.html" class="footer-link">About FLORE</a></li>
+            <li><a href="journal.html" class="footer-link">Floral Journal</a></li>
+            <li><a href="contact.html" class="footer-link">Contact & Lokasi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Koleksi Bunga</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=fresh-flowers" class="footer-link">Fresh Cut Flowers</a></li>
+            <li><a href="shop.html?category=leaves-greenery" class="footer-link">Foliage & Greenery</a></li>
+            <li><a href="shop.html?category=bouquets" class="footer-link">Buket Hadiah & Wisuda</a></li>
+            <li><a href="shop.html?category=vases-pots" class="footer-link">Vas Kaca & Keramik</a></li>
+            <li><a href="shop.html?category=accessories" class="footer-link">Flower Food & Gunting</a></li>
+            <li><a href="cart.html" class="footer-link">Keranjang Belanja</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Studio & Layanan</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <i class="ri-map-pin-2-line"></i>
+              <span>Jl. Jenderal Sudirman No. 88, Gabusan, Jombor, Kec. Bendosari, Kabupaten Sukoharjo, Jawa Tengah 57512</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-whatsapp-line"></i>
+              <span>WhatsApp Admin: <a href="https://wa.me/6287733956596" target="_blank" style="color: var(--color-dusty-rose); font-weight: 600;">0877-3395-6596</a></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-time-line"></i>
+              <span>Senin - Minggu: 08.00 - 20.00 WIB</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div>
+            &copy; 2026 FLORE Florist Indonesia. Hak Cipta Dilindungi Undang-Undang.
+          </div>
+          <div>
+            Sistem Pemesanan Tahap 1: Terhubung Resmi ke WhatsApp Admin FLORE.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <a href="https://wa.me/6287733956596" class="floating-whatsapp-btn" target="_blank" rel="noopener" aria-label="Hubungi Florist via WhatsApp">
+    <i class="ri-whatsapp-line"></i>
+    <span class="floating-whatsapp-tooltip">Chat Florist FLORE</span>
+  </a>
+
+  <button type="button" class="back-to-top-btn" aria-label="Kembali ke atas">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- Core Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/custom-bouquet.js"></script>
+</body>
+</html>

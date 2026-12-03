@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Pesanan - FLORE Florist & Home Decor</title>
+  <meta name="description" content="Formulir pengisian data pembeli, jadwal pengantaran bunga segar, metode pembayaran, dan checkout WhatsApp resmi FLORE Sukoharjo & Solo.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .checkout-form-card {
+      background-color: var(--color-white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 2rem;
+    }
+    .checkout-card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.8rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .checkout-card-header i {
+      font-size: 1.6rem;
+      color: var(--color-dusty-rose);
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+    .checkout-sidebar-box {
+      background-color: var(--color-white);
+      border: 1.5px solid var(--border-medium);
+      border-radius: var(--radius-lg);
+      padding: 2.2rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 100px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      font-size: 0.95rem;
+    }
+    .summary-row.total-row {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 2px solid var(--border-light);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .info-callout-box {
+      background-color: var(--color-sage-light);
+      border: 1px solid #CFD9CB;
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.4rem;
+      margin-top: 1.2rem;
+      font-size: 0.88rem;
+      color: var(--color-charcoal);
+      line-height: 1.6;
+    }
+    .courier-callout-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      background-color: var(--color-soft-blush);
+      border: 1px solid #EBD4DA;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+      margin-bottom: 1.4rem;
+      font-size: 0.86rem;
+      color: var(--color-charcoal);
+    }
+    .notice-box-simulation {
+      background-color: #FFF9E6;
+      border: 1px solid #FFE082;
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      font-size: 0.82rem;
+      color: #856404;
+      line-height: 1.5;
+      margin-top: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-left">
+        <span class="topbar-badge">Solo Raya & Sukoharjo</span>
+        <span>Pengiriman Bunga Segar Berpendingin Khusus | Siap Kirim Hari Ini</span>
+      </div>
+      <div class="topbar-right">
+        <a href="https://wa.me/6287733956596" class="topbar-link" target="_blank" rel="noopener">
+          <i class="ri-whatsapp-line"></i> Order via WhatsApp: 0877-3395-6596
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <button type="button" class="mobile-menu-toggle" aria-label="Buka Menu Navigasi">
+          <i class="ri-menu-line"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo">
+          <span class="brand-name">FLORE</span>
+          <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link">Shop / All Products</a></li>
+          <li><a href="bouquets.html" class="nav-link">Bouquets</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="journal.html" class="nav-link">Journal</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="header-action-btn header-wishlist-trigger" aria-label="Wishlist Favorit">
+            <i class="ri-heart-line"></i>
+            <span class="badge-count wishlist-count-badge hidden">0</span>
+          </button>
+          <a href="cart.html" class="header-action-btn" aria-label="Kembali ke Keranjang">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="badge-count cart-count-badge hidden">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-backdrop">
+    <div class="mobile-nav-drawer">
+      <div class="mobile-nav-header">
+        <div>
+          <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
+          <div style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</div>
+        </div>
+        <button type="button" class="mobile-nav-close" aria-label="Tutup Menu">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html" class="mobile-nav-link">Home <i class="ri-arrow-right-s-line"></i></a>
+        <a href="shop.html" class="mobile-nav-link">Shop / All Products <i class="ri-arrow-right-s-line"></i></a>
+        <a href="bouquets.html" class="mobile-nav-link">Ready Bouquets <i class="ri-arrow-right-s-line"></i></a>
+        <a href="about.html" class="mobile-nav-link">About FLORE <i class="ri-arrow-right-s-line"></i></a>
+        <a href="journal.html" class="mobile-nav-link">Floral Journal & Tips <i class="ri-arrow-right-s-line"></i></a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Lokasi <i class="ri-arrow-right-s-line"></i></a>
+        <a href="cart.html" class="mobile-nav-link" style="margin-top: 1rem; background-color: var(--color-soft-blush);">
+          <span><i class="ri-shopping-bag-line" style="margin-right: 6px;"></i> Keranjang Belanja</span>
+          <span class="badge-count cart-count-badge" style="position: static;">0</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER -->
+    <section class="page-header">
+      <div class="container">
+        <span class="section-subtitle">Langkah Terakhir</span>
+        <h1 class="page-title">Checkout Pesanan Bunga</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <a href="cart.html">Keranjang</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <span>Checkout via WhatsApp</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT MAIN FORM -->
+    <section class="section">
+      <div class="container checkout-main-content">
+        <form id="checkout-form" class="checkout-layout">
+          
+          <!-- LEFT: FORM DATA PEMBELI, PENGIRIMAN & PEMBAYARAN -->
+          <div class="checkout-form-column">
+
+            <!-- Card 1: Metode & Jadwal Pengiriman -->
+            <div class="checkout-form-card">
+              <div class="checkout-card-header">
+                <i class="ri-truck-line"></i>
+                <div>
+                  <h3 style="font-size: 1.3rem; margin-bottom: 0.15rem;">Metode & Jadwal Pengiriman</h3>
+                  <p style="font-size: 0.85rem; color: var(--color-charcoal-muted); margin: 0;">Pilih antara pengantaran Kurir Khusus FLORE atau Ambil Sendiri di Studio FLORE.</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Pilih Metode Pengiriman:</label>
+                <div id="shipping-options-container">
+                  <!-- 2 opsi pengiriman resmi diisi oleh checkout.js -->
+                </div>
+              </div>
+
+              <!-- Info Lokasi & Petunjuk Pengambilan (Ditampilkan saat pilih Ambil Sendiri di FLORE) -->
+              <div id="pickup-studio-info" class="info-callout-box" style="display: none;">
+                <h4 style="font-size: 1.02rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.5rem;">
+                  <i class="ri-store-2-line" style="color: var(--color-sage-green-dark);"></i> Lokasi & Petunjuk Pengambilan di Studio FLORE
+                </h4>
+                <p style="margin-bottom: 0.5rem;">
+                  <strong>Alamat Studio:</strong> Jl. Jenderal Sudirman No. 88, Gabusan, Jombor, Kec. Bendosari, Kabupaten Sukoharjo, Jawa Tengah 57512<br>
+                  <strong>Jam Operasional:</strong> Senin - Minggu, 08.00 - 20.00 WIB | <strong>Biaya Pengiriman:</strong> GRATIS (Rp 0)
+                </p>
+                <ul style="list-style: decimal; padding-left: 1.25rem; margin-bottom: 0.7rem;">
+                  <li>Tunjukkan Nomor Pesanan dan nama pemesan di meja kasir FLORE Studio.</li>
+                  <li>Pengambilan dilakukan sesuai tanggal & slot jam yang dipilih setelah menerima konfirmasi siap dari admin WhatsApp.</li>
+                </ul>
+                <a href="https://maps.google.com/?q=Sukoharjo+Solo" target="_blank" rel="noopener" style="font-weight: 600; color: var(--color-sage-green-dark); display: inline-flex; align-items: center; gap: 0.35rem;">
+                  <i class="ri-map-pin-line"></i> Buka Lokasi Studio di Google Maps
+                </a>
+              </div>
+
+              <div class="form-grid-2" style="margin-top: 1.5rem;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" id="schedule-date-label" for="delivery-date">Tanggal Pengiriman <span class="required">*</span></label>
+                  <input type="date" id="delivery-date" class="form-control" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" id="schedule-slot-label" for="delivery-timeslot">Slot Waktu Pengantaran <span class="required">*</span></label>
+                  <select id="delivery-timeslot" class="form-control form-select" required>
+                    <!-- Populated from FLORE_CONFIG -->
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Card 2: Data Pembeli / Penerima & Alamat Pengiriman -->
+            <div class="checkout-form-card">
+              <div class="checkout-card-header">
+                <i class="ri-user-heart-line"></i>
+                <div>
+                  <h3 style="font-size: 1.3rem; margin-bottom: 0.15rem;">Data Pembeli / Penerima</h3>
+                  <p style="font-size: 0.85rem; color: var(--color-charcoal-muted); margin: 0;">Pastikan nomor WhatsApp aktif untuk konfirmasi foto rangkaian bunga Anda.</p>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="cust-fullname">Nama Lengkap <span class="required">*</span></label>
+                  <input type="text" id="cust-fullname" class="form-control" placeholder="Contoh: Bagas Dananjaya" required>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cust-phone">Nomor WhatsApp Aktif <span class="required">*</span></label>
+                  <input type="tel" id="cust-phone" class="form-control" placeholder="Contoh: 081234567890" required>
+                  <div class="form-help">Pesan rincian pesanan akan dikirim ke admin melalui WhatsApp ini.</div>
+                </div>
+              </div>
+
+              <!-- Info Alamat & Biaya Kurir Khusus FLORE -->
+              <div id="delivery-address-fields">
+                <div id="courier-info-banner" class="courier-callout-box">
+                  <i class="ri-information-line" style="font-size: 1.25rem; color: var(--color-dusty-rose-dark); flex-shrink: 0;"></i>
+                  <div>
+                    <strong>Informasi Pengiriman Kurir Khusus FLORE:</strong> Pengantaran menggunakan armada khusus bunga berpendingin di wilayah Sukoharjo, Solo, dan sekitarnya dengan estimasi biaya kirim <strong>Rp 20.000</strong>. Mohon lengkapi detail alamat tujuan di bawah ini.
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cust-address">Alamat Lengkap Pengiriman <span class="required">*</span></label>
+                  <textarea id="cust-address" class="form-control" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, nama perumahan..." required></textarea>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="cust-city">Kota / Kabupaten <span class="required">*</span></label>
+                    <select id="cust-city" class="form-control form-select" required>
+                      <option value="Kabupaten Sukoharjo">Kabupaten Sukoharjo (Solo Baru, Kartasura, Baki, Mojolaban, dll)</option>
+                      <option value="Kota Surakarta (Solo)">Kota Surakarta / Solo (Banjarsari, Laweyan, Jebres, Pasar Kliwon, Serengan)</option>
+                      <option value="Kabupaten Karanganyar">Kabupaten Karanganyar (Colomadu, Jaten, Gondangrejo, dll)</option>
+                      <option value="Kabupaten Boyolali">Kabupaten Boyolali</option>
+                      <option value="Kabupaten Klaten">Kabupaten Klaten</option>
+                      <option value="Kabupaten Wonogiri">Kabupaten Wonogiri</option>
+                      <option value="Kabupaten Sragen">Kabupaten Sragen</option>
+                      <option value="Kota Lainnya">Kota Lainnya di Jawa Tengah</option>
+                    </select>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="cust-district">Kecamatan <span class="required">*</span></label>
+                    <input type="text" id="cust-district" class="form-control" placeholder="Contoh: Grogol / Bendosari / Laweyan" required>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="cust-village">Kelurahan / Desa</label>
+                    <input type="text" id="cust-village" class="form-control" placeholder="Contoh: Madegondo / Jombor">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="cust-postal">Kode Pos</label>
+                    <input type="text" id="cust-postal" class="form-control" placeholder="Contoh: 57552">
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="cust-landmark">Patokan Alamat (Landmark)</label>
+                  <input type="text" id="cust-landmark" class="form-control" placeholder="Contoh: Sebelah barat Indomaret / Rumah pagar putih bunga kamboja">
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="cust-notes">Catatan Khusus Pelanggan</label>
+                <textarea id="cust-notes" class="form-control" rows="2" placeholder="Contoh: Tolong bungkus ekstra aman, mohon sertakan pesan di kartu, atau titipkan ke penerima di lobi."></textarea>
+              </div>
+            </div>
+
+            <!-- Card 3: Metode Pembayaran (Otomatis menyesuaikan Metode Pengiriman) -->
+            <div class="checkout-form-card">
+              <div class="checkout-card-header">
+                <i class="ri-hand-coin-line"></i>
+                <div>
+                  <h3 style="font-size: 1.3rem; margin-bottom: 0.15rem;">Metode Pembayaran</h3>
+                  <p id="payment-section-subtitle" style="font-size: 0.85rem; color: var(--color-charcoal-muted); margin: 0;">
+                    Metode pembayaran otomatis disesuaikan dengan opsi pengiriman yang Anda pilih.
+                  </p>
+                </div>
+              </div>
+
+              <div id="payment-methods-info-container">
+                <!-- Diisi dinamis oleh checkout.js berdasarkan metode pengiriman -->
+              </div>
+
+              <div class="notice-box-simulation">
+                <i class="ri-information-fill"></i>
+                <strong>Catatan Pemesanan WhatsApp:</strong> Setelah formulir ini dikirim, sistem akan menyusun rincian pesanan lengkap untuk dikirim melalui WhatsApp resmi FLORE. Anda tidak perlu melakukan pembayaran online pada halaman ini.
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: ORDER SUMMARY SIDEBAR -->
+          <div class="checkout-summary-column">
+            <div class="checkout-sidebar-box">
+              <h3 style="font-size: 1.35rem; margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--border-light);">
+                Ringkasan Pesanan
+              </h3>
+
+              <!-- Cart Items List in Sidebar -->
+              <div id="checkout-items-list" style="max-height: 320px; overflow-y: auto; margin-bottom: 1.2rem; padding-right: 4px;">
+                <!-- Dynamically rendered -->
+              </div>
+
+              <div class="summary-row">
+                <span>Subtotal Produk</span>
+                <strong id="summary-subtotal">Rp 0</strong>
+              </div>
+
+              <div class="summary-row">
+                <span>Biaya Pengiriman</span>
+                <strong id="summary-shipping" style="color: var(--color-dusty-rose-dark);">Rp 0</strong>
+              </div>
+
+              <div class="summary-row total-row">
+                <span>Total Pembayaran</span>
+                <strong id="summary-total" style="font-size: 1.5rem; color: var(--color-charcoal);">Rp 0</strong>
+              </div>
+
+              <button type="submit" class="btn btn-whatsapp btn-lg btn-block" style="margin-top: 1.8rem; font-size: 1.05rem;">
+                <i class="ri-whatsapp-line"></i> Lanjutkan Pesan via WhatsApp
+              </button>
+
+              <div style="text-align: center; margin-top: 1.2rem; font-size: 0.78rem; color: var(--color-charcoal-muted); line-height: 1.5;">
+                <i class="ri-shield-check-line"></i> Anda akan diarahkan ke halaman konfirmasi dan tautan WhatsApp resmi FLORE (+62 877-3395-6596)
+              </div>
+            </div>
+          </div>
+
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">FLORE</span>
+          <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: var(--color-dusty-rose); text-transform: uppercase; margin-top: 2px;">Fresh Flower Market & Home Decor</div>
+          <p class="footer-description">
+            "A Little Bloom, A Lot of Beauty." Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah untuk wilayah Sukoharjo, Solo, dan sekitarnya.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigasi Utama</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="shop.html" class="footer-link">Shop / All Products</a></li>
+            <li><a href="bouquets.html" class="footer-link">Ready Bouquets</a></li>
+            <li><a href="custom-bouquet.html" class="footer-link">Custom Bouquet Studio</a></li>
+            <li><a href="cart.html" class="footer-link">Keranjang Belanja</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Informasi Toko</h4>
+          <ul class="footer-links">
+            <li><a href="about.html" class="footer-link">Profil FLORE</a></li>
+            <li><a href="journal.html" class="footer-link">Tips Perawatan Bunga</a></li>
+            <li><a href="contact.html" class="footer-link">Kontak Studio</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Studio Sukoharjo</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <i class="ri-map-pin-2-line"></i>
+              <span>Jl. Jenderal Sudirman No. 88, Jombor, Sukoharjo, Solo Raya</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-whatsapp-line"></i>
+              <span>WhatsApp: 0877-3395-6596</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div>&copy; 2026 FLORE Florist Indonesia.</div>
+          <div>Checkout WhatsApp Click-to-Chat Terverifikasi.</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/whatsapp.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

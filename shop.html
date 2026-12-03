@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Seluruh Koleksi Bunga & Dekorasi - FLORE Florist</title>
+  <meta name="description" content="Jelajahi seluruh koleksi bunga potong segar Grade A, buket hadiah, daun dekoratif, vas estetik, dan perlengkapan florist FLORE Sukoharjo & Solo.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <aside class="topbar">
+    <div class="container topbar-content">
+      <div class="topbar-left">
+        <span class="topbar-badge">Solo Raya & Sukoharjo</span>
+        <span>Pengiriman Bunga Segar Berpendingin Khusus | Siap Kirim Hari Ini</span>
+      </div>
+      <div class="topbar-right">
+        <a href="https://wa.me/6287733956596" class="topbar-link" target="_blank" rel="noopener">
+          <i class="ri-whatsapp-line"></i> Order via WhatsApp: 0877-3395-6596
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Site Header -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar">
+        <button type="button" class="mobile-menu-toggle" aria-label="Buka Menu Navigasi">
+          <i class="ri-menu-line"></i>
+        </button>
+
+        <a href="index.html" class="brand-logo">
+          <span class="brand-name">FLORE</span>
+          <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+        </a>
+
+        <ul class="nav-menu">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="shop.html" class="nav-link active">Shop / All Products</a></li>
+          <li><a href="bouquets.html" class="nav-link">Bouquets</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
+          <li><a href="journal.html" class="nav-link">Journal</a></li>
+          <li><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" class="header-action-btn header-search-trigger" aria-label="Cari Bunga">
+            <i class="ri-search-line"></i>
+          </button>
+          <button type="button" class="header-action-btn header-wishlist-trigger" aria-label="Wishlist Favorit">
+            <i class="ri-heart-line"></i>
+            <span class="badge-count wishlist-count-badge hidden">0</span>
+          </button>
+          <a href="cart.html" class="header-action-btn" aria-label="Keranjang Belanja">
+            <i class="ri-shopping-bag-line"></i>
+            <span class="badge-count cart-count-badge hidden">0</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-nav-backdrop">
+    <div class="mobile-nav-drawer">
+      <div class="mobile-nav-header">
+        <div>
+          <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
+          <div style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</div>
+        </div>
+        <button type="button" class="mobile-nav-close" aria-label="Tutup Menu">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="mobile-nav-links">
+        <a href="index.html" class="mobile-nav-link">Home <i class="ri-arrow-right-s-line"></i></a>
+        <a href="shop.html" class="mobile-nav-link active">Shop / All Products <i class="ri-arrow-right-s-line"></i></a>
+        <a href="bouquets.html" class="mobile-nav-link">Ready Bouquets <i class="ri-arrow-right-s-line"></i></a>
+        <a href="about.html" class="mobile-nav-link">About FLORE <i class="ri-arrow-right-s-line"></i></a>
+        <a href="journal.html" class="mobile-nav-link">Floral Journal & Tips <i class="ri-arrow-right-s-line"></i></a>
+        <a href="contact.html" class="mobile-nav-link">Contact & Lokasi <i class="ri-arrow-right-s-line"></i></a>
+        <a href="cart.html" class="mobile-nav-link" style="margin-top: 1rem; background-color: var(--color-soft-blush);">
+          <span><i class="ri-shopping-bag-line" style="margin-right: 6px;"></i> Keranjang Belanja</span>
+          <span class="badge-count cart-count-badge" style="position: static;">0</span>
+        </a>
+      </div>
+      <div class="mobile-nav-footer">
+        <div class="mobile-nav-contact">
+          <strong>FLORE Studio Sukoharjo</strong><br>
+          Jl. Jend. Sudirman No. 88, Jombor, Sukoharjo.<br>
+          <span style="font-size: 0.8rem; color: var(--color-charcoal-muted);">Buka Setiap Hari: 08.00 - 20.00 WIB</span>
+        </div>
+        <a href="https://wa.me/6287733956596" target="_blank" class="btn btn-whatsapp btn-sm btn-block">
+          <i class="ri-whatsapp-line"></i> Chat WhatsApp Florist
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop">
+    <div class="search-modal-box">
+      <div class="search-input-header">
+        <i class="ri-search-line"></i>
+        <input type="text" class="search-live-input" placeholder="Cari mawar, buket wisuda, lily, vas kaca..." autocomplete="off">
+        <button type="button" class="search-modal-close-btn" aria-label="Tutup Pencarian"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="search-results-container">
+        <p class="text-center text-muted" style="padding: 2rem 0;">Ketik nama bunga atau kata kunci untuk mulai mencari...</p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- PAGE HEADER & BREADCRUMB -->
+    <section class="page-header">
+      <div class="container">
+        <h1 class="page-title">Shop / All Products</h1>
+        <div class="breadcrumb">
+          <a href="index.html">Home</a>
+          <i class="ri-arrow-right-s-line"></i>
+          <span id="breadcrumb-current-cat">All Collections</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP CATALOG MAIN -->
+    <section class="section">
+      <div class="container">
+        <!-- HORIZONTAL CATEGORIES BAR -->
+        <div class="shop-categories-bar" id="horizontal-categories-bar" role="tablist" aria-label="Kategori Koleksi FLORE">
+          <!-- Rendered dynamically from FLORE_CATEGORIES -->
+        </div>
+
+        <!-- TOOLBAR: FILTER TOGGLE BUTTON, SEARCH, COUNT & SORT -->
+        <div class="shop-toolbar">
+          <div class="shop-controls-left">
+            <button type="button" id="btn-toggle-filter-panel" class="filter-toggle-btn" aria-expanded="false" aria-controls="shop-filter-panel">
+              <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                <line x1="0" y1="2" x2="18" y2="2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="2.5" y1="7" x2="15.5" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="5" y1="12" x2="13" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span>Filter</span>
+              <span id="filter-active-badge" class="filter-active-badge" style="display: none;">0</span>
+            </button>
+
+            <div class="shop-inline-search">
+              <input type="text" id="shop-search-input" class="form-control" placeholder="Cari nama bunga...">
+              <i class="ri-search-line" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: var(--color-charcoal-muted); pointer-events: none;"></i>
+            </div>
+
+            <div class="shop-results-count">
+              Menampilkan <strong id="product-count-display">0</strong> produk
+            </div>
+          </div>
+
+          <div class="shop-sort-wrap">
+            <label for="shop-sort-select">Urutkan:</label>
+            <select id="shop-sort-select" class="shop-sort-select form-select">
+              <option value="default">Rekomendasi FLORE</option>
+              <option value="newest">Terbaru</option>
+              <option value="bestseller">Terlaris</option>
+              <option value="price-asc">Harga Terendah</option>
+              <option value="price-desc">Harga Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- COLLAPSIBLE FILTER PANEL -->
+        <div id="shop-filter-panel" class="shop-filter-panel">
+          <div class="filter-panel-grid">
+            <!-- Price Range Filter -->
+            <div>
+              <div class="filter-panel-group-title">Rentang Harga (Rp)</div>
+              <div class="price-range-inputs" style="margin-top: 0;">
+                <input type="number" id="filter-min-price" placeholder="Harga Min" min="0" step="5000">
+                <span style="color: var(--color-charcoal-muted);">-</span>
+                <input type="number" id="filter-max-price" placeholder="Harga Max" min="0" step="10000">
+              </div>
+              <button type="button" id="btn-apply-price" class="btn btn-primary btn-sm" style="margin-top: 0.75rem;">
+                Terapkan Harga
+              </button>
+            </div>
+
+            <!-- Label Produk Filter -->
+            <div>
+              <div class="filter-panel-group-title">Label Produk</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <button type="button" class="variation-btn filter-badge-btn active" data-badge="all">Semua</button>
+                <button type="button" class="variation-btn filter-badge-btn" data-badge="Best Seller">Best Seller</button>
+                <button type="button" class="variation-btn filter-badge-btn" data-badge="New Arrival">New Arrival</button>
+                <button type="button" class="variation-btn filter-badge-btn" data-badge="Sale">Sale</button>
+              </div>
+            </div>
+
+            <!-- Ketersediaan Produk Filter -->
+            <div>
+              <div class="filter-panel-group-title">Ketersediaan Produk</div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                <button type="button" class="variation-btn filter-availability-btn active" data-availability="all">Semua</button>
+                <button type="button" class="variation-btn filter-availability-btn" data-availability="in-stock">In Stock</button>
+                <button type="button" class="variation-btn filter-availability-btn" data-availability="out-of-stock">Out of Stock</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-panel-actions">
+            <button type="button" id="btn-reset-filters" class="btn btn-outline btn-sm">
+              <i class="ri-refresh-line"></i> Reset Filter
+            </button>
+            <button type="button" id="btn-close-filter-panel" class="btn btn-dark btn-sm">
+              Tutup Panel Filter
+            </button>
+          </div>
+        </div>
+
+        <!-- PRODUCTS GRID (FULL WIDTH) -->
+        <div class="products-grid" id="catalog-products-grid">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Empty State if no match -->
+        <div id="catalog-empty-state" class="empty-state" style="display: none;">
+          <div class="empty-state-icon"><i class="ri-filter-off-line"></i></div>
+          <h3>Tidak Menemukan Produk yang Cocok</h3>
+          <p>Coba ubah kata kunci pencarian atau reset filter rentang harga untuk menemukan koleksi lainnya.</p>
+          <button type="button" class="btn btn-primary" onclick="resetAllFilters()">Reset Filter</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">FLORE</span>
+          <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: var(--color-dusty-rose); text-transform: uppercase; margin-top: 2px;">Fresh Flower Market & Home Decor</div>
+          <p class="footer-description">
+            "A Little Bloom, A Lot of Beauty." Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah untuk wilayah Sukoharjo, Solo, dan sekitarnya.
+          </p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
+            <a href="https://tiktok.com" target="_blank" rel="noopener" class="footer-social-btn" aria-label="TikTok"><i class="ri-tiktok-line"></i></a>
+            <a href="https://wa.me/6287733956596" target="_blank" rel="noopener" class="footer-social-btn" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
+            <a href="mailto:halo@floreflorist.com" class="footer-social-btn" aria-label="Email"><i class="ri-mail-line"></i></a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Navigasi Utama</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="shop.html" class="footer-link">Shop / All Products</a></li>
+            <li><a href="bouquets.html" class="footer-link">Ready Bouquets</a></li>
+            <li><a href="custom-bouquet.html" class="footer-link">Custom Bouquet Studio</a></li>
+            <li><a href="about.html" class="footer-link">About FLORE</a></li>
+            <li><a href="journal.html" class="footer-link">Floral Journal</a></li>
+            <li><a href="contact.html" class="footer-link">Contact & Lokasi</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Koleksi Bunga</h4>
+          <ul class="footer-links">
+            <li><a href="shop.html?category=fresh-flowers" class="footer-link">Fresh Cut Flowers</a></li>
+            <li><a href="shop.html?category=leaves-greenery" class="footer-link">Foliage & Greenery</a></li>
+            <li><a href="shop.html?category=bouquets" class="footer-link">Buket Hadiah & Wisuda</a></li>
+            <li><a href="shop.html?category=vases-pots" class="footer-link">Vas Kaca & Keramik</a></li>
+            <li><a href="shop.html?category=accessories" class="footer-link">Flower Food & Gunting</a></li>
+            <li><a href="cart.html" class="footer-link">Keranjang Belanja</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading">Studio & Layanan</h4>
+          <div class="footer-contact-list">
+            <div class="footer-contact-item">
+              <i class="ri-map-pin-2-line"></i>
+              <span>Jl. Jenderal Sudirman No. 88, Gabusan, Jombor, Kec. Bendosari, Kabupaten Sukoharjo, Jawa Tengah 57512</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-whatsapp-line"></i>
+              <span>WhatsApp Admin: <a href="https://wa.me/6287733956596" target="_blank" style="color: var(--color-dusty-rose); font-weight: 600;">0877-3395-6596</a></span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-time-line"></i>
+              <span>Senin - Minggu: 08.00 - 20.00 WIB</span>
+            </div>
+            <div class="footer-contact-item">
+              <i class="ri-truck-line"></i>
+              <span>Area Layanan: Sukoharjo, Surakarta (Solo), Karanganyar, Boyolali, Klaten, Wonogiri, Sragen.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div>
+            &copy; 2026 FLORE Florist Indonesia. Hak Cipta Dilindungi Undang-Undang.
+          </div>
+          <div>
+            Sistem Pemesanan Tahap 1: Terhubung Resmi ke WhatsApp Admin FLORE.
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Buttons -->
+  <a href="https://wa.me/6287733956596" class="floating-whatsapp-btn" target="_blank" rel="noopener" aria-label="Hubungi Florist via WhatsApp">
+    <i class="ri-whatsapp-line"></i>
+    <span class="floating-whatsapp-tooltip">Chat Florist FLORE</span>
+  </a>
+
+  <button type="button" class="back-to-top-btn" aria-label="Kembali ke atas">
+    <i class="ri-arrow-up-line"></i>
+  </button>
+
+  <!-- Core Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- Catalog Filtering Script -->
+  <script>
+    const filterState = {
+      category: "all",
+      search: "",
+      minPrice: 0,
+      maxPrice: Infinity,
+      sortBy: "default",
+      badge: "all",
+      availability: "all"
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has("category")) {
+        filterState.category = urlParams.get("category");
+      }
+      if (urlParams.has("search")) {
+        filterState.search = urlParams.get("search");
+        const searchBox = document.getElementById("shop-search-input");
+        if (searchBox) searchBox.value = filterState.search;
+      }
+
+      renderHorizontalCategories();
+      applyAndRenderProducts();
+
+      // Toggle Collapsible Filter Panel
+      const toggleFilterBtn = document.getElementById("btn-toggle-filter-panel");
+      const filterPanel = document.getElementById("shop-filter-panel");
+      const closeFilterBtn = document.getElementById("btn-close-filter-panel");
+
+      if (toggleFilterBtn && filterPanel) {
+        toggleFilterBtn.addEventListener("click", () => {
+          const isOpen = filterPanel.classList.toggle("is-open");
+          toggleFilterBtn.classList.toggle("is-active", isOpen);
+          toggleFilterBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+      }
+
+      if (closeFilterBtn && filterPanel && toggleFilterBtn) {
+        closeFilterBtn.addEventListener("click", () => {
+          filterPanel.classList.remove("is-open");
+          toggleFilterBtn.classList.remove("is-active");
+          toggleFilterBtn.setAttribute("aria-expanded", "false");
+        });
+      }
+
+      // Live Search
+      const searchBox = document.getElementById("shop-search-input");
+      if (searchBox) {
+        searchBox.addEventListener("input", () => {
+          filterState.search = searchBox.value.trim();
+          applyAndRenderProducts();
+        });
+      }
+
+      // Sort Select
+      const sortSelect = document.getElementById("shop-sort-select");
+      if (sortSelect) {
+        sortSelect.addEventListener("change", () => {
+          filterState.sortBy = sortSelect.value;
+          applyAndRenderProducts();
+        });
+      }
+
+      // Price Range Apply
+      const applyPriceBtn = document.getElementById("btn-apply-price");
+      if (applyPriceBtn) {
+        applyPriceBtn.addEventListener("click", () => {
+          const min = parseFloat(document.getElementById("filter-min-price").value) || 0;
+          const maxInputVal = document.getElementById("filter-max-price").value;
+          const max = maxInputVal ? parseFloat(maxInputVal) : Infinity;
+          filterState.minPrice = min;
+          filterState.maxPrice = isNaN(max) ? Infinity : max;
+          applyAndRenderProducts();
+        });
+      }
+
+      // Label Produk Filter
+      document.querySelectorAll(".filter-badge-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-badge-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          filterState.badge = btn.getAttribute("data-badge");
+          applyAndRenderProducts();
+        });
+      });
+
+      // Ketersediaan Produk Filter (In Stock / Out of Stock)
+      document.querySelectorAll(".filter-availability-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".filter-availability-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          filterState.availability = btn.getAttribute("data-availability");
+          applyAndRenderProducts();
+        });
+      });
+
+      // Reset All Filters
+      const resetBtn = document.getElementById("btn-reset-filters");
+      if (resetBtn) {
+        resetBtn.addEventListener("click", resetAllFilters);
+      }
+    });
+
+    function renderHorizontalCategories() {
+      const bar = document.getElementById("horizontal-categories-bar");
+      if (!bar || !FLORE_CATEGORIES) return;
+
+      bar.innerHTML = "";
+      FLORE_CATEGORIES.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const isActive = cat.id === filterState.category;
+        btn.className = `shop-cat-pill ${isActive ? "active" : ""}`;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        btn.innerHTML = `
+          <i class="${cat.icon}"></i>
+          <span>${cat.name}</span>
+          <span class="pill-count">${cat.count}</span>
+        `;
+        btn.addEventListener("click", () => {
+          filterState.category = cat.id;
+          renderHorizontalCategories();
+          const bc = document.getElementById("breadcrumb-current-cat");
+          if (bc) bc.textContent = cat.name;
+          applyAndRenderProducts();
+        });
+        bar.appendChild(btn);
+      });
+
+      const activeCat = FLORE_CATEGORIES.find(c => c.id === filterState.category);
+      if (activeCat) {
+        const bc = document.getElementById("breadcrumb-current-cat");
+        if (bc) bc.textContent = activeCat.name;
+      }
+    }
+
+    function updateActiveFilterBadge() {
+      let count = 0;
+      if (filterState.minPrice > 0) count++;
+      if (filterState.maxPrice < Infinity) count++;
+      if (filterState.badge !== "all") count++;
+      if (filterState.availability !== "all") count++;
+
+      const badge = document.getElementById("filter-active-badge");
+      if (badge) {
+        badge.textContent = count;
+        badge.style.display = count > 0 ? "inline-flex" : "none";
+      }
+    }
+
+    function applyAndRenderProducts() {
+      const grid = document.getElementById("catalog-products-grid");
+      const emptyState = document.getElementById("catalog-empty-state");
+      const countEl = document.getElementById("product-count-display");
+
+      const filtered = FLORE_DB.filterProducts({
+        category: filterState.category,
+        minPrice: filterState.minPrice,
+        maxPrice: filterState.maxPrice,
+        search: filterState.search,
+        badge: filterState.badge,
+        availability: filterState.availability,
+        sortBy: filterState.sortBy
+      });
+
+      updateActiveFilterBadge();
+
+      if (countEl) countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.style.display = "none";
+        emptyState.style.display = "block";
+      } else {
+        grid.style.display = "grid";
+        emptyState.style.display = "none";
+        grid.innerHTML = filtered.map(p => renderProductCard(p)).join("");
+      }
+    }
+
+    function resetAllFilters() {
+      filterState.category = "all";
+      filterState.search = "";
+      filterState.minPrice = 0;
+      filterState.maxPrice = Infinity;
+      filterState.sortBy = "default";
+      filterState.badge = "all";
+      filterState.availability = "all";
+
+      const searchInput = document.getElementById("shop-search-input");
+      if (searchInput) searchInput.value = "";
+      const minInput = document.getElementById("filter-min-price");
+      if (minInput) minInput.value = "";
+      const maxInput = document.getElementById("filter-max-price");
+      if (maxInput) maxInput.value = "";
+      const sortSelect = document.getElementById("shop-sort-select");
+      if (sortSelect) sortSelect.value = "default";
+
+      document.querySelectorAll(".filter-badge-btn").forEach((b, idx) => {
+        b.classList.toggle("active", idx === 0);
+      });
+      document.querySelectorAll(".filter-availability-btn").forEach((b, idx) => {
+        b.classList.toggle("active", idx === 0);
+      });
+
+      renderHorizontalCategories();
+      applyAndRenderProducts();
+    }
+  </script>
+</body>
+</html>
