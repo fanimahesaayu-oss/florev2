@@ -210,7 +210,7 @@ const FLORE_PRODUCTS = [
     badge: "Sale",
     rating: 4.9,
     reviewsCount: 92,
-    image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/cf37117dc11dd2bc33363103153fac20.jpg",
     shortDescription: "Tulip segar impor Belanda dengan kuncup elegan dan kelopak bertekstur sutra halus.",
     description: "Simbol cinta sempurna dan kesederhanaan modern. Tulip didatangkan langsung dengan rantai pendingin cold-chain terstandar agar kuncup tetap renyah dan segar setibanya di vas Anda.",
     specifications: {
