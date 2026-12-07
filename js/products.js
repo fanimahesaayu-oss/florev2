@@ -29,7 +29,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 4.9,
     reviewsCount: 128,
-    image: "assets/images/rosegradea.jpg",
+    image: "assets/images/8319bf5015fcd864a8699a245686a302.jpg",
     shortDescription: "Mawar potong lokal kualitas Grade A dengan kelopak tebal, warna cerah, dan aroma lembut menawan.",
     description: "Mawar Fresh Grade A dipanen segar setiap pagi langsung dari petani mitra di dataran tinggi. Memiliki kelopak bunga yang padat, tangkai yang kokoh, dan daya tahan mekar hingga 5-7 hari dalam vas berair bersih. Cocok untuk hadiah romantis, meja ruang tamu, maupun elemen buket kreasi.",
     specifications: {
@@ -82,7 +82,7 @@ const FLORE_PRODUCTS = [
     badge: "Signature",
     rating: 5.0,
     reviewsCount: 86,
-    image: "assets/images/8319bf5015fcd864a8699a245686a302.jpg",
+    image: "assets/images/0f761068f2bf5191dca8c2f72166388b.jpg",
     shortDescription: "Mawar varietas Belanda berdiameter bunga ekstra besar, helai kelopak berlapis ganda mewah.",
     description: "Koleksi mawar premium varietas impor yang dibudidayakan secara greenhouse presisi. Kelopak berlapis lebih dari 40 lembar dengan durabilitas mekar sangat prima hingga 9-10 hari. Memberikan kesan sangat eksklusif dan mewah untuk momen istimewa.",
     specifications: {
@@ -254,7 +254,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 54,
-    image: "https://images.unsplash.com/photo-1533616688419-b7a585564566?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/87f5f3b293767c3ae8856bd5f3cba0cc.jpg",
     shortDescription: "Bunga Gerbera dengan piringan mekar penuh warna ceria pembawa senyuman dan keceriaan.",
     description: "Gerbera Daisy memancarkan energi positif, keceriaan, dan kepolosan. Cocok ditaruh di meja kerja atau diberikan sebagai ucapan selamat cepat sembuh (get well soon) dan ulang tahun sahabat.",
     specifications: {
@@ -298,7 +298,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.6,
     reviewsCount: 41,
-    image: "https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/149a68de8cbbf458d66f56d709f8361a.jpg",
     shortDescription: "Krisan cabang rimbun dengan daya tahan vas sangat lama hingga 2 minggu.",
     description: "Bunga krisan dikenal sebagai salah satu bunga potong terkuat dengan ketahanan vas luar biasa. Setiap tangkai memiliki banyak cabang kuntum yang mekar bertahap, menjadikannya pilihan sangat ekonomis dan rimbun.",
     specifications: {
@@ -341,7 +341,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.7,
     reviewsCount: 37,
-    image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/0f761068f2bf5191dca8c2f72166388b.jpg",
     shortDescription: "Anyelir dengan kelopak bergelombang halus simbol kekaguman dan cinta mendalam.",
     description: "Carnation atau Anyelir melambangkan kasih sayang murni, rasa syukur, dan cinta seorang ibu. Memiliki ketahanan mekar yang sangat tangguh serta aroma rempah cengkeh yang lembut memikat.",
     specifications: {
@@ -385,7 +385,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 4.9,
     reviewsCount: 78,
-    image: "https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-07 at 00.50.41.jpeg",
     shortDescription: "Kepala bunga hortensia super rimbun dengan diameter 18-22 cm.",
     description: "Hydrangea memukau setiap pasang mata dengan bonggol bunganya yang raksasa dan lembut bagaikan awan warna pastel. Menjadi pusat perhatian sempurna untuk centerpiece maupun buket premium.",
     specifications: {
@@ -427,7 +427,7 @@ const FLORE_PRODUCTS = [
     badge: "Popular",
     rating: 4.9,
     reviewsCount: 110,
-    image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/a7d9d11e2c6936b7bc9ce1320558c2ba.jpg",
     shortDescription: "Bunga kuncup awan putih yang manis, simbol cinta abadi dan ketulusan hati.",
     description: "Baby's breath varietas Million Stars memiliki ratusan kuntum putih mini seperti taburan bintang. Sangat indah berdiri sendiri dalam vas bening, atau dijadikan pengisi buket dan mudah dikeringkan menjadi dried flower abadi.",
     specifications: {
@@ -470,7 +470,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 4.8,
     reviewsCount: 95,
-    image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/99925907080ec11fdfa402d24acd9ec7.jpg",
     shortDescription: "Bunga matahari mekar cerah berdiameter 12-16 cm, lambang harapan, loyalitas, dan kehangatan.",
     description: "Bunga Matahari varietas Vincent Choice memiliki piringan tengah hitam kecokelatan yang kontras dengan kelopak kuning emas yang membara. Dipotong pada saat kelopak mulai membuka sempurna untuk masa mekar optimal di meja Anda.",
     specifications: {
@@ -511,7 +511,7 @@ const FLORE_PRODUCTS = [
     badge: "Signature",
     rating: 5.0,
     reviewsCount: 52,
-    image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/99925907080ec11fdfa402d24acd9ec7.jpg",
     shortDescription: "Bunga ratu musim semi dengan kelopak mengembang lembut mewah dan wangi memikat.",
     description: "Peony Sarah Bernhardt adalah primadona bunga dunia. Setiap tangkai membawa kuncup bulat rapat yang akan mekar spektakuler menyerupai gaun balerina berenda. Pilihan paling didambakan untuk kado mewah dan anniversary.",
     specifications: {
@@ -637,7 +637,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.6,
     reviewsCount: 29,
-    image: "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/804f941aa97f06687f6cf0d04c06b324.jpg",
     shortDescription: "Bunga aster tangkai rimbun dengan ratusan kuntum ungu dan putih yang asri.",
     description: "Bunga aster peacock sering disebut sebagai bunga padang rumput yang memberikan sentuhan rustic dan natural pada setiap rangkaian buket.",
     specifications: {
@@ -678,7 +678,7 @@ const FLORE_PRODUCTS = [
     badge: "New Arrival",
     rating: 4.8,
     reviewsCount: 24,
-    image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/804f941aa97f06687f6cf0d04c06b324.jpg",
     shortDescription: "Tangkai tegak dengan susunan kuntum bertingkat vertikal yang dramatis dan anggun.",
     description: "Snapdragon memberikan aksen vertikal dan kedalaman struktur pada aransemen bunga. Kuntum bunganya yang menyerupai mulut naga mekar berurutan dari pangkal hingga pucuk teratas.",
     specifications: {
