@@ -298,7 +298,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.6,
     reviewsCount: 41,
-    image: "assets/images/149a68de8cbbf458d66f56d709f8361a.jpg",
+    image: "assets/images/❀ Розовая хризантема — нежность и эстетика осенних цветов.jpg",
     shortDescription: "Krisan cabang rimbun dengan daya tahan vas sangat lama hingga 2 minggu.",
     description: "Bunga krisan dikenal sebagai salah satu bunga potong terkuat dengan ketahanan vas luar biasa. Setiap tangkai memiliki banyak cabang kuntum yang mekar bertahap, menjadikannya pilihan sangat ekonomis dan rimbun.",
     specifications: {
@@ -341,7 +341,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.7,
     reviewsCount: 37,
-    image: "assets/images/0f761068f2bf5191dca8c2f72166388b.jpg",
+    image: "assets/images/5abed226744b56b3eb3093c3194af3d8.jpg",
     shortDescription: "Anyelir dengan kelopak bergelombang halus simbol kekaguman dan cinta mendalam.",
     description: "Carnation atau Anyelir melambangkan kasih sayang murni, rasa syukur, dan cinta seorang ibu. Memiliki ketahanan mekar yang sangat tangguh serta aroma rempah cengkeh yang lembut memikat.",
     specifications: {
