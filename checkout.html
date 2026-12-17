@@ -242,10 +242,21 @@
                 </div>
 
                 <div class="form-group" style="margin-bottom: 0;">
-                  <label class="form-label" id="schedule-slot-label" for="delivery-timeslot">Slot Waktu Pengantaran <span class="required">*</span></label>
+                  <label class="form-label" id="schedule-slot-label" for="delivery-timeslot">Slot Waktu Pengantaran (WIB) <span class="required">*</span></label>
                   <select id="delivery-timeslot" class="form-control form-select" required>
-                    <!-- Populated from FLORE_CONFIG -->
+                    <!-- Populated dynamically based on WIB time and 3h prep rule -->
                   </select>
+                </div>
+              </div>
+
+              <div id="schedule-prep-notice" class="info-callout-box" style="margin-top: 1rem; background-color: var(--color-soft-blush); border-color: #EBD4DA;">
+                <div style="display: flex; align-items: flex-start; gap: 0.65rem;">
+                  <i class="ri-time-line" style="color: var(--color-dusty-rose-dark); font-size: 1.15rem; flex-shrink: 0; margin-top: 2px;"></i>
+                  <div>
+                    <strong>Ketentuan Jadwal Pengiriman (Zona Waktu WIB):</strong>
+                    <span>Pesanan membutuhkan waktu persiapan minimal 3 jam sebelum pengiriman. Jam operasional pengiriman FLORE adalah pukul 08.00–20.00 WIB.</span>
+                    <div id="schedule-dynamic-info" style="margin-top: 0.35rem; font-size: 0.82rem; color: var(--color-dusty-rose-dark); font-weight: 600;"></div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -278,51 +289,76 @@
                 <div id="courier-info-banner" class="courier-callout-box">
                   <i class="ri-information-line" style="font-size: 1.25rem; color: var(--color-dusty-rose-dark); flex-shrink: 0;"></i>
                   <div>
-                    <strong>Informasi Pengiriman Kurir Khusus FLORE:</strong> Pengantaran menggunakan armada khusus bunga berpendingin di wilayah Sukoharjo, Solo, dan sekitarnya dengan estimasi biaya kirim <strong>Rp 20.000</strong>. Mohon lengkapi detail alamat tujuan di bawah ini.
+                    <strong>Area Pengiriman Khusus Solo Raya (Jawa Tengah):</strong> Pengantaran menggunakan armada khusus bunga berpendingin untuk wilayah Kota Surakarta, Kab. Sukoharjo, Kab. Karanganyar, Kab. Boyolali, Kab. Klaten, Kab. Sragen, dan Kab. Wonogiri (biaya kirim <strong>Rp 20.000</strong>).
                   </div>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="cust-address">Alamat Lengkap Pengiriman <span class="required">*</span></label>
-                  <textarea id="cust-address" class="form-control" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, nama perumahan..." required></textarea>
                 </div>
 
                 <div class="form-grid-2">
                   <div class="form-group">
-                    <label class="form-label" for="cust-city">Kota / Kabupaten <span class="required">*</span></label>
+                    <label class="form-label" for="cust-province">Provinsi</label>
+                    <input type="text" id="cust-province" class="form-control" value="Jawa Tengah" readonly style="background-color: #F6F3F4; font-weight: 600;">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="cust-city">Kabupaten / Kota (Solo Raya) <span class="required">*</span></label>
                     <select id="cust-city" class="form-control form-select" required>
-                      <option value="Kabupaten Sukoharjo">Kabupaten Sukoharjo (Solo Baru, Kartasura, Baki, Mojolaban, dll)</option>
-                      <option value="Kota Surakarta (Solo)">Kota Surakarta / Solo (Banjarsari, Laweyan, Jebres, Pasar Kliwon, Serengan)</option>
-                      <option value="Kabupaten Karanganyar">Kabupaten Karanganyar (Colomadu, Jaten, Gondangrejo, dll)</option>
-                      <option value="Kabupaten Boyolali">Kabupaten Boyolali</option>
-                      <option value="Kabupaten Klaten">Kabupaten Klaten</option>
-                      <option value="Kabupaten Wonogiri">Kabupaten Wonogiri</option>
-                      <option value="Kabupaten Sragen">Kabupaten Sragen</option>
-                      <option value="Kota Lainnya">Kota Lainnya di Jawa Tengah</option>
+                      <option value="">-- Pilih Kabupaten / Kota Solo Raya --</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="cust-district">Kecamatan <span class="required">*</span></label>
+                    <select id="cust-district" class="form-control form-select" required disabled>
+                      <option value="">-- Pilih Kecamatan --</option>
                     </select>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label" for="cust-district">Kecamatan <span class="required">*</span></label>
-                    <input type="text" id="cust-district" class="form-control" placeholder="Contoh: Grogol / Bendosari / Laweyan" required>
+                    <label class="form-label" for="cust-village">Kelurahan / Desa <span class="required">*</span></label>
+                    <select id="cust-village" class="form-control form-select" required disabled>
+                      <option value="">-- Pilih Kelurahan / Desa --</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div style="margin-bottom: 1.4rem;">
+                  <button type="button" id="btn-toggle-outside-soloraya" style="font-size: 0.82rem; color: var(--color-dusty-rose-dark); font-weight: 600; text-decoration: underline; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <i class="ri-map-pin-user-line"></i> Lokasi pengiriman di luar wilayah Solo Raya?
+                  </button>
+                  <div id="outside-soloraya-alert" style="display: none; margin-top: 0.65rem; padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); background-color: #FFF4F4; border: 1px solid #F0C9CE; color: #8A2C37; font-size: 0.84rem; line-height: 1.55;">
+                    <strong>Mohon Maaf, Layanan Pengiriman Terbatas:</strong> Layanan pengiriman FLORE saat ini hanya tersedia untuk wilayah Solo Raya, Jawa Tengah (Kota Surakarta, Kab. Sukoharjo, Karanganyar, Boyolali, Klaten, Sragen, dan Wonogiri). Jika Anda berada di luar Solo Raya, Anda tetap dapat memilih opsi <strong>Ambil Sendiri di Studio FLORE</strong> atau menghubungi admin WhatsApp kami.
                   </div>
                 </div>
 
                 <div class="form-grid-2">
                   <div class="form-group">
-                    <label class="form-label" for="cust-village">Kelurahan / Desa</label>
-                    <input type="text" id="cust-village" class="form-control" placeholder="Contoh: Madegondo / Jombor">
+                    <label class="form-label" for="cust-street">Nama Jalan <span class="required">*</span></label>
+                    <input type="text" id="cust-street" class="form-control" placeholder="Contoh: Jl. Slamet Riyadi / Jl. Ir. Soekarno" required>
                   </div>
 
                   <div class="form-group">
-                    <label class="form-label" for="cust-postal">Kode Pos</label>
-                    <input type="text" id="cust-postal" class="form-control" placeholder="Contoh: 57552">
+                    <label class="form-label" for="cust-house-number">Nomor Rumah / Gedung <span class="required">*</span></label>
+                    <input type="text" id="cust-house-number" class="form-control" placeholder="Contoh: No. 12A / Blok B-4" required>
+                  </div>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label" for="cust-rtrw">RT / RW</label>
+                    <input type="text" id="cust-rtrw" class="form-control" placeholder="Contoh: RT 02 / RW 05">
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label" for="cust-hamlet">Dusun / Lingkungan / Perumahan (Opsional)</label>
+                    <input type="text" id="cust-hamlet" class="form-control" placeholder="Contoh: Dusun Gabusan / Perum Solo Baru">
                   </div>
                 </div>
 
                 <div class="form-group">
-                  <label class="form-label" for="cust-landmark">Patokan Alamat (Landmark)</label>
-                  <input type="text" id="cust-landmark" class="form-control" placeholder="Contoh: Sebelah barat Indomaret / Rumah pagar putih bunga kamboja">
+                  <label class="form-label" for="cust-landmark">Patokan Lokasi <span style="font-weight: 400; color: var(--color-charcoal-muted);">(Opsional)</span></label>
+                  <input type="text" id="cust-landmark" class="form-control" placeholder="Contoh: Sebelah barat Indomaret / Rumah pagar putih dekat taman">
                 </div>
               </div>
 
@@ -332,14 +368,14 @@
               </div>
             </div>
 
-            <!-- Card 3: Metode Pembayaran (Otomatis menyesuaikan Metode Pengiriman) -->
+            <!-- Card 3: Metode Pembayaran -->
             <div class="checkout-form-card">
               <div class="checkout-card-header">
                 <i class="ri-hand-coin-line"></i>
                 <div>
                   <h3 style="font-size: 1.3rem; margin-bottom: 0.15rem;">Metode Pembayaran</h3>
                   <p id="payment-section-subtitle" style="font-size: 0.85rem; color: var(--color-charcoal-muted); margin: 0;">
-                    Metode pembayaran otomatis disesuaikan dengan opsi pengiriman yang Anda pilih.
+                    Pilih metode pembayaran yang tersedia. Konfirmasi dan kode QRIS dikirim melalui WhatsApp admin FLORE.
                   </p>
                 </div>
               </div>
@@ -348,9 +384,23 @@
                 <!-- Diisi dinamis oleh checkout.js berdasarkan metode pengiriman -->
               </div>
 
+              <!-- Syarat dan Ketentuan Pembayaran -->
+              <div class="info-callout-box" style="margin-top: 1.2rem; background-color: var(--bg-surface); border-color: var(--border-medium);">
+                <h4 style="font-size: 0.95rem; margin-bottom: 0.6rem; display: flex; align-items: center; gap: 0.45rem; color: var(--color-charcoal);">
+                  <i class="ri-file-list-3-line" style="color: var(--color-dusty-rose-dark);"></i> Syarat dan Ketentuan Pembayaran
+                </h4>
+                <ol id="payment-terms-list" style="list-style: decimal; padding-left: 1.25rem; font-size: 0.84rem; color: var(--color-charcoal-light); line-height: 1.65; margin: 0;">
+                  <li>Pesanan diproses setelah pembayaran penuh atau DP 50% diterima.</li>
+                  <li>DP menjadi tanda konfirmasi pesanan.</li>
+                  <li>Pelunasan dilakukan sebelum pesanan diserahkan atau dikirim, kecuali ada kesepakatan lain.</li>
+                  <li>Bukti pembayaran dikirimkan kepada admin melalui WhatsApp.</li>
+                  <li>Pesanan custom yang sudah mulai dikerjakan tidak dapat dibatalkan sepihak.</li>
+                </ol>
+              </div>
+
               <div class="notice-box-simulation">
                 <i class="ri-information-fill"></i>
-                <strong>Catatan Pemesanan WhatsApp:</strong> Setelah formulir ini dikirim, sistem akan menyusun rincian pesanan lengkap untuk dikirim melalui WhatsApp resmi FLORE. Anda tidak perlu melakukan pembayaran online pada halaman ini.
+                <strong>Catatan Konfirmasi WhatsApp:</strong> Website ini tidak melakukan pembayaran otomatis. Setelah formulir dikirim, Anda akan diarahkan ke WhatsApp resmi FLORE untuk menerima kode QRIS (jika memilih QRIS / DP 50%) dan mengirimkan bukti pembayaran kepada admin.
               </div>
             </div>
 
@@ -381,6 +431,10 @@
               <div class="summary-row total-row">
                 <span>Total Pembayaran</span>
                 <strong id="summary-total" style="font-size: 1.5rem; color: var(--color-charcoal);">Rp 0</strong>
+              </div>
+
+              <div id="summary-payment-breakdown" style="margin-top: 1rem; padding: 0.9rem 1rem; border-radius: var(--radius-sm); background-color: var(--color-soft-blush); border: 1px solid #EBD4DA; font-size: 0.84rem;">
+                <!-- Dynamically filled for QRIS / DP 50% / Studio -->
               </div>
 
               <button type="submit" class="btn btn-whatsapp btn-lg btn-block" style="margin-top: 1.8rem; font-size: 1.05rem;">
@@ -435,7 +489,7 @@
           <div class="footer-contact-list">
             <div class="footer-contact-item">
               <i class="ri-map-pin-2-line"></i>
-              <span>Jl. Jenderal Sudirman No. 88, Jombor, Sukoharjo, Solo Raya</span>
+              <span>Dusun I, Madegondo, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57552.</span>
             </div>
             <div class="footer-contact-item">
               <i class="ri-whatsapp-line"></i>
@@ -458,6 +512,7 @@
   <script src="js/config.js"></script>
   <script src="js/products.js"></script>
   <script src="js/cart.js"></script>
+  <script src="js/soloraya-regions.js"></script>
   <script src="js/whatsapp.js"></script>
   <script src="js/checkout.js"></script>
   <script src="js/main.js"></script>

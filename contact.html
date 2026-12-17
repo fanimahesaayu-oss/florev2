@@ -187,6 +187,20 @@
     </div>
   </div>
 
+  <!-- Search Modal -->
+  <div class="search-modal-backdrop">
+    <div class="search-modal-box">
+      <div class="search-input-header">
+        <i class="ri-search-line"></i>
+        <input type="text" class="search-live-input" placeholder="Cari mawar, buket wisuda, lily, vas kaca..." autocomplete="off">
+        <button type="button" class="search-modal-close-btn" aria-label="Tutup Pencarian"><i class="ri-close-line"></i></button>
+      </div>
+      <div class="search-results-container">
+        <p class="text-center text-muted" style="padding: 2rem 0;">Ketik nama bunga atau kata kunci untuk mulai mencari...</p>
+      </div>
+    </div>
+  </div>
+
   <main>
     <!-- PAGE HEADER -->
     <section class="page-header">
@@ -316,6 +330,87 @@
           </div>
         </div>
 
+        <!-- BANTUAN & PENGADUAN PESANAN SECTION -->
+        <section id="pengaduan-pesanan" style="margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--border-light);">
+          <div class="contact-info-card" style="max-width: 920px; margin: 0 auto; background: linear-gradient(180deg, #FFFFFF 0%, #FDF9FA 100%);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--border-light);">
+              <div>
+                <span class="section-subtitle" style="margin-bottom: 0.3rem;">Layanan Purna Jual FLORE</span>
+                <h2 style="font-size: 1.65rem; margin-bottom: 0.35rem;">Bantuan &amp; Pengaduan Pesanan</h2>
+                <p style="font-size: 0.9rem; color: var(--color-charcoal-light); margin: 0;">
+                  Mengalami kendala pada rangkaian atau pengiriman? Sampaikan detail keluhan Anda agar tim FLORE dapat segera menindaklanjuti via WhatsApp.
+                </p>
+              </div>
+              <span class="badge badge-bestseller" style="font-size: 0.72rem;">Respon Cepat Admin</span>
+            </div>
+
+            <form id="order-complaint-form">
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem;">
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label class="form-label" for="complaint-name">Nama Pelanggan <span class="required">*</span></label>
+                  <input type="text" id="complaint-name" class="form-control" placeholder="Nama pemesan..." required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label class="form-label" for="complaint-phone">Nomor WhatsApp <span class="required">*</span></label>
+                  <input type="tel" id="complaint-phone" class="form-control" placeholder="Contoh: 081234567890" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label class="form-label" for="complaint-order">Nomor Pesanan / Nama Produk <span class="required">*</span></label>
+                  <input type="text" id="complaint-order" class="form-control" placeholder="Contoh: #FLR-20261215-1234 / Classic Red Rose" required>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label class="form-label" for="complaint-type">Jenis Keluhan <span class="required">*</span></label>
+                  <select id="complaint-type" class="form-control form-select" required>
+                    <option value="">-- Pilih Jenis Keluhan --</option>
+                    <option value="Bunga layu atau rusak">1. Bunga layu atau rusak</option>
+                    <option value="Produk tidak sesuai pesanan">2. Produk tidak sesuai pesanan</option>
+                    <option value="Jumlah produk kurang atau tidak lengkap">3. Jumlah produk kurang atau tidak lengkap</option>
+                    <option value="Produk salah kirim">4. Produk salah kirim</option>
+                    <option value="Pesanan terlambat">5. Pesanan terlambat</option>
+                    <option value="Keluhan lainnya">6. Keluhan lainnya</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 1.2rem; align-items: start;" class="complaint-bottom-grid">
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label class="form-label" for="complaint-desc">Deskripsi Keluhan <span class="required">*</span></label>
+                  <textarea id="complaint-desc" class="form-control" rows="3" placeholder="Jelaskan kendala yang dialami secara singkat dan jelas..." required style="min-height: 96px;"></textarea>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0.9rem;">
+                  <label class="form-label" for="complaint-photo">Foto Bukti Pendukung <span style="font-weight: 400; color: var(--color-charcoal-muted);">(Preview Lokal)</span></label>
+                  <input type="file" id="complaint-photo" class="form-control" accept="image/*" style="padding: 0.55rem 0.75rem; font-size: 0.84rem;">
+                  <div id="complaint-photo-preview-wrap" style="display: none; margin-top: 0.6rem; position: relative; border: 1px solid var(--border-medium); border-radius: var(--radius-sm); overflow: hidden; background-color: #FAF8F9; padding: 0.4rem;">
+                    <img id="complaint-photo-preview" src="" alt="Preview Foto Bukti" style="width: 100%; max-height: 120px; object-fit: cover; border-radius: 4px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.35rem; font-size: 0.76rem; color: var(--color-charcoal-light);">
+                      <span id="complaint-photo-name" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 160px;"></span>
+                      <button type="button" id="complaint-photo-clear" style="color: var(--color-danger); font-weight: 600;">Hapus</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem;">
+                <p style="font-size: 0.8rem; color: var(--color-charcoal-muted); margin: 0; max-width: 540px;">
+                  <i class="ri-information-line"></i> Foto preview tidak tersimpan di server atau terkirim otomatis. Setelah WhatsApp terbuka, silakan lampirkan foto bukti secara manual di chat admin.
+                </p>
+                <button type="submit" class="btn btn-whatsapp" style="min-width: 210px;">
+                  <i class="ri-whatsapp-line"></i> Kirim Pengaduan
+                </button>
+              </div>
+
+              <div id="complaint-after-submit-notice" style="display: none; margin-top: 1rem; padding: 0.9rem 1.1rem; border-radius: var(--radius-sm); background-color: #EEF2EC; border: 1px solid #C8D6C2; color: #2E4B27; font-size: 0.86rem; line-height: 1.55;">
+                <strong><i class="ri-checkbox-circle-fill"></i> Pesan Pengaduan Telah Disiapkan di WhatsApp:</strong>
+                <span>Silakan kirim pesan pengaduan pada chat WhatsApp yang terbuka, lalu <strong>kirimkan foto bukti pendukung secara terpisah di chat WhatsApp admin FLORE</strong>.</span>
+              </div>
+            </form>
+          </div>
+        </section>
+
         <!-- FAQ SECTION -->
         <div class="faq-accordion">
           <div class="section-header text-center">
@@ -426,7 +521,7 @@
           <div class="footer-contact-list">
             <div class="footer-contact-item">
               <i class="ri-map-pin-2-line"></i>
-              <span>Jl. Jenderal Sudirman No. 88, Jombor, Sukoharjo, Solo Raya</span>
+              <span>Dusun I, Madegondo, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57552.</span>
             </div>
             <div class="footer-contact-item">
               <i class="ri-whatsapp-line"></i>
@@ -495,6 +590,87 @@
             window.open(waUrl, "_blank");
             form.reset();
           }, 800);
+        });
+      }
+
+      // Order Complaint Form: Photo Preview & WhatsApp Submission
+      const photoInput = document.getElementById("complaint-photo");
+      const previewWrap = document.getElementById("complaint-photo-preview-wrap");
+      const previewImg = document.getElementById("complaint-photo-preview");
+      const photoNameEl = document.getElementById("complaint-photo-name");
+      const photoClearBtn = document.getElementById("complaint-photo-clear");
+      let selectedProofFileName = "";
+
+      function clearComplaintPhoto() {
+        if (photoInput) photoInput.value = "";
+        if (previewImg) previewImg.src = "";
+        if (previewWrap) previewWrap.style.display = "none";
+        if (photoNameEl) photoNameEl.textContent = "";
+        selectedProofFileName = "";
+      }
+
+      if (photoInput && previewWrap && previewImg) {
+        photoInput.addEventListener("change", () => {
+          const file = photoInput.files && photoInput.files[0];
+          if (!file) {
+            clearComplaintPhoto();
+            return;
+          }
+          if (!file.type.startsWith("image/")) {
+            FLORE_UI.showToast("Harap pilih file gambar (JPG, PNG, atau WEBP) sebagai bukti.", "warning");
+            clearComplaintPhoto();
+            return;
+          }
+          selectedProofFileName = file.name;
+          if (photoNameEl) photoNameEl.textContent = file.name;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            previewImg.src = ev.target.result;
+            previewWrap.style.display = "block";
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (photoClearBtn) {
+        photoClearBtn.addEventListener("click", clearComplaintPhoto);
+      }
+
+      const complaintForm = document.getElementById("order-complaint-form");
+      const afterNotice = document.getElementById("complaint-after-submit-notice");
+      if (complaintForm) {
+        complaintForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const name = document.getElementById("complaint-name")?.value.trim() || "";
+          const phone = document.getElementById("complaint-phone")?.value.trim() || "";
+          const orderRef = document.getElementById("complaint-order")?.value.trim() || "";
+          const complaintType = document.getElementById("complaint-type")?.value || "";
+          const desc = document.getElementById("complaint-desc")?.value.trim() || "";
+
+          if (!name || !phone || !orderRef || !complaintType || !desc) {
+            FLORE_UI.showToast("Mohon lengkapi seluruh kolom wajib pada formulir pengaduan.", "warning");
+            return;
+          }
+
+          let msg = `Halo Admin FLORE, saya ingin menyampaikan pengaduan pesanan:\n\n`;
+          msg += `Nama Pelanggan: ${name}\n`;
+          msg += `Nomor WhatsApp: ${phone}\n`;
+          msg += `No. Pesanan / Produk: ${orderRef}\n`;
+          msg += `Jenis Keluhan: ${complaintType}\n`;
+          msg += `Deskripsi Keluhan:\n${desc}\n`;
+          if (selectedProofFileName) {
+            msg += `\nSaya memiliki foto bukti (${selectedProofFileName}) yang akan saya kirimkan secara terpisah di chat ini.`;
+          } else {
+            msg += `\nApabila diperlukan foto bukti, akan saya kirimkan di chat ini.`;
+          }
+
+          const waUrl = `https://wa.me/${FLORE_CONFIG.whatsapp.adminNumber}?text=${encodeURIComponent(msg)}`;
+          if (afterNotice) afterNotice.style.display = "block";
+          FLORE_UI.showToast("Membuka WhatsApp admin. Setelah chat terbuka, kirimkan foto bukti Anda secara terpisah.", "info", 5000);
+
+          setTimeout(() => {
+            window.open(waUrl, "_blank");
+          }, 500);
         });
       }
     });

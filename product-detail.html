@@ -309,6 +309,12 @@
               <!-- Dynamically rendered variations -->
             </div>
 
+            <!-- Variation Selection Notice -->
+            <div id="variation-selection-notice" style="display: none; align-items: center; gap: 0.65rem; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm); background-color: #FFF9E6; border: 1px solid #FFE082; color: #856404; font-size: 0.86rem; margin-bottom: 1.4rem;">
+              <i class="ri-information-fill" style="font-size: 1.15rem; flex-shrink: 0;"></i>
+              <span id="variation-notice-text">Silakan pilih semua variasi produk terlebih dahulu sebelum menambahkan ke keranjang atau membeli.</span>
+            </div>
+
             <!-- Quantity Selector & Action Buttons -->
             <div class="variation-group">
               <label class="variation-label">Jumlah Pembelian</label>
@@ -518,16 +524,26 @@
       // Event Tombol Add to Cart
       document.getElementById("btn-add-to-cart")?.addEventListener("click", () => {
         if (currentProduct.inStock === false) return;
+        if (!validateVariationSelection(true)) return;
         FLORE_CART.addToCart(currentProduct.id, purchaseQuantity, selectedVariations);
       });
 
       // Event Tombol Buy Now
       document.getElementById("btn-buy-now")?.addEventListener("click", () => {
         if (currentProduct.inStock === false) return;
-        FLORE_CART.addToCart(currentProduct.id, purchaseQuantity, selectedVariations);
+        if (!validateVariationSelection(true)) return;
+        const added = FLORE_CART.addToCart(currentProduct.id, purchaseQuantity, selectedVariations);
+        if (!added) return;
         setTimeout(() => {
           window.location.href = "checkout.html";
-        }, 500);
+        }, 400);
+      });
+
+      // Beri notifikasi jika pengguna mengetuk area tombol saat variasi belum lengkap
+      document.querySelector(".detail-actions-row")?.addEventListener("click", () => {
+        if (currentProduct && currentProduct.inStock !== false && getMissingVariationGroups().length > 0) {
+          validateVariationSelection(true);
+        }
       });
 
       // Event Wishlist Toggle
@@ -662,6 +678,82 @@
       renderRelatedProducts(product);
     }
 
+    function getMissingVariationGroups() {
+      if (!currentProduct || !currentProduct.variations || currentProduct.variations.length === 0) {
+        return [];
+      }
+      return currentProduct.variations.filter(vGroup => {
+        const chosenId = selectedVariations[vGroup.id];
+        return !chosenId || !vGroup.options.some(opt => opt.id === chosenId);
+      });
+    }
+
+    function syncPurchaseButtonsState() {
+      const addCartBtn = document.getElementById("btn-add-to-cart");
+      const buyNowBtn = document.getElementById("btn-buy-now");
+      const noticeBox = document.getElementById("variation-selection-notice");
+      const noticeText = document.getElementById("variation-notice-text");
+
+      if (!currentProduct || currentProduct.inStock === false) {
+        if (noticeBox) noticeBox.style.display = "none";
+        return;
+      }
+
+      const missing = getMissingVariationGroups();
+      const allSelected = missing.length === 0;
+
+      if (addCartBtn) {
+        addCartBtn.disabled = !allSelected;
+        addCartBtn.innerHTML = '<i class="ri-shopping-bag-line"></i> Tambah ke Keranjang';
+      }
+      if (buyNowBtn) {
+        buyNowBtn.disabled = !allSelected;
+        buyNowBtn.innerHTML = '<i class="ri-flashlight-line"></i> Beli Sekarang';
+      }
+
+      if (noticeBox && noticeText) {
+        if (!currentProduct.variations || currentProduct.variations.length === 0) {
+          noticeBox.style.display = "none";
+        } else if (!allSelected) {
+          noticeBox.style.display = "flex";
+          noticeBox.style.backgroundColor = "#FFF9E6";
+          noticeBox.style.borderColor = "#FFE082";
+          noticeBox.style.color = "#856404";
+          const missingLabels = missing.map(g => g.label).join(", ");
+          noticeText.innerHTML = `<strong>Pilih variasi wajib terlebih dahulu:</strong> ${missingLabels}. Tombol pembelian aktif setelah seluruh variasi dipilih.`;
+        } else {
+          noticeBox.style.display = "flex";
+          noticeBox.style.backgroundColor = "#E8F5E9";
+          noticeBox.style.borderColor = "#C8E6C9";
+          noticeBox.style.color = "#2E7D32";
+          noticeText.innerHTML = `<strong>Variasi lengkap dipilih.</strong> Siap ditambahkan ke keranjang atau dibeli sekarang.`;
+        }
+      }
+    }
+
+    function validateVariationSelection(showFeedback = false) {
+      const missing = getMissingVariationGroups();
+      if (missing.length === 0) return true;
+
+      if (showFeedback) {
+        const missingLabels = missing.map(g => g.label).join(", ");
+        FLORE_UI.showToast(`Harap pilih variasi wajib terlebih dahulu: <b>${missingLabels}</b>.`, "warning");
+
+        // Highlight missing groups briefly
+        document.querySelectorAll(".variation-group").forEach(grp => {
+          const gid = grp.getAttribute("data-group-id");
+          const isMissing = missing.some(m => m.id === gid);
+          grp.classList.toggle("variation-group-missing", isMissing);
+        });
+
+        const firstMissingEl = document.querySelector(`.variation-group[data-group-id="${missing[0].id}"]`);
+        if (firstMissingEl) {
+          firstMissingEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+      return false;
+    }
+
     function renderVariations(product) {
       const container = document.getElementById("detail-variations-container");
       if (!container) return;
@@ -671,24 +763,21 @@
 
       if (!product.variations || product.variations.length === 0) {
         updatePriceDisplay();
+        syncPurchaseButtonsState();
         return;
       }
 
       product.variations.forEach(vGroup => {
-        // Default opsi pertama
-        if (vGroup.options && vGroup.options.length > 0) {
-          selectedVariations[vGroup.id] = vGroup.options[0].id;
-        }
-
         const groupDiv = document.createElement("div");
         groupDiv.className = "variation-group";
+        groupDiv.setAttribute("data-group-id", vGroup.id);
 
         const labelDiv = document.createElement("div");
         labelDiv.className = "variation-label";
         labelDiv.innerHTML = `
-          <span>${vGroup.label}</span>
-          <span class="variation-selected-text" id="selected-label-${vGroup.id}">
-            ${vGroup.options[0].name}
+          <span>${vGroup.label} <span style="color: var(--color-danger);">*</span></span>
+          <span class="variation-selected-text variation-unselected" id="selected-label-${vGroup.id}">
+            Belum dipilih
           </span>
         `;
         groupDiv.appendChild(labelDiv);
@@ -696,10 +785,10 @@
         const optionsDiv = document.createElement("div");
         optionsDiv.className = "variation-options-grid";
 
-        vGroup.options.forEach((opt, idx) => {
+        vGroup.options.forEach((opt) => {
           const btn = document.createElement("button");
           btn.type = "button";
-          btn.className = `variation-btn ${idx === 0 ? 'active' : ''}`;
+          btn.className = "variation-btn";
           btn.setAttribute("data-group", vGroup.id);
           btn.setAttribute("data-option", opt.id);
 
@@ -714,11 +803,16 @@
             optionsDiv.querySelectorAll(".variation-btn").forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
             selectedVariations[vGroup.id] = opt.id;
+            groupDiv.classList.remove("variation-group-missing");
 
             const labelEl = document.getElementById(`selected-label-${vGroup.id}`);
-            if (labelEl) labelEl.textContent = opt.name;
+            if (labelEl) {
+              labelEl.textContent = opt.name;
+              labelEl.classList.remove("variation-unselected");
+            }
 
             updatePriceDisplay();
+            syncPurchaseButtonsState();
           });
 
           optionsDiv.appendChild(btn);
@@ -729,6 +823,7 @@
       });
 
       updatePriceDisplay();
+      syncPurchaseButtonsState();
     }
 
     function updatePriceDisplay() {
