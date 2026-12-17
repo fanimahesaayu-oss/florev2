@@ -2399,3 +2399,182 @@ textarea.form-control {
   transform: none !important;
   box-shadow: none !important;
 }
+
+/* Minimal Catalog Product Card (Clean, clickable whole card) */
+.product-card--minimal {
+  cursor: pointer;
+}
+
+.product-card-overlay-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.product-card--minimal .product-card-wishlist-btn {
+  z-index: 3;
+}
+
+.product-card--minimal .product-card-badges {
+  z-index: 2;
+  pointer-events: none;
+}
+
+.product-card--minimal .product-card-price-row {
+  margin-bottom: 0;
+}
+
+.product-card--minimal:hover .product-card-title {
+  color: var(--color-dusty-rose-dark);
+}
+
+/* Variation Validation States on Product Detail */
+.variation-unselected {
+  color: var(--color-charcoal-muted);
+  font-style: italic;
+}
+
+.variation-group-missing {
+  padding: 0.85rem;
+  margin-left: -0.85rem;
+  margin-right: -0.85rem;
+  border-radius: var(--radius-md);
+  background-color: #FFF8E1;
+  border: 1px dashed #E0A800;
+}
+
+.detail-actions-row .btn[disabled] {
+  pointer-events: none;
+}
+
+.detail-actions-row:has(.btn[disabled]) {
+  cursor: not-allowed;
+}
+
+/* ===================================================================
+   FLORE PROMO & COLLECTION VIDEO SHOWCASE (Home & About Us)
+   =================================================================== */
+
+.flore-video-section {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF9FA 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.flore-video-frame {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 6px solid var(--color-white);
+  box-shadow: var(--shadow-lg);
+  background-color: #2E2A2D;
+  aspect-ratio: 16 / 9;
+}
+
+.flore-video-player {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.flore-video-steps-bar {
+  max-width: 980px;
+  margin: 1.5rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+}
+
+.flore-video-step-pill {
+  background-color: var(--color-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.84rem;
+  color: var(--color-charcoal);
+  box-shadow: var(--shadow-sm);
+}
+
+.flore-video-step-num {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-soft-blush);
+  color: var(--color-dusty-rose-dark);
+  font-weight: 700;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.starting-from-grid {
+  max-width: 980px;
+  margin: 1.8rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.starting-from-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1rem;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.starting-from-card:hover {
+  border-color: var(--color-dusty-rose);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.starting-from-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-dusty-rose-dark);
+  font-weight: 600;
+}
+
+.starting-from-price {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+
+@media (max-width: 992px) {
+  .flore-video-steps-bar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .starting-from-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .flore-video-frame {
+    border-width: 3px;
+    border-radius: var(--radius-md);
+  }
+  .flore-video-steps-bar {
+    grid-template-columns: 1fr;
+  }
+  .starting-from-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

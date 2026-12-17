@@ -236,6 +236,10 @@
   .custom-flower-row-grid {
     grid-template-columns: 1fr 1fr;
   }
+
+  .complaint-bottom-grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 /* ==========================================
