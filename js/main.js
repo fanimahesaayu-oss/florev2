@@ -213,9 +213,9 @@ function initWishlistModal() {
             <div style="font-weight: 700; font-size: 0.9rem; color: var(--color-dusty-rose-dark); margin-top: 2px;">${FLORE_CONFIG.formatRupiah(p.basePrice)}</div>
           </div>
           <div style="display: flex; gap: 0.4rem; align-items: center;">
-            <button type="button" class="btn btn-primary btn-sm wishlist-add-cart-btn" data-id="${p.id}" ${inStock ? '' : 'disabled'}>
-              <i class="ri-shopping-bag-line"></i> ${inStock ? '+Keranjang' : 'Habis'}
-            </button>
+            <a href="product-detail.html?id=${p.id}" class="btn btn-primary btn-sm">
+              <i class="ri-eye-line"></i> Pilih Variasi
+            </a>
             <button type="button" class="btn btn-outline btn-sm wishlist-remove-item-btn" data-id="${p.id}" aria-label="Hapus dari Wishlist" style="padding: 0.45rem 0.65rem;">
               <i class="ri-delete-bin-line"></i>
             </button>
@@ -224,23 +224,6 @@ function initWishlistModal() {
       `;
     });
     body.innerHTML = html;
-
-    body.querySelectorAll(".wishlist-add-cart-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-id");
-        const prod = FLORE_DB.getById(id);
-        if (!prod || prod.inStock === false) return;
-        const defaultVariations = {};
-        if (prod.variations) {
-          prod.variations.forEach(vg => {
-            if (vg.options && vg.options.length > 0) {
-              defaultVariations[vg.id] = vg.options[0].id;
-            }
-          });
-        }
-        FLORE_CART.addToCart(prod.id, 1, defaultVariations);
-      });
-    });
 
     body.querySelectorAll(".wishlist-remove-item-btn").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -397,56 +380,48 @@ function renderProductCard(product) {
     badgeHtml += `<span class="badge badge-outofstock">Out of Stock</span>`;
   }
 
+  const ratingHtml = (typeof product.rating === "number" && product.rating > 0)
+    ? `<div class="product-card-rating">
+         <i class="ri-star-fill"></i>
+         <span style="font-weight: 600; color: var(--color-charcoal);">${product.rating.toFixed(1)}</span>
+         ${product.reviewsCount ? `<span class="rating-count">(${product.reviewsCount})</span>` : ''}
+       </div>`
+    : '';
+
   return `
-    <article class="product-card" data-id="${product.id}" data-category="${product.category}">
+    <article class="product-card product-card--minimal" data-id="${product.id}" data-category="${product.category}">
+      <a href="product-detail.html?id=${product.id}" class="product-card-overlay-link" aria-label="Lihat detail ${product.name}"></a>
       <div class="product-card-image-wrap">
-        <a href="product-detail.html?id=${product.id}">
-          <img src="${product.image}" alt="${product.name}" class="product-card-image" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'">
-        </a>
+        <img src="${product.image}" alt="${product.name}" class="product-card-image" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'">
         <div class="product-card-badges">
           ${badgeHtml}
         </div>
         <button type="button" class="product-card-wishlist-btn ${isWish ? 'active' : ''}" data-id="${product.id}" aria-label="Simpan ke favorit">
           <i class="${isWish ? 'ri-heart-fill' : 'ri-heart-line'}"></i>
         </button>
-        <div class="product-card-quick-actions">
-          <a href="product-detail.html?id=${product.id}" class="btn btn-dark btn-sm">Lihat Detail</a>
-          <button type="button" class="btn btn-primary btn-sm quick-add-to-cart-btn" data-id="${product.id}" ${isInStock ? '' : 'disabled'}>
-            <i class="ri-shopping-bag-line"></i> ${isInStock ? '+Keranjang' : 'Habis'}
-          </button>
-        </div>
       </div>
       <div class="product-card-body">
         <div class="product-card-category">${product.categoryName}</div>
         <h3 class="product-card-title">
-          <a href="product-detail.html?id=${product.id}">${product.name}</a>
+          ${product.name}
         </h3>
-        <div class="product-card-rating">
-          <i class="ri-star-fill"></i>
-          <span style="font-weight: 600; color: var(--color-charcoal);">${product.rating.toFixed(1)}</span>
-          <span class="rating-count">(${product.reviewsCount})</span>
-        </div>
+        ${ratingHtml}
         <div class="product-card-price-row">
           <span class="product-price-current">${formattedPrice}</span>
           ${formattedOriginal ? `<span class="product-price-original">${formattedOriginal}</span>` : ''}
-        </div>
-        <div class="product-card-footer">
-          <a href="product-detail.html?id=${product.id}" class="btn btn-outline btn-sm">Pilih Variasi</a>
-          <button type="button" class="btn btn-primary btn-sm quick-add-to-cart-btn" data-id="${product.id}" ${isInStock ? '' : 'disabled'}>
-            <i class="ri-shopping-cart-2-line"></i> ${isInStock ? 'Beli' : 'Stok Habis'}
-          </button>
         </div>
       </div>
     </article>
   `;
 }
 
-// Pasang event listener delegation untuk tombol Wishlist dan Quick Add di seluruh halaman
+// Pasang event listener delegation untuk tombol Wishlist di seluruh halaman
 document.addEventListener("click", (e) => {
   // Wishlist toggle
   const wishBtn = e.target.closest(".product-card-wishlist-btn");
   if (wishBtn) {
     e.preventDefault();
+    e.stopPropagation();
     const id = wishBtn.getAttribute("data-id");
     if (id) {
       const added = FLORE_WISHLIST.toggleWishlist(id);
@@ -456,32 +431,6 @@ document.addEventListener("click", (e) => {
         icon.className = added ? "ri-heart-fill" : "ri-heart-line";
       }
     }
-    return;
-  }
-
-  // Quick Add to Cart button (menggunakan variasi default opsi pertama)
-  const quickAddBtn = e.target.closest(".quick-add-to-cart-btn");
-  if (quickAddBtn) {
-    e.preventDefault();
-    const id = quickAddBtn.getAttribute("data-id");
-    const product = FLORE_DB.getById(id);
-    if (!product) return;
-    if (product.inStock === false) {
-      FLORE_UI.showToast(`Maaf, stok <b>${product.name}</b> sedang habis.`, "warning");
-      return;
-    }
-
-    // Jika produk memiliki variasi, pilih opsi pertama sebagai default
-    const defaultVariations = {};
-    if (product.variations && product.variations.length > 0) {
-      product.variations.forEach(vg => {
-        if (vg.options && vg.options.length > 0) {
-          defaultVariations[vg.id] = vg.options[0].id;
-        }
-      });
-    }
-
-    FLORE_CART.addToCart(product.id, 1, defaultVariations);
     return;
   }
 });

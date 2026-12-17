@@ -58,28 +58,50 @@ const FLORE_CONFIG = {
     }
   ],
 
-  // Pilihan Slot Waktu Pengiriman / Pengambilan
+  // Pilihan Slot Waktu Pengiriman / Pengambilan (WIB, interval 2 jam, operasional 08.00 - 20.00 WIB)
   deliveryTimeSlots: [
-    "Pagi: 08.30 - 11.30 WIB",
-    "Siang: 12.30 - 15.30 WIB",
-    "Sore: 16.00 - 19.30 WIB",
-    "Khusus: Midnight Surprise (23.30 - 00.30 WIB)"
+    { id: "08-10", label: "08.00 - 10.00 WIB", startHour: 8, startMinute: 0, endHour: 10, endMinute: 0 },
+    { id: "10-12", label: "10.00 - 12.00 WIB", startHour: 10, startMinute: 0, endHour: 12, endMinute: 0 },
+    { id: "12-14", label: "12.00 - 14.00 WIB", startHour: 12, startMinute: 0, endHour: 14, endMinute: 0 },
+    { id: "14-16", label: "14.00 - 16.00 WIB", startHour: 14, startMinute: 0, endHour: 16, endMinute: 0 },
+    { id: "16-18", label: "16.00 - 18.00 WIB", startHour: 16, startMinute: 0, endHour: 18, endMinute: 0 },
+    { id: "18-20", label: "18.00 - 20.00 WIB", startHour: 18, startMinute: 0, endHour: 20, endMinute: 0 }
   ],
 
-  // Opsi Metode Pembayaran (Dibatasi 2 Metode Sesuai Pengiriman)
+  minPreparationHours: 3,
+
+  // Opsi Metode Pembayaran (QRIS Penuh, DP 50%, & Pembayaran Langsung di Studio)
   paymentMethods: [
     {
-      id: "cod-courier",
-      shippingId: "courier-flore",
-      name: "Bayar melalui Kurir (COD)",
-      description: "Pembayaran dilakukan langsung kepada Kurir Khusus FLORE (tunai atau QRIS) saat bunga tiba di alamat tujuan."
+      id: "qris-full",
+      shippingScope: "all",
+      name: "QRIS (Pembayaran Penuh)",
+      badge: "Pembayaran Penuh 100%",
+      description: "Admin akan mengirimkan kode QRIS resmi FLORE melalui WhatsApp. Pesanan dikonfirmasi dan diproses setelah bukti pembayaran diverifikasi admin."
+    },
+    {
+      id: "dp-50",
+      shippingScope: "all",
+      name: "DP 50%",
+      badge: "Uang Muka 50%",
+      description: "Bayar DP sebesar 50% dari total pesanan sebagai tanda konfirmasi pesanan. Sisa 50% dilunasi sebelum pesanan diserahkan atau dikirim (kecuali ada kesepakatan lain), dengan konfirmasi via WhatsApp."
     },
     {
       id: "pay-studio",
+      shippingScope: "pickup-only",
       shippingId: "pickup-flore",
-      name: "Bayar Langsung di Studio FLORE",
-      description: "Pembayaran dilakukan langsung di kasir FLORE Studio (tunai, debit, atau QRIS) saat mengambil pesanan Anda."
+      name: "Pembayaran Langsung di Studio",
+      badge: "Khusus Ambil Sendiri",
+      description: "Khusus pelanggan yang memilih Ambil Sendiri di Studio FLORE. Pembayaran dapat dilakukan langsung saat pengambilan sesuai persetujuan admin."
     }
+  ],
+
+  paymentTerms: [
+    "Pesanan diproses setelah pembayaran penuh atau DP 50% diterima.",
+    "DP menjadi tanda konfirmasi pesanan.",
+    "Pelunasan dilakukan sebelum pesanan diserahkan atau dikirim, kecuali ada kesepakatan lain.",
+    "Bukti pembayaran dikirimkan kepada admin melalui WhatsApp.",
+    "Pesanan custom yang sudah mulai dikerjakan tidak dapat dibatalkan sepihak."
   ],
 
   // Format Mata Uang Rupiah

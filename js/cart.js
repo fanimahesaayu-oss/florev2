@@ -79,6 +79,20 @@ const FLORE_CART = {
       return null;
     }
 
+    // Validasi wajib pilih seluruh variasi produk sebelum masuk keranjang
+    if (product.variations && product.variations.length > 0) {
+      const missingGroups = product.variations.filter(vGroup => {
+        const chosenId = selectedVariations ? selectedVariations[vGroup.id] : null;
+        return !chosenId || !vGroup.options.some(opt => opt.id === chosenId);
+      });
+
+      if (missingGroups.length > 0) {
+        const missingNames = missingGroups.map(g => g.label).join(", ");
+        FLORE_UI.showToast(`Harap pilih variasi wajib terlebih dahulu: <b>${missingNames}</b>.`, "warning");
+        return null;
+      }
+    }
+
     const cart = this.getCart();
     const qty = parseInt(quantity, 10) || 1;
     const unitPrice = FLORE_DB.calculateVariationPrice(product, selectedVariations);

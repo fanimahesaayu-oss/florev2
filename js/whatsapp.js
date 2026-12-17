@@ -69,15 +69,13 @@ const FLORE_WHATSAPP = {
 
     if (shipping.id === "pickup-flore") {
       msg += `Pengambilan: Ambil Sendiri di Studio FLORE\n`;
-      msg += `Lokasi Studio: ${FLORE_CONFIG.store.address.street}, ${FLORE_CONFIG.store.address.city}\n`;
+      msg += `Lokasi Studio: ${FLORE_CONFIG.store.address.street}, ${FLORE_CONFIG.store.address.city}, Jawa Tengah\n`;
     } else {
-      msg += `Alamat Lengkap: ${customer.address}\n`;
-      msg += `Kelurahan/Desa: ${customer.village || '-'}\n`;
+      msg += `Provinsi: ${customer.province || "Jawa Tengah"}\n`;
+      msg += `Kabupaten/Kota: ${customer.city}\n`;
       msg += `Kecamatan: ${customer.district}\n`;
-      msg += `Kota/Kabupaten: ${customer.city}\n`;
-      if (customer.postalCode) {
-        msg += `Kode Pos: ${customer.postalCode}\n`;
-      }
+      msg += `Kelurahan/Desa: ${customer.village || "-"}\n`;
+      msg += `Detail Alamat: ${customer.street || customer.address}${customer.houseNumber ? `, No. ${customer.houseNumber}` : ""}${customer.rtRw ? `, ${customer.rtRw}` : ""}${customer.hamlet ? `, Dusun/Lingk. ${customer.hamlet}` : ""}\n`;
       if (customer.landmark) {
         msg += `Patokan Lokasi: ${customer.landmark}\n`;
       }
@@ -87,20 +85,35 @@ const FLORE_WHATSAPP = {
     msg += `Metode Pengiriman: ${shipping.name}\n`;
     if (deliverySchedule && deliverySchedule.date) {
       const scheduleLabel = shipping.id === "pickup-flore" ? "Jadwal Pengambilan" : "Jadwal Pengiriman";
-      msg += `${scheduleLabel}: ${deliverySchedule.date} (Slot ${deliverySchedule.timeSlot || 'Fleksibel'})\n`;
+      msg += `${scheduleLabel}: ${deliverySchedule.date} (${deliverySchedule.timeSlot || "Sesuai ketersediaan"})\n`;
     }
-    msg += `Metode Pembayaran: ${paymentMethod ? paymentMethod.name : '-'}\n`;
+    msg += `Metode Pembayaran: ${paymentMethod ? paymentMethod.name : "-"}\n`;
 
     msg += `\n*RINGKASAN BIAYA:*\n`;
     msg += `Subtotal Produk: ${FLORE_CONFIG.formatRupiah(subtotal)}\n`;
-    msg += `Biaya Pengiriman: ${shippingCost === 0 ? 'GRATIS (Ambil Sendiri di FLORE)' : FLORE_CONFIG.formatRupiah(shippingCost)}\n`;
-    msg += `*Total Pembayaran: ${FLORE_CONFIG.formatRupiah(total)}*\n`;
+    msg += `Biaya Pengiriman: ${shippingCost === 0 ? "GRATIS (Ambil Sendiri di FLORE)" : FLORE_CONFIG.formatRupiah(shippingCost)}\n`;
+    msg += `*Total Pesanan: ${FLORE_CONFIG.formatRupiah(total)}*\n`;
 
-    if (notes && notes.trim() !== '') {
+    if (paymentMethod && paymentMethod.id === "dp-50") {
+      const dpAmount = Math.round(total * 0.5);
+      const remainingAmount = total - dpAmount;
+      msg += `DP 50% (Dibayar Awal): *${FLORE_CONFIG.formatRupiah(dpAmount)}*\n`;
+      msg += `Sisa Pembayaran (50%): *${FLORE_CONFIG.formatRupiah(remainingAmount)}* (dilunasi sebelum penyerahan/pengiriman)\n`;
+    } else if (paymentMethod && paymentMethod.id === "qris-full") {
+      msg += `Pembayaran Penuh via QRIS: *${FLORE_CONFIG.formatRupiah(total)}* (mohon kirimkan kode QRIS)\n`;
+    } else if (paymentMethod && paymentMethod.id === "pay-studio") {
+      msg += `Pembayaran Langsung di Studio saat pengambilan: *${FLORE_CONFIG.formatRupiah(total)}*\n`;
+    }
+
+    if (notes && notes.trim() !== "") {
       msg += `\nCatatan Khusus Pelanggan: ${notes}\n`;
     }
 
-    msg += `\nMohon konfirmasi ketersediaan produk dan total pesanan saya. Terima kasih FLORE!`;
+    if (paymentMethod && (paymentMethod.id === "qris-full" || paymentMethod.id === "dp-50")) {
+      msg += `\nMohon konfirmasi ketersediaan pesanan dan kirimkan kode QRIS / instruksi pembayaran agar saya dapat mengirimkan bukti pembayaran. Terima kasih FLORE!`;
+    } else {
+      msg += `\nMohon konfirmasi ketersediaan produk dan jadwal pengambilan pesanan saya. Terima kasih FLORE!`;
+    }
 
     return msg;
   },

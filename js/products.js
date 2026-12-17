@@ -82,7 +82,7 @@ const FLORE_PRODUCTS = [
     badge: "Signature",
     rating: 5.0,
     reviewsCount: 86,
-    image: "assets/images/0f761068f2bf5191dca8c2f72166388b.jpg",
+    image: "assets/images/WhatsApp Image 2026-12-07 at 12.59.00.jpeg",
     shortDescription: "Mawar varietas Belanda berdiameter bunga ekstra besar, helai kelopak berlapis ganda mewah.",
     description: "Koleksi mawar premium varietas impor yang dibudidayakan secara greenhouse presisi. Kelopak berlapis lebih dari 40 lembar dengan durabilitas mekar sangat prima hingga 9-10 hari. Memberikan kesan sangat eksklusif dan mewah untuk momen istimewa.",
     specifications: {
@@ -511,7 +511,7 @@ const FLORE_PRODUCTS = [
     badge: "Signature",
     rating: 5.0,
     reviewsCount: 52,
-    image: "assets/images/99925907080ec11fdfa402d24acd9ec7.jpg",
+    image: "assets/images/19856e411453f8dd245569c7b33383b5.jpg",
     shortDescription: "Bunga ratu musim semi dengan kelopak mengembang lembut mewah dan wangi memikat.",
     description: "Peony Sarah Bernhardt adalah primadona bunga dunia. Setiap tangkai membawa kuncup bulat rapat yang akan mekar spektakuler menyerupai gaun balerina berenda. Pilihan paling didambakan untuk kado mewah dan anniversary.",
     specifications: {
@@ -545,7 +545,7 @@ const FLORE_PRODUCTS = [
   },
   {
     id: "ff-13",
-    name: "Sedap Malam Tuberose Sukoharjo Heritage",
+    name: "Sedap Malam Tuberose",
     category: "fresh-flowers",
     categoryName: "Fresh Flowers",
     basePrice: 18000,
@@ -553,7 +553,7 @@ const FLORE_PRODUCTS = [
     badge: "Local Best",
     rating: 4.9,
     reviewsCount: 84,
-    image: "https://images.unsplash.com/photo-1509223197845-458d87318791?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/d4ccced8beab662c81e2402f60af3d85.jpg",
     shortDescription: "Sedap malam lokal pilihan dengan aroma semerbak wangi khas malam hari.",
     description: "Sedap Malam adalah warisan aromaterapi alami tanah Jawa. Dipanen langsung dari sentra perkebunan lokal Solo Raya, bunga ini mengeluarkan keharuman yang sangat intens dan menenangkan pada malam hari.",
     specifications: {
@@ -594,7 +594,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.7,
     reviewsCount: 33,
-    image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/09a8e741e526c210015169bdd3ee4736.jpg",
     shortDescription: "Bunga mungil bergradasi corak macan tutul eksotis, perlambang persahabatan abadi.",
     description: "Alstroemeria memiliki banyak kuntum kecil di setiap tangkainya dengan aksen garis-garis eksotis pada bagian dalam kelopak. Sangat tahan lama hingga dua minggu dalam vas air.",
     specifications: {
@@ -678,7 +678,7 @@ const FLORE_PRODUCTS = [
     badge: "New Arrival",
     rating: 4.8,
     reviewsCount: 24,
-    image: "assets/images/804f941aa97f06687f6cf0d04c06b324.jpg",
+    image: "assets/images/33bedb31595e9875de6cdc938ad7d387.jpg",
     shortDescription: "Tangkai tegak dengan susunan kuntum bertingkat vertikal yang dramatis dan anggun.",
     description: "Snapdragon memberikan aksen vertikal dan kedalaman struktur pada aransemen bunga. Kuntum bunganya yang menyerupai mulut naga mekar berurutan dari pangkal hingga pucuk teratas.",
     specifications: {
@@ -721,7 +721,7 @@ const FLORE_PRODUCTS = [
     badge: "Sale",
     rating: 4.9,
     reviewsCount: 68,
-    image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/1374d092709f18533e0b202299c8466c.jpg",
     shortDescription: "Bunga menyerupai mawar tanpa duri dengan keanggunan ala taman Jepang.",
     description: "Lisianthus atau Eustoma sering disebut sebagai 'bunga mawar tanpa duri'. Tekstur bunganya sangat lembut berenda dengan cabang-cabang anggun yang membawa banyak kuncup.",
     specifications: {
@@ -764,7 +764,7 @@ const FLORE_PRODUCTS = [
     badge: "Signature",
     rating: 4.9,
     reviewsCount: 47,
-    image: "https://images.unsplash.com/photo-1533616688419-b7a585564566?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/a5ce67fb298114944b93bd75bc100422.jpg",
     shortDescription: "Bunga terompet modern minimalis bergaris bersih, favorit desainer interior kontemporer.",
     description: "Bentuk terompet Calla Lily yang meliuk elegan menjadikannya mahakarya seni alami. Sangat cocok diletakkan dalam vas silinder kaca minimalis untuk mempercantik hunian modern.",
     specifications: {
@@ -807,7 +807,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 36,
-    image: "https://images.unsplash.com/photo-1508615039623-a25605d2b022?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/a7c13811241599144adc85ebfd7c708f.jpg",
     shortDescription: "Bunga kertas abadi bertekstur renyah yang mempertahankan warnanya saat mengering.",
     description: "Statice adalah tanaman berbunga yang memiliki kelopak seperti kertas bertekstur unik. Bunga ini dapat dinikmati segar dalam air, atau dibiarkan tanpa air untuk berubah menjadi dried flower tanpa kehilangan pigmen warnanya.",
     specifications: {
@@ -849,7 +849,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.7,
     reviewsCount: 22,
-    image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/d50a6b86f7939193b23eca7295c96135.jpg",
     shortDescription: "Filler bunga bulir kuning cerah pembawa aksen cahaya hangat pada aransemen.",
     description: "Solidago atau goldenrod memiliki bulir-bulir kuning emas mungil yang menyemarakkan buket. Sangat serasi dipadukan bersama bunga matahari, mawar merah, atau dedaunan hijau eucalyptus.",
     specifications: {
@@ -882,7 +882,7 @@ const FLORE_PRODUCTS = [
     badge: "New Arrival",
     rating: 4.9,
     reviewsCount: 44,
-    image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/4bb1f785b67daca0477d4ed3cacc1fca.jpg",
     shortDescription: "Kelopak berlapis-lapis spiral bak origami sutra dengan pesona romantis tak tertandingi.",
     description: "Ranunculus memiliki pola kelopak melingkar yang luar biasa rapi dan rumit. Menjadi favorit pecinta estetika editorial dan pesta pernikahan intim modern.",
     specifications: {
@@ -925,7 +925,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 31,
-    image: "https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/ea8aa51de525bc4902fa0c02708fe82d.jpg",
     shortDescription: "Bunga bertekstur lilin berbentuk hati dengan spadix tegak eksotis dan modern.",
     description: "Anthurium adalah lambang keramahtamahan dan kemewahan tropis. Permukaannya yang mengkilap licin bagai porselen memiliki ketahanan vas luar biasa panjang hingga 14-20 hari.",
     specifications: {
@@ -967,7 +967,7 @@ const FLORE_PRODUCTS = [
     badge: "New Arrival",
     rating: 4.9,
     reviewsCount: 26,
-    image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-17 at 14.15.55.jpeg",
     shortDescription: "Bunga terompet mungil dengan aroma sitrus manis menyegarkan jiwa.",
     description: "Freesia melambangkan kepercayaan, ketenangan, dan persahabatan yang tulus. Aromanya sering dijadikan basis parfum mewah dunia karena keharumannya yang menyegarkan pikiran.",
     specifications: {
@@ -1009,7 +1009,7 @@ const FLORE_PRODUCTS = [
     badge: "Signature",
     rating: 4.9,
     reviewsCount: 38,
-    image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/6db66c7d3a917a6d82dff47399198a2b.jpg",
     shortDescription: "Bunga vertikal tinggi dengan pigmen biru alami langka yang menakjubkan.",
     description: "Biru murni adalah pigmen paling langka di dunia flora. Delphinium menghadirkan birunya samudra dan langit malam dalam wujud bunga berbulir tinggi yang spektakuler.",
     specifications: {
@@ -1054,7 +1054,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 5.0,
     reviewsCount: 142,
-    image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/3d3ea5aef6bb40eef06acb486eb5fa6c.jpg",
     shortDescription: "Daun bulat berlapis lilin abu-abu keperakan dengan wangi relaksasi menthol khas.",
     description: "Eucalyptus Cinerea atau Silver Dollar adalah dedaunan dekoratif paling dicintai di dunia. Aromanya yang menenangkan membawa kesegaran spa alami ke dalam ruangan Anda. Sangat cantik segar maupun dibiarkan mengering.",
     specifications: {
@@ -1086,7 +1086,7 @@ const FLORE_PRODUCTS = [
     badge: "Recommended",
     rating: 4.9,
     reviewsCount: 88,
-    image: "https://images.unsplash.com/photo-1545239351-ef35f43d514b?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/4f7ddb01c32f0ab0bb7b55e4d7c1f1ed.jpg",
     shortDescription: "Daun eucalyptus spiral rapat dengan wangi aromatik intens dan struktur batang tegak.",
     description: "Varian Baby Blue memiliki susunan daun kecil berpasangan yang melingkari batang dengan rapi. Sangat populer untuk hiasan gantung shower kamar mandi aromaterapi dan buket minimalis.",
     specifications: {
@@ -1118,7 +1118,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 57,
-    image: "https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/528f885ea913f24a2e4009333d7bbd0f.jpg",
     shortDescription: "Daun hijau pekat mengkilap yang menjuntai lemas anggun untuk efek trailing flowy.",
     description: "Ruscus adalah foliage andalan florist profesional untuk memberikan siluet anggun menjuntai pada buket meja pengantin dan rangkaian bunga gantung.",
     specifications: {
@@ -1151,7 +1151,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.7,
     reviewsCount: 46,
-    image: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/9cc76d2c01381ac69fcbd27bc62c7462.jpg",
     shortDescription: "Daun pakis bertekstur kaku seperti kulit, alas dasar sempurna untuk buket stabil.",
     description: "Leather Leaf Fern memiliki daun segitiga rimbun yang berfungsi sebagai penyangga struktur bunga utama sekaligus memberikan latar hijau alami.",
     specifications: {
@@ -1184,7 +1184,7 @@ const FLORE_PRODUCTS = [
     badge: "New Arrival",
     rating: 4.9,
     reviewsCount: 104,
-    image: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/a682d320cb0e65dd9ae65cd0beea5fb4.jpg",
     shortDescription: "Daun monstera ikonik berbelah artistik untuk aksen tropis modern interior.",
     description: "Satu lembar daun monstera dalam vas kaca bening dapat langsung mentransformasi sudut ruangan menjadi estetika kafe modern Skandinavia atau tropical chic.",
     specifications: {
@@ -1224,7 +1224,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.6,
     reviewsCount: 33,
-    image: "https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/381a548571b294c6d0810626079acad5.jpg",
     shortDescription: "Sulur daun ivy merambat klasik gaya kebun Eropa untuk sentuhan vintage alami.",
     description: "Sulur ivy hijau yang fleksibel dapat dibentuk melingkari vas, dirangkai pada busur kawat buket, atau dibiarkan menjuntai lembut dari rak meja.",
     specifications: {
@@ -1256,7 +1256,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.7,
     reviewsCount: 28,
-    image: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/2536f2978991de4c8427e5eb4fa2693b.jpg",
     shortDescription: "Daun berbentuk oval bundar dengan permukaan hijau segar lilin yang kokoh.",
     description: "Salal leaf atau lemon leaf adalah foliage internasional favorit floristry modern karena bentuk daunnya yang bersih, rapi, dan memiliki ketahanan luar biasa.",
     specifications: {
@@ -1288,7 +1288,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 21,
-    image: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/f0ad7a8a5fa60ad997df71290f581396.jpg",
     shortDescription: "Daun lebar lentur yang mudah dilipat, dipilin, dan dibentuk untuk aransemen artistik.",
     description: "Sering dijuluki 'Cast Iron' karena daya tahannya yang luar biasa kuat. Florist menyukai aspidistra karena mudah dilipat melingkar di dalam vas kaca atau menjadi aksen arsitektural.",
     specifications: {
@@ -1320,7 +1320,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.7,
     reviewsCount: 39,
-    image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/77d67e177e3ecde4a02bd51e6119e7ba.jpg",
     shortDescription: "Daun palem berbentuk kipas tropis yang memberi nuansa bohemian dan rustic eksotis.",
     description: "Daun palem kipas dapat digunakan dalam kondisi segar berwarna hijau pekat, maupun dikeringkan menjadi palem rustic bernuansa beige yang abadi.",
     specifications: {
