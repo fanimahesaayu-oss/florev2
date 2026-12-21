@@ -17,56 +17,56 @@ const CUSTOM_BOUQUET_OPTIONS = {
       id: "rose",
       name: "Mawar Segar",
       pricePerStem: 15000,
-      image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+      image: "assets/images/8319bf5015fcd864a8699a245686a302.jpg",
       colors: ["Merah Merona", "Putih Murni", "Soft Pink", "Warm Peach", "Sunny Yellow"]
     },
     {
       id: "tulip",
       name: "Tulip Holland Import",
       pricePerStem: 35000,
-      image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=600&q=80",
+      image: "assets/images/cf37117dc11dd2bc33363103153fac20.jpg",
       colors: ["Blush Pink", "Snow White", "Lilac Purple", "Sunshine Yellow", "Scarlet Red"]
     },
     {
       id: "lily",
       name: "Lily Oriental Casablanca",
       pricePerStem: 45000,
-      image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80",
+      image: "assets/images/WhatsApp Image 2026-12-03 at 13.16.17.jpeg",
       colors: ["Casablanca White", "Stargazer Pink", "Golden Bellona"]
     },
     {
       id: "sunflower",
       name: "Bunga Matahari Vincent",
       pricePerStem: 20000,
-      image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=600&q=80",
+      image: "assets/images/99925907080ec11fdfa402d24acd9ec7.jpg",
       colors: ["Golden Yellow Sunshine"]
     },
     {
       id: "hydrangea",
       name: "Hydrangea Hortensia Jumbo",
       pricePerStem: 38000,
-      image: "https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=600&q=80",
+      image: "assets/images/WhatsApp Image 2026-12-07 at 00.50.41.jpeg",
       colors: ["Sky Celestial Blue", "Antique Soft Pink", "Emerald White", "Royal Purple"]
     },
     {
       id: "lisianthus",
       name: "Lisianthus Eustoma",
       pricePerStem: 24000,
-      image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=600&q=80",
+      image: "assets/images/1374d092709f18533e0b202299c8466c.jpg",
       colors: ["Lilac Rim", "Champagne Nude", "Blush Pink", "Bridal White"]
     },
     {
       id: "babys-breath",
       name: "Baby's Breath Cloud",
       pricePerStem: 25000,
-      image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=600&q=80",
+      image: "assets/images/a7d9d11e2c6936b7bc9ce1320558c2ba.jpg",
       colors: ["Pure Natural White", "Tinted Pastel Pink", "Tinted Baby Blue"]
     },
     {
       id: "carnation",
       name: "Anyelir Carnation",
       pricePerStem: 14000,
-      image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=600&q=80",
+      image: "assets/images/5abed226744b56b3eb3093c3194af3d8.jpg",
       colors: ["Vintage Peach", "Pastel Pink", "Classic Crimson", "Pure White"]
     }
   ],

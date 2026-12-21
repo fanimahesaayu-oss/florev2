@@ -14,16 +14,16 @@ const FLORE_CONFIG = {
     tagline: "A Little Bloom, A Lot of Beauty.",
     description: "Toko bunga modern artisanal yang menyediakan aneka bunga segar pilihan, buket kreasi artistik, tanaman dekoratif, vas estetik, dan perlengkapan perawatan bunga untuk wilayah Sukoharjo, Solo/Surakarta, dan sekitarnya.",
     address: {
-      street: "Jl. Jenderal Sudirman No. 88, Gabusan, Jombor, Kec. Bendosari",
+      street: "Jl. Ir. Soekarno, Dusun III, Madegondo, Kec. Grogol",
       city: "Kabupaten Sukoharjo",
       region: "Jawa Tengah (Solo Raya)",
-      postalCode: "57512",
+      postalCode: "57566",
       coordinates: "-7.6833, 110.9333",
-      googleMapsUrl: "https://maps.google.com/?q=Sukoharjo+Solo"
+      googleMapsUrl: "https://maps.google.com/?q=Jl.+Ir.+Soekarno,+Dusun+III,+Madegondo,+Kec.+Grogol,+Kabupaten+Sukoharjo,+Jawa+Tengah+57566"
     },
     operationalHours: "Senin - Minggu: 08.00 - 20.00 WIB",
     pickupInstructions: [
-      "Datang ke FLORE Studio Sukoharjo (Jl. Jenderal Sudirman No. 88, Gabusan, Jombor, Kec. Bendosari, Kab. Sukoharjo).",
+      "Datang ke FLORE Studio Sukoharjo (Jl. Ir. Soekarno, Dusun III, Madegondo, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57566).",
       "Tunjukkan Nomor Pesanan dan nama pemesan kepada staf florist di meja kasir.",
       "Pengambilan dapat dilakukan sesuai tanggal & slot jam yang dipilih setelah menerima konfirmasi siap dari admin WhatsApp."
     ],
@@ -52,7 +52,7 @@ const FLORE_CONFIG = {
     {
       id: "pickup-flore",
       name: "Ambil Sendiri di FLORE",
-      description: "Ambil langsung di FLORE Studio Sukoharjo (Jl. Jend. Sudirman No. 88) tanpa biaya ongkos kirim.",
+      description: "Ambil langsung di FLORE Studio Sukoharjo (Jl. Ir. Soekarno, Dusun III, Madegondo, Kec. Grogol) tanpa biaya ongkos kirim.",
       cost: 0,
       estimatedTime: "Siap diambil sesuai jadwal yang dipilih"
     }

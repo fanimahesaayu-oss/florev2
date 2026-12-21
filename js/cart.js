@@ -60,7 +60,7 @@ const FLORE_CART = {
         name: customData.title || "Custom Bouquet Studio (Kreasi Sendiri)",
         category: "bouquets",
         categoryName: "Custom Bouquet",
-        image: customData.previewImage || "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
+        image: customData.previewImage || "assets/images/placeholder.svg",
         unitPrice: customData.calculatedPrice || 150000,
         quantity: parseInt(quantity, 10) || 1,
         selectedVariations: {},

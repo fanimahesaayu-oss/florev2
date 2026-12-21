@@ -69,7 +69,7 @@ const FLORE_WHATSAPP = {
 
     if (shipping.id === "pickup-flore") {
       msg += `Pengambilan: Ambil Sendiri di Studio FLORE\n`;
-      msg += `Lokasi Studio: ${FLORE_CONFIG.store.address.street}, ${FLORE_CONFIG.store.address.city}, Jawa Tengah\n`;
+      msg += `Lokasi Studio: ${FLORE_CONFIG.store.address.street}, ${FLORE_CONFIG.store.address.city}, Jawa Tengah ${FLORE_CONFIG.store.address.postalCode}\n`;
     } else {
       msg += `Provinsi: ${customer.province || "Jawa Tengah"}\n`;
       msg += `Kabupaten/Kota: ${customer.city}\n`;

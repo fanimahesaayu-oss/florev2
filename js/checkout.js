@@ -579,12 +579,12 @@ function processCheckoutSubmission() {
   const phone = document.getElementById("cust-phone")?.value.trim() || "";
   const province = "Jawa Tengah";
   const city = isPickup ? FLORE_CONFIG.store.address.city : (document.getElementById("cust-city")?.value.trim() || "");
-  const district = isPickup ? "Bendosari" : (document.getElementById("cust-district")?.value.trim() || "");
-  const village = isPickup ? "Jombor" : (document.getElementById("cust-village")?.value.trim() || "");
+  const district = isPickup ? "Grogol" : (document.getElementById("cust-district")?.value.trim() || "");
+  const village = isPickup ? "Madegondo" : (document.getElementById("cust-village")?.value.trim() || "");
   const street = isPickup ? FLORE_CONFIG.store.address.street : (document.getElementById("cust-street")?.value.trim() || "");
-  const houseNumber = isPickup ? "No. 88" : (document.getElementById("cust-house-number")?.value.trim() || "");
+  const houseNumber = isPickup ? "" : (document.getElementById("cust-house-number")?.value.trim() || "");
   const rtRw = isPickup ? "" : (document.getElementById("cust-rtrw")?.value.trim() || "");
-  const hamlet = isPickup ? "Gabusan" : (document.getElementById("cust-hamlet")?.value.trim() || "");
+  const hamlet = isPickup ? "Dusun III" : (document.getElementById("cust-hamlet")?.value.trim() || "");
   const landmark = isPickup ? "FLORE Studio Sukoharjo" : (document.getElementById("cust-landmark")?.value.trim() || "");
   const notes = document.getElementById("cust-notes")?.value.trim() || "";
 
@@ -746,7 +746,7 @@ function initOrderConfirmationPage() {
   const addressEl = document.getElementById("confirm-delivery-address");
   if (addressEl) {
     if (orderData.shipping && orderData.shipping.id === "pickup-flore") {
-      addressEl.textContent = `Ambil Sendiri di Studio FLORE — ${FLORE_CONFIG.store.address.street}, ${FLORE_CONFIG.store.address.city}, Jawa Tengah`;
+      addressEl.textContent = `Ambil Sendiri di Studio FLORE — ${FLORE_CONFIG.store.address.street}, ${FLORE_CONFIG.store.address.city}, Jawa Tengah ${FLORE_CONFIG.store.address.postalCode}`;
     } else {
       const c = orderData.customer;
       const parts = [

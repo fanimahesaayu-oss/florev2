@@ -481,11 +481,63 @@ p:last-child {
   height: 72px;
 }
 
-/* Brand Logo */
+/* ===================================================================
+   BRAND LOGO (HEADER & FOOTER)
+   Ubah ukuran atau jarak logo dengan mengedit variabel di bawah ini.
+   File logo resmi: assets/logo/logo-flore.png
+   =================================================================== */
+:root {
+  --logo-height-desktop: 44px;
+  --logo-height-scrolled: 38px;
+  --logo-height-mobile: 36px;
+  --hero-video-position: center center;
+  --hero-video-min-height: clamp(540px, 80vh, 740px);
+  --about-video-position: center center;
+  --about-video-min-height: clamp(460px, 72vh, 660px);
+  --banner-min-height: 215px;
+  --banner-bg-position: center 30%;
+  --category-photo-position: center center;
+}
+
 .brand-logo {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.72rem;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+.brand-logo-img {
+  height: var(--logo-height-desktop);
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  transition: height var(--transition-smooth);
+}
+
+.site-header.is-scrolled .brand-logo-img {
+  height: var(--logo-height-scrolled);
+}
+
+.brand-text-wrap {
   display: flex;
   flex-direction: column;
-  text-decoration: none;
+  justify-content: center;
+  line-height: 1;
+}
+
+.brand-logo--mobile .brand-logo-img {
+  height: var(--logo-height-mobile);
+}
+
+.brand-logo--footer {
+  margin-bottom: 0.35rem;
+}
+
+.brand-logo--footer .brand-logo-img {
+  height: 46px;
 }
 
 .brand-name {
@@ -996,7 +1048,7 @@ p:last-child {
   margin-bottom: 0.35rem;
 }
 
-.product-card-title {
+.product-card-title { 
   font-family: var(--font-serif);
   font-size: 1.15rem;
   font-weight: 600;
@@ -2269,7 +2321,9 @@ textarea.form-control {
   width: 40px;
   height: 40px;
   border-radius: var(--radius-sm);
-  object-fit: cover;
+  object-fit: contain;
+  background-color: var(--color-white);
+  padding: 2px;
   border: 1px solid var(--border-light);
 }
 
@@ -2557,12 +2611,628 @@ textarea.form-control {
   color: var(--color-charcoal);
 }
 
+/* ===================================================================
+   FINAL REVISION STYLES:
+   - Hero Home Video Background
+   - About Us Video Hero
+   - Home Category Photo Cards
+   - Page Header Photo Banners
+   - Contact Enhanced Complaint Form
+   =================================================================== */
+
+/* --- 1. HERO HOME VIDEO BACKGROUND --- */
+.hero-video-section {
+  position: relative;
+  min-height: var(--hero-video-min-height);
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FCFBFA 0%, #F8EDEF 55%, #F2DFE4 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-bg-video,
+.about-hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--hero-video-position);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.about-hero-bg-video {
+  object-position: var(--about-video-position);
+}
+
+.hero-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    95deg,
+    rgba(255, 252, 249, 0.90) 0%,
+    rgba(252, 244, 246, 0.78) 40%,
+    rgba(248, 237, 239, 0.34) 72%,
+    rgba(217, 167, 181, 0.14) 100%
+  );
+}
+
+.hero-video-section--about .hero-video-overlay {
+  background: linear-gradient(
+    265deg,
+    rgba(255, 252, 249, 0.88) 0%,
+    rgba(252, 244, 246, 0.72) 40%,
+    rgba(248, 237, 239, 0.22) 70%,
+    rgba(217, 167, 181, 0.08) 100%
+  );
+}
+
+.hero-video-section--about .hero-video-content {
+  margin-left: auto;
+}
+
+.hero-video-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-video-content {
+  max-width: 610px;
+  padding: 1.5rem 0;
+}
+
+.hero-video-content .hero-description {
+  color: #4F484D;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.65);
+}
+
+.hero-video-content .hero-title {
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.55);
+}
+
+.hero-video-content .hero-stats {
+  border-top-color: rgba(194, 135, 151, 0.32);
+}
+
+.hero-video-content .stat-label {
+  color: #5C545A;
+}
+
+/* Elegant Video Controls (Home & About Us) */
+.hero-video-controls {
+  position: absolute;
+  right: 1.75rem;
+  bottom: 1.75rem;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.hero-video-ctrl-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 252, 249, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(217, 167, 181, 0.45);
+  color: var(--color-charcoal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+}
+
+.hero-video-ctrl-btn:hover {
+  background: var(--color-white);
+  color: var(--color-dusty-rose-dark);
+  border-color: var(--color-dusty-rose);
+  transform: translateY(-1px);
+}
+
+/* --- 2. ABOUT US VIDEO HERO --- */
+.about-video-hero {
+  position: relative;
+  min-height: var(--about-video-min-height);
+  display: flex;
+  align-items: center;
+  padding: 5rem 0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #FCF9F7 0%, #F8EDEF 55%, #F0DBE1 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.about-video-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 252, 249, 0.88) 0%,
+    rgba(250, 241, 243, 0.72) 48%,
+    rgba(248, 237, 239, 0.28) 80%,
+    rgba(217, 167, 181, 0.14) 100%
+  );
+}
+
+.about-video-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+}
+
+.about-video-hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.2;
+  color: var(--color-charcoal);
+  margin: 0.5rem 0 1rem;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.65);
+}
+
+.about-video-hero-subtitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(217, 167, 181, 0.4);
+  border-radius: var(--radius-full);
+  padding: 0.35rem 0.95rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-dusty-rose-dark);
+}
+
+.about-video-hero-desc {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #534B51;
+  max-width: 560px;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.65);
+}
+
+/* --- 3. HOME CATEGORY PHOTO CARDS --- */
+.category-card--photo {
+  padding: 0;
+  align-items: stretch;
+  text-align: center;
+}
+
+.category-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #FAF7F5;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.category-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--category-photo-position);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.category-card--photo:hover .category-card-img {
+  transform: scale(1.06);
+}
+
+.category-card--photo .category-icon-wrap {
+  width: 54px;
+  height: 54px;
+  font-size: 1.45rem;
+  margin: -27px auto 0.8rem;
+  position: relative;
+  z-index: 2;
+  border: 3px solid var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.category-card-body {
+  padding: 0 1.2rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.category-card--photo .category-name {
+  font-size: 1.12rem;
+  margin-bottom: 0.35rem;
+}
+
+.category-card--photo .category-count {
+  margin-bottom: 0.9rem;
+}
+
+.category-card--photo .category-link-btn {
+  margin-top: auto;
+}
+
+/* --- 4. PAGE HEADER PHOTO BANNERS --- */
+.page-header--banner {
+  position: relative;
+  min-height: var(--banner-min-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.4rem 0;
+  overflow: hidden;
+  background-color: #F9F3F4;
+  background-size: cover;
+  background-position: var(--banner-bg-position);
+  background-repeat: no-repeat;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.page-header--banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 252, 249, 0.82) 0%,
+    rgba(252, 245, 247, 0.78) 50%,
+    rgba(255, 252, 249, 0.88) 100%
+  );
+}
+
+.page-header--banner .container {
+  position: relative;
+  z-index: 1;
+}
+
+.page-header--banner .page-title {
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.8);
+}
+
+.page-header--banner .breadcrumb {
+  color: #5C545A;
+}
+
+/* File banner lokal yang mudah diganti di folder assets/banners/ */
+.page-header--shop,
+.page-header--bouquets,
+.page-header--journal,
+.page-header--contact {
+  background-image: url('../assets/banners/banner-flore-store.jpg');
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  min-height: clamp(270px, 27vw, 390px);
+  padding: 4.2rem 0;
+}
+
+.page-header--shop::before,
+.page-header--bouquets::before,
+.page-header--journal::before,
+.page-header--contact::before {
+  background:
+    radial-gradient(
+      ellipse 52% 58% at 50% 52%,
+      rgba(255, 253, 251, 0.24) 0%,
+      rgba(255, 253, 251, 0.10) 58%,
+      rgba(255, 253, 251, 0) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 252, 249, 0.36) 0%,
+      rgba(255, 252, 250, 0.44) 50%,
+      rgba(255, 252, 249, 0.38) 100%
+    );
+}
+
+.page-header--shop .section-subtitle,
+.page-header--bouquets .section-subtitle,
+.page-header--journal .section-subtitle,
+.page-header--contact .section-subtitle {
+  color: #2E292C;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95), 0 0 22px rgba(255, 255, 255, 0.78);
+}
+
+.page-header--shop .page-title,
+.page-header--bouquets .page-title,
+.page-header--journal .page-title,
+.page-header--contact .page-title {
+  color: #1F1B1E;
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.95), 0 0 30px rgba(255, 255, 255, 0.78);
+}
+
+.page-header--shop .breadcrumb,
+.page-header--bouquets .breadcrumb,
+.page-header--journal .breadcrumb,
+.page-header--contact .breadcrumb,
+.page-header--shop .breadcrumb a,
+.page-header--bouquets .breadcrumb a,
+.page-header--journal .breadcrumb a,
+.page-header--contact .breadcrumb a {
+  color: #242023;
+  font-weight: 500;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.95), 0 0 20px rgba(255, 255, 255, 0.75);
+}
+
+.page-header--shop .breadcrumb a:hover,
+.page-header--bouquets .breadcrumb a:hover,
+.page-header--journal .breadcrumb a:hover,
+.page-header--contact .breadcrumb a:hover {
+  color: #8C5666;
+}
+
+.page-header--simple {
+  background: linear-gradient(180deg, #FDF9FA 0%, #FFFFFF 100%);
+  padding: 2.2rem 0 1.8rem;
+  border-bottom: 1px solid var(--border-light);
+  text-align: center;
+}
+
+.page-header--simple .page-title {
+  margin-bottom: 0.4rem;
+}
+
+.page-header--simple .breadcrumb {
+  margin-top: 0.45rem;
+}
+
+.page-header--custom {
+  background-image: url('../assets/banners/banner-custom-bouquet.jpg');
+  background-position: center 32%;
+}
+
+/* --- 5. CONTACT ENHANCED COMPLAINT FORM --- */
+.complaint-card {
+  max-width: 980px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDF9FA 100%);
+}
+
+.complaint-section-block {
+  padding: 1.35rem 0;
+  border-top: 1px solid var(--border-light);
+}
+
+.complaint-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.complaint-section-title h3 {
+  font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.complaint-section-title h3 i {
+  color: var(--color-dusty-rose-dark);
+}
+
+.complaint-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.complaint-product-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.9rem;
+}
+
+.complaint-cat-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.complaint-cat-btn {
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+  background-color: var(--color-white);
+  color: var(--color-charcoal-light);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all var(--transition-fast);
+}
+
+.complaint-cat-btn:hover {
+  border-color: var(--color-dusty-rose);
+  color: var(--color-dusty-rose-dark);
+}
+
+.complaint-cat-btn.active {
+  background-color: var(--color-dusty-rose);
+  border-color: var(--color-dusty-rose);
+  color: var(--color-white);
+  font-weight: 600;
+}
+
+.complaint-selected-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.84rem;
+  color: var(--color-charcoal);
+}
+
+.complaint-selected-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-soft-blush);
+  color: var(--color-dusty-rose-dark);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.complaint-clear-btn {
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  background: none;
+  border: none;
+  padding: 0.2rem 0.35rem;
+}
+
+.complaint-clear-btn:disabled {
+  color: var(--color-charcoal-muted);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.complaint-selected-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+
+.complaint-selected-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--color-soft-blush);
+  border: 1px solid #E8C7D0;
+  border-radius: var(--radius-full);
+  padding: 0.28rem 0.7rem 0.28rem 0.35rem;
+  font-size: 0.78rem;
+  color: var(--color-charcoal);
+}
+
+.complaint-selected-chip img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.complaint-selected-chip button {
+  color: var(--color-charcoal-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+}
+
+.complaint-selected-chip button:hover {
+  color: var(--color-danger);
+}
+
+.complaint-products-scroll {
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 0.5rem;
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  background-color: #FCFBFA;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.7rem;
+}
+
+.complaint-product-option {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-light);
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.complaint-product-option:hover {
+  border-color: var(--color-dusty-rose);
+  background-color: #FFF9FA;
+}
+
+.complaint-product-option.is-selected {
+  border-color: var(--color-dusty-rose-dark);
+  background-color: var(--color-soft-blush);
+}
+
+.complaint-product-option input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-dusty-rose-dark);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.complaint-product-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-light);
+}
+
+.complaint-product-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.complaint-product-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.complaint-product-price {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--color-dusty-rose-dark);
+  margin-top: 2px;
+}
+
+.complaint-photo-actions {
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
 @media (max-width: 992px) {
   .flore-video-steps-bar {
     grid-template-columns: repeat(2, 1fr);
   }
   .starting-from-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .complaint-products-scroll {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -2576,5 +3246,9 @@ textarea.form-control {
   }
   .starting-from-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .complaint-grid-2,
+  .complaint-products-scroll {
+    grid-template-columns: 1fr;
   }
 }

@@ -2,22 +2,22 @@
  * FLORE - Florist & Home Decor
  * Products Database & Helpers
  * 
- * Data katalog 72 produk lengkap dengan 5 kategori utama, sistem variasi dinamis,
+ * Data katalog 68 produk lengkap dengan 5 kategori utama, sistem variasi dinamis,
  * foto berkualitas tinggi, spesifikasi, dan fungsi pembantu (query, search, filter, kalkulasi harga).
  */
 
 const FLORE_CATEGORIES = [
-  { id: "all", name: "All Collections", icon: "ri-apps-line", count: 72 },
-  { id: "fresh-flowers", name: "Fresh Flowers", icon: "ri-flower-line", description: "Bunga potong segar pilihan kualitas Grade A dan Premium langsung dari kebun.", count: 24 },
-  { id: "leaves-greenery", name: "Leaves & Greenery", icon: "ri-leaf-line", description: "Dedaunan dekoratif dan foliage segar untuk menyempurnakan keindahan rangkaian.", count: 11 },
-  { id: "bouquets", name: "Flower Bouquets", icon: "ri-gift-line", description: "Koleksi buket bunga siap pesan untuk hadiah wisuda, ulang tahun, dan perayaan manis.", count: 10 },
-  { id: "vases-pots", name: "Vases & Pots", icon: "ri-cup-line", description: "Vas kaca, keramik estetik, dan pot minimalis pelengkap dekorasi interior rumah.", count: 15 },
-  { id: "accessories", name: "Flower Care & Accessories", icon: "ri-scissors-cut-line", description: "Nutrisi bunga, gunting florist, pita satin, kertas wrapping, dan aksesoris.", count: 12 }
+  { id: "all", name: "All Collections", icon: "ri-apps-line", count: 68 },
+  { id: "fresh-flowers", name: "Fresh Flowers", icon: "ri-seedling-line", image: "assets/images/WhatsApp Image 2026-12-21 at 10.20.58.jpeg", description: "Bunga potong segar pilihan kualitas Grade A dan Premium langsung dari kebun.", count: 23 },
+  { id: "leaves-greenery", name: "Leaves & Greenery", icon: "ri-leaf-line", image: "assets/images/WhatsApp Image 2026-12-21 at 10.20.57.jpeg", description: "Dedaunan dekoratif dan foliage segar untuk menyempurnakan keindahan rangkaian.", count: 10 },
+  { id: "vases-pots", name: "Vases & Pots", icon: "ri-cup-line", image: "assets/images/WhatsApp Image 2026-12-21 at 10.20.58 (1).jpeg", description: "Vas kaca, keramik estetik, dan pot minimalis pelengkap dekorasi interior rumah.", count: 15 },
+  { id: "accessories", name: "Flower Care & Accessories", icon: "ri-scissors-cut-line", image: "assets/images/WhatsApp Image 2026-12-21 at 10.20.58 (2).jpeg", description: "Nutrisi bunga, gunting florist, pita satin, kertas wrapping, dan aksesoris.", count: 10 },
+  { id: "bouquets", name: "Flower Bouquets", icon: "ri-gift-line", image: "assets/images/WhatsApp Image 2026-12-21 at 10.21.15.jpeg", description: "Koleksi buket bunga siap pesan untuk hadiah wisuda, ulang tahun, dan perayaan manis.", count: 10 }
 ];
 
 const FLORE_PRODUCTS = [
   // ==========================================
-  // A. FRESH FLOWERS (24 Produk)
+  // A. FRESH FLOWERS (23 Produk)
   // ==========================================
   {
     id: "ff-01",
@@ -154,48 +154,6 @@ const FLORE_PRODUCTS = [
           { id: "1-stem", name: "1 Tangkai (3-5 Kuntum)", priceMultiplier: 1, stemCount: 1 },
           { id: "3-stems", name: "3 Tangkai (Bundle Spesial)", priceMultiplier: 2.9, stemCount: 3 },
           { id: "5-stems", name: "5 Tangkai (Grand Lily)", priceMultiplier: 4.7, stemCount: 5 }
-        ]
-      }
-    ]
-  },
-  {
-    id: "ff-04",
-    name: "Lily Asiatic Non-Aromatic",
-    category: "fresh-flowers",
-    categoryName: "Fresh Flowers",
-    basePrice: 32000,
-    originalPrice: null,
-    badge: null,
-    rating: 4.7,
-    reviewsCount: 39,
-    image: "https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=800&q=80",
-    shortDescription: "Lily cantik beraneka warna ceria tanpa aroma tajam, ramah bagi yang sensitif aroma.",
-    description: "Bagi Anda yang menyukai bentuk megah bunga lily namun sensitif terhadap aroma wangi yang pekat, Asiatic Lily adalah pilihan sempurna. Tersedia dalam spektrum warna hangat dari oranye cerah, kuning, hingga merah marun.",
-    specifications: {
-      origin: "Jawa Timur Highland",
-      stemLength: "60 - 70 cm",
-      vaseLife: "7 - 10 hari",
-      fragrance: "Unscented (Tanpa Bau)"
-    },
-    inStock: true,
-    stock: 50,
-    variations: [
-      {
-        id: "color",
-        label: "Warna Bunga",
-        options: [
-          { id: "orange", name: "Sunset Orange", hex: "#FF7F00", priceDelta: 0 },
-          { id: "yellow", name: "Golden Canary Yellow", hex: "#FFDF00", priceDelta: 0 },
-          { id: "deep-red", name: "Royal Scarlet Red", hex: "#B22222", priceDelta: 2000 }
-        ]
-      },
-      {
-        id: "quantity",
-        label: "Tangkai",
-        options: [
-          { id: "1-stem", name: "1 Tangkai", priceMultiplier: 1 },
-          { id: "3-stems", name: "3 Tangkai", priceMultiplier: 2.85 },
-          { id: "5-stems", name: "5 Tangkai", priceMultiplier: 4.6 }
         ]
       }
     ]
@@ -1360,7 +1318,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 27,
-    image: "https://images.unsplash.com/photo-1545239351-ef35f43d514b?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/4cde20f910f9f079b6a161039d709ebb.jpg",
     shortDescription: "Daun philodendron dengan jari-jari bergelombang dalam yang memberi tekstur dramatis.",
     description: "Daun Philodendron Selloum menghadirkan kemewahan hutan hujan tropis yang tenang. Urat daunnya yang tegas dan lekukan jarinya yang indah sangat fotogenik untuk dekorasi visual.",
     specifications: {
@@ -1382,39 +1340,6 @@ const FLORE_PRODUCTS = [
       }
     ]
   },
-  {
-    id: "lg-11",
-    name: "Mimosa Acacia Foliage & Bloom",
-    category: "leaves-greenery",
-    categoryName: "Leaves & Greenery",
-    basePrice: 30000,
-    originalPrice: 35000,
-    badge: "Sale",
-    rating: 4.9,
-    reviewsCount: 42,
-    image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80",
-    shortDescription: "Dedaunan akasia halus berbulu perak dengan pompon kuning ceria khas Riviera.",
-    description: "Mimosa foliage menghadirkan nuansa musim semi Prancis selatan ke rumah Anda. Dedaunannya yang halus bagai bulu dipadukan dengan kuncup kuning cerah yang menebarkan wangi madu lembut.",
-    specifications: {
-      origin: "Seasonal Highland Import",
-      stemLength: "55 - 70 cm",
-      vaseLife: "7 - 10 hari",
-      fragrance: "Sweet Honey Almond"
-    },
-    inStock: false,
-    stock: 0,
-    variations: [
-      {
-        id: "size",
-        label: "Ukuran Ikat",
-        options: [
-          { id: "bundle-1", name: "Ikat Standar (±150 gr)", priceDelta: 0 },
-          { id: "bundle-2", name: "Ikat Rimbun (±300 gr)", priceDelta: 22000 }
-        ]
-      }
-    ]
-  },
-
   // ==========================================
   // C. FLOWER BOUQUETS (10 Produk)
   // ==========================================
@@ -1428,7 +1353,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 5.0,
     reviewsCount: 215,
-    image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 13.02.02.jpeg",
     shortDescription: "Buket mawar merah premium dibalut kertas wrapping elegan, mahakarya cinta abadi.",
     description: "Rangkaian buket mawar merah legendaris FLORE yang tak pernah lekang oleh waktu. Menggunakan mawar merah Grade A mekar sempurna yang dipadukan dengan aksen eucalyptus perak dan pita satin bertekstur mewah. Pilihan utama untuk perayaan anniversary, hari Valentine, dan ungkapan cinta terdalam.",
     specifications: {
@@ -1481,7 +1406,7 @@ const FLORE_PRODUCTS = [
     badge: "Signature",
     rating: 4.9,
     reviewsCount: 98,
-    image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 14.06.08.jpeg",
     shortDescription: "Buket lily putih harum semerbak dipadu mawar putih gading, simbol ketulusan suci.",
     description: "Kombinasi agung antara bunga Casablanca Oriental Lily putih beraroma wangi memikat dengan mawar putih sutra dan dedaunan ruscus. Buket bernuansa ethereal dan suci, sangat disukai untuk ucapan selamat pernikahan (wedding gift) atau pelengkap hari wisuda yang sakral.",
     specifications: {
@@ -1523,7 +1448,7 @@ const FLORE_PRODUCTS = [
     badge: "Sale",
     rating: 4.9,
     reviewsCount: 84,
-    image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/01ed35578393ce0b473a1e7d98b73a22.jpg",
     shortDescription: "Buket tulip impor Belanda berpalet pastel feminin yang lembut, modern, dan chic.",
     description: "Buket tulip Belanda asli yang memancarkan pesona minimalis kontemporer. Disusun rapi dalam gaya bundar ala floristry Seoul, dibalut kertas lembut dan pita satin dusty rose.",
     specifications: {
@@ -1565,7 +1490,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 4.8,
     reviewsCount: 176,
-    image: "https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 14.06.09 (2).jpeg",
     shortDescription: "Buket bunga matahari cerah penuh energi positif, favorit perayaan kelulusan dan wisuda.",
     description: "Kombinasi bunga matahari segar mekar lebar dengan aksen solidago kuning cerah, mawar putih, dan daun pakis segar. Buket ini membangkitkan senyum ceria dan rasa bangga atas pencapaian sang penerima.",
     specifications: {
@@ -1607,7 +1532,7 @@ const FLORE_PRODUCTS = [
     badge: "New Arrival",
     rating: 4.7,
     reviewsCount: 65,
-    image: "https://images.unsplash.com/photo-1533616688419-b7a585564566?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 14.06.09.jpeg",
     shortDescription: "Buket bunga gerbera beraneka warna ceria memancarkan kehangatan dan semangat hidup.",
     description: "Perpaduan aneka warna gerbera ceria seperti oranye mentari, merah marun, kuning cerah, dan soft pink. Sangat pas untuk kado ulang tahun teman, perayaan sahabat, atau penghibur hati.",
     specifications: {
@@ -1649,7 +1574,7 @@ const FLORE_PRODUCTS = [
     badge: "Sale",
     rating: 4.9,
     reviewsCount: 162,
-    image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 14.06.09 (1).jpeg",
     shortDescription: "Mawar merah merekah yang dikelilingi awan rimbun baby's breath putih murni bagai di atas kahyangan.",
     description: "Buket romantis paling ikonik di mana kuntum mawar segar bersandar lembut di tengah lautan kuncup putih baby's breath yang mekar rimbun. Efek visualnya seperti buket yang melayang di atas awan sutra.",
     specifications: {
@@ -1692,7 +1617,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 71,
-    image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 14.10.05.jpeg",
     shortDescription: "Harmoni lembut mawar pastel dan anyelir berenda, persembahan anggun untuk sosok terkasih.",
     description: "Sentuhan feminin yang sangat anggun dan hangat. Menggabungkan mawar dusty pink dengan anyelir warna persik dan dedaunan eucalyptus silver dollar. Sangat direkomendasikan untuk kado Hari Ibu, ulang tahun bunda, atau ucapan terima kasih mendalam.",
     specifications: {
@@ -1733,7 +1658,7 @@ const FLORE_PRODUCTS = [
     badge: "Recommended",
     rating: 4.9,
     reviewsCount: 89,
-    image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 14.06.08.jpeg",
     shortDescription: "Perpaduan bunga lily megah wangi dengan mawar merekah, puncak keindahan aransemen buket.",
     description: "Dua bunga paling prestisius dipadukan dalam satu mahakarya aransemen. Kuntum lily oriental yang bermekaran megah dipeluk oleh lingkaran mawar segar pilihan dan eucalyptus beraroma menenangkan.",
     specifications: {
@@ -1774,7 +1699,7 @@ const FLORE_PRODUCTS = [
     badge: "Signature",
     rating: 5.0,
     reviewsCount: 62,
-    image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 14.10.04.jpeg",
     shortDescription: "Keanggunan tulip Belanda berpadu dengan mawar premium gaya editorial majalah mode.",
     description: "Buket berkelas tinggi yang memancarkan estetika kontemporer modern. Tulip impor yang berlekuk halus berpadu harmonis dengan mawar kuncup mekar dan dedaunan halus ruscus serta eucalyptus cinerea.",
     specifications: {
@@ -1815,7 +1740,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 4.9,
     reviewsCount: 144,
-    image: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 14.06.10.jpeg",
     shortDescription: "Aransemen bunga musiman terbaik hari ini yang dirangkai khusus oleh Master Florist FLORE.",
     description: "Biarkan Master Florist FLORE meracik kombinasi bunga musiman paling segar yang tiba di studio hari ini. Setiap rangkaian bersifat unik, personal, artistik, dan berkarakter dengan harmoni warna yang memanjakan mata.",
     specifications: {
@@ -1862,7 +1787,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 4.8,
     reviewsCount: 77,
-    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/2cd684559f66ddd824869887581986e3.jpg",
     shortDescription: "Vas mungil kaca tebal dan keramik untuk menampilkan 1-3 tangkai bunga secara fokus dan puitis.",
     description: "Bud vase diciptakan untuk menikmati keindahan bunga secara minimalis dan personal. Cocok ditaruh di meja samping tempat tidur, meja kerja, atau wastafel kamar mandi.",
     specifications: {
@@ -1896,7 +1821,7 @@ const FLORE_PRODUCTS = [
     badge: "Sale",
     rating: 4.9,
     reviewsCount: 130,
-    image: "https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/71c9b76d076bbf8c28d4bb4046d55db6.jpg",
     shortDescription: "Vas silinder kaca bening tebal dengan alas solid yang stabil untuk mawar bertangkai panjang.",
     description: "Vas silinder kaca adalah standar emas aransemen bunga modern. Memperlihatkan keindahan tangkai bunga di dalam air jernih dengan stabilitas alas kaca tebal anti tumpah.",
     specifications: {
@@ -1929,7 +1854,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 52,
-    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/3f6a6499b31f2ad3814dd5b7d608ee25.jpg",
     shortDescription: "Vas melebar ke atas berbentuk terompet dengan lekuk anggun penyangga buket mekar.",
     description: "Bentuk mulut terompet yang melebar memungkinkan kuntum bunga mekar menyebar secara alami ke segala arah, menciptakan siluet rangkaian yang rimbun dan mewah.",
     specifications: {
@@ -1962,7 +1887,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.7,
     reviewsCount: 41,
-    image: "https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/7a759fdbd453e48100c79b78688067cd.jpg",
     shortDescription: "Vas ramping di bagian pinggang berbentuk jam pasir yang menahan tangkai bunga tetap tegak.",
     description: "Lekukan pinggang pada Hourglass Vase berfungsi mengunci posisi tangkai bunga agar tidak saling bertumpukan atau miring, mempermudah siapapun menata bunga seperti profesional.",
     specifications: {
@@ -1995,7 +1920,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.6,
     reviewsCount: 38,
-    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/4147d416dd258336b1e6be688103c72e.jpg",
     shortDescription: "Vas kotak kaca kubus minimalis bergaris tegas, ideal untuk rangkaian pendek padat.",
     description: "Bentuk kubus geometris memberikan nuansa modern kontemporer yang tegas. Sangat serasi untuk aransemen bunga berbatang pendek seperti mawar potong padat atau hortensia.",
     specifications: {
@@ -2026,7 +1951,7 @@ const FLORE_PRODUCTS = [
     badge: "Recommended",
     rating: 4.9,
     reviewsCount: 49,
-    image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/9a17e7bd0ef409e1ad28c57b02e94cf7.jpg",
     shortDescription: "Mangkuk vas bertumpu kaki ala istana bangsawan untuk aransemen centerpiece meja makan.",
     description: "Compote footed vase adalah wadah favorit penata bunga gaya editorial dan fine art wedding. Bentuk mangkuknya yang melebar memungkinkan bunga merayap dan tumpah secara artistik.",
     specifications: {
@@ -2059,7 +1984,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 34,
-    image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 15.18.16.jpeg",
     shortDescription: "Vas keramik berbentuk teko kendi dengan pegangan bergaya farmhouse pedesaan Eropa.",
     description: "Hadirkan kehangatan rustic cottagecore ke sudut dapur atau meja makan. Pitcher keramik ini sangat cantik disandingkan dengan bunga matahari atau aster liar.",
     specifications: {
@@ -2092,7 +2017,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.7,
     reviewsCount: 63,
-    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/28189f0dc8f898726003b5895399a4e6.jpg",
     shortDescription: "Vas botol kaca bernuansa apotek vintage retro untuk tangkai bunga kering atau dedaunan.",
     description: "Terinspirasi dari botol obat kaca apotek abad ke-19. Sangat populer untuk menata ranting eucalyptus kering, pampas grass, atau setangkai mawar segar.",
     specifications: {
@@ -2132,7 +2057,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 55,
-    image: "https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/5cb3f31c6d9bdf8535e9bab0ee4f68e2.jpg",
     shortDescription: "Vas bola kaca bundar seperti gelembung air transparan, cocok untuk bunga berbatang melingkar.",
     description: "Bentuk akuarium bola atau bubble sphere memberikan ruang visual 360 derajat bagi bunga mawar dan kuncup hortensia untuk merekah indah di atas meja bundar.",
     specifications: {
@@ -2163,7 +2088,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 4.9,
     reviewsCount: 112,
-    image: "https://images.unsplash.com/photo-1581783342308-f792dbdd27c5?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/885fe2ba71ee717f2679b55d4575ea8a.jpg",
     shortDescription: "Vas silinder dengan tekstur alur garis-garis bergelombang vertikal yang membiaskan cahaya secara mewah.",
     description: "Tekstur ribbed vertical flute menjadi tren dekorasi interior modern yang abadi. Alur kacanya membiaskan cahaya lampu dan warna batang bunga dengan sangat estetik.",
     specifications: {
@@ -2196,7 +2121,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 43,
-    image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/f1ad45ec6c1a4f62158f0fd6e3420c8c.jpg",
     shortDescription: "Pot keramik tanah liat bertekstur dengan piringan tatakan air, ramah tanaman hias indoor.",
     description: "Pot keramik berpori yang memberikan sirkulasi udara optimal bagi perakaran tanaman hias maupun bunga umbi. Dilengkapi lubang drainase dan saucer penampung tetesan air.",
     specifications: {
@@ -2229,7 +2154,7 @@ const FLORE_PRODUCTS = [
     badge: "Sale",
     rating: 4.9,
     reviewsCount: 89,
-    image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 15.28.11.jpeg",
     shortDescription: "Vas keramik doff lembut tanpa kilap dengan bentuk silinder murni ala galeri seni kontemporer.",
     description: "Finishing matte velvet memberikan sentuhan hangat dan tidak memantulkan silau lampu. Bentuk geometrisnya yang bersih menjadikannya kanvas sempurna bagi keindahan bunga organik.",
     specifications: {
@@ -2263,7 +2188,7 @@ const FLORE_PRODUCTS = [
     badge: "Signature",
     rating: 5.0,
     reviewsCount: 118,
-    image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 15.29.29.jpeg",
     shortDescription: "Vas donat berlubang tengah bergaya Skandinavia yang sedang menjadi ikon arsitektur interior.",
     description: "Karya seni pajangan sekaligus vas fungsional. Bentuk donat melingkar dengan rongga di tengah menciptakan ilusi ruang yang menawan, baik saat diisi ranting bunga maupun berdiri sendiri sebagai patung meja.",
     specifications: {
@@ -2295,7 +2220,7 @@ const FLORE_PRODUCTS = [
     badge: "New Arrival",
     rating: 4.9,
     reviewsCount: 42,
-    image: "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/4b70368916d665a965fa79995aa0a493.jpg",
     shortDescription: "Vas arsitektural berbentuk lengkung ombak ganda yang unik dan artistik.",
     description: "Didesain bagi pecinta seni yang menginginkan objek dekoratif berani namun tetap tenang. Lekukan ombaknya membingkai 2-4 tangkai tulip atau calla lily bagaikan lukisan hidup.",
     specifications: {
@@ -2322,12 +2247,12 @@ const FLORE_PRODUCTS = [
     name: "Vintage Relief Embossed Glass Vase",
     category: "vases-pots",
     categoryName: "Vases & Pots",
-    basePrice: 59000,
+    basePrice: 98000,
     originalPrice: null,
     badge: null,
     rating: 4.8,
     reviewsCount: 51,
-    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 15.35.26.jpeg",
     shortDescription: "Vas kaca dengan ukiran relief bunga klasik bergaya Paris tempo dulu.",
     description: "Sentuhan romansa klasik Eropa abad pertengahan. Dinding kaca berukir motif daun dan kelopak memberikan kilauan cahaya antik di atas taplak meja renda Anda.",
     specifications: {
@@ -2356,21 +2281,22 @@ const FLORE_PRODUCTS = [
   // ==========================================
   {
     id: "fa-01",
-    name: "Flower Food Chrysal Nutrition Sachet",
-    category: "accessories",
+    name: "Flower Food Flore Nutrition Sachet",
+    category: "flower care",
     categoryName: "Flower Care & Accessories",
-    basePrice: 5000,
+    basePrice: 8000,
     originalPrice: null,
     badge: "Best Seller",
     rating: 5.0,
     reviewsCount: 230,
-    image: "https://images.unsplash.com/photo-1585336261026-6b7100b411d3?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 15.58.37.jpeg",
     shortDescription: "Nutrisi bubuk pemanjang umur mekar bunga potong dalam vas hingga 60% lebih lama.",
     description: "Formula nutrisi lengkap yang menjaga air vas tetap jernih tanpa bau busuk, memberikan asupan glukosa untuk kuncup mekar sempurna, dan menstabilkan pH air.",
     specifications: {
-      brand: "Chrysal Professional Formula",
+      brand: "Flore",
       dosage: "1 sachet untuk 0.5 - 1 Liter air bersih",
-      origin: "Original Impor Belanda"
+      origin: "Origin: Indonesia, Diproduksi di Laboratorium FLORE",
+      shelfLife: "2 Tahun"
     },
     inStock: true,
     stock: 300,
@@ -2380,28 +2306,29 @@ const FLORE_PRODUCTS = [
         label: "Pilihan Paket Hemat",
         options: [
           { id: "1-sachet", name: "1 Sachet (5 gram)", priceDelta: 0 },
-          { id: "5-sachets", name: "Paket 5 Sachet (Hemat 10%)", priceDelta: 17500 },
-          { id: "10-sachets", name: "Paket 10 Sachet (Hemat 20%)", priceDelta: 32000 }
+          { id: "5-sachets", name: "paket 5 sachet", priceDelta: 36000 },
+          { id: "jar-100 gram", name: "jar 100 gram", priceDelta: 71000 }
         ]
       }
     ]
   },
   {
     id: "fa-02",
-    name: "Flower Preservative Liquid Botanical (250ml)",
-    category: "accessories",
+    name: "Flower Mist Fresh Flore (100ml)",
+    category: "flower care",
     categoryName: "Flower Care & Accessories",
-    basePrice: 38000,
-    originalPrice: 45000,
+    basePrice: 40000,
+    originalPrice: 49000,
     badge: "Sale",
     rating: 4.9,
     reviewsCount: 76,
-    image: "https://images.unsplash.com/photo-1585336261026-6b7100b411d3?auto=format&fit=crop&w=800&q=80",
-    shortDescription: "Cairan konsentrat pengawet kesegaran bunga segar praktis tinggal tetes.",
-    description: "Cukup tambahkan 1 sendok teh (5ml) ke dalam setiap vas air bunga. Mengandung antibakteri alami untuk mencegah pembusukan batang di bawah air dan menjaga warna kelopak tetap cerah membara.",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 16.02.57.jpeg",
+    shortDescription: "Cairan konsentrat pengawet kesegaran bunga segar praktis tinggal spay.",
+    description: "Cukup semprotkan ke kelopak bunga dan daun tropis untuk menjaga kelembapan, mencegah layu, dan menambah kilau alami. Aroma lembut bunga mawar menenangkan indera.",
     specifications: {
-      volume: "250 ml (Cukup untuk 50 kali ganti air)",
-      packaging: "Botol Segel dengan Tutup Takar",
+      brand: "Flore",
+      volume: "100 ml (Cukup untuk 750 kali semprot)",
+      packaging: "Botol Segel dengan spray",
       shelfLife: "2 Tahun"
     },
     inStock: true,
@@ -2411,8 +2338,8 @@ const FLORE_PRODUCTS = [
         id: "volume",
         label: "Ukuran Kemasan",
         options: [
-          { id: "250ml", name: "Botol 250 ml", priceDelta: 0 },
-          { id: "500ml", name: "Botol Refill 500 ml", priceDelta: 30000 }
+          { id: "100ml", name: "Botol 100 ml", priceDelta: 0 },
+          { id: "250ml", name: "Refill 250 ml", priceDelta: 72000 }
         ]
       }
     ]
@@ -2427,7 +2354,7 @@ const FLORE_PRODUCTS = [
     badge: "Best Seller",
     rating: 4.9,
     reviewsCount: 165,
-    image: "https://images.unsplash.com/photo-1589256469067-ea99122bbdc4?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/f8ad30d1ece428468eff1ee150043f16.jpg",
     shortDescription: "Gunting florist bilah tajam presisi khusus memotong tangkai bunga miring 45 derajat tanpa meremukkan serat.",
     description: "Memotong batang bunga dengan gunting dapur biasa akan meremukkan pembuluh air batang sehingga bunga cepat layu. Gunting khusus florist ini memiliki bilah baja anti-karat dengan sudut asah ultra-tajam.",
     specifications: {
@@ -2459,7 +2386,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 58,
-    image: "https://images.unsplash.com/photo-1589256469067-ea99122bbdc4?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 16.25.45.jpeg",
     shortDescription: "Gunting dahan berpegas baja kokoh untuk memotong ranting berkayu, mawar berduri tebal, dan foliage.",
     description: "Dilengkapi mekanisme pegas peredam hentakan dan kunci pengaman bilah satu tangan. Memudahkan memotong ranting kayu tebal hingga diameter 15 mm dengan tenaga minimal.",
     specifications: {
@@ -2490,7 +2417,7 @@ const FLORE_PRODUCTS = [
     badge: "New Arrival",
     rating: 4.9,
     reviewsCount: 140,
-    image: "https://images.unsplash.com/photo-1585336261026-6b7100b411d3?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 16.31.58.jpeg",
     shortDescription: "Semprotan kabut ultra-halus kaca amber untuk menyegarkan kelopak bunga dan daun tropis.",
     description: "Nozzle kabut presisi menghasilkan partikel butiran air selembut awan yang tidak akan merusak kelopak bunga sensitif. Botol kaca amber melindunginya dari cahaya sekaligus terlihat sangat estetik.",
     specifications: {
@@ -2513,96 +2440,32 @@ const FLORE_PRODUCTS = [
     ]
   },
   {
-    id: "fa-06",
-    name: "Precision Measuring Glass Cup (100ml)",
-    category: "accessories",
-    categoryName: "Flower Care & Accessories",
-    basePrice: 22000,
-    originalPrice: null,
-    badge: null,
-    rating: 4.7,
-    reviewsCount: 39,
-    image: "https://images.unsplash.com/photo-1585336261026-6b7100b411d3?auto=format&fit=crop&w=800&q=80",
-    shortDescription: "Gelas ukur kaca berskala presisi untuk menakar nutrisi cair dan air vas secara akurat.",
-    description: "Gelas ukur borosilicate dengan garis skala mililiter yang jelas dan tahan bahan kimia ringan. Membantu Anda menakar rasio pengawet bunga dan nutrisi secara tepat.",
-    specifications: {
-      capacity: "100 ml",
-      scale: "Skala per 10 ml",
-      material: "Heat Resistant Borosilicate Glass"
-    },
-    inStock: false,
-    stock: 0,
-    variations: [
-      {
-        id: "size",
-        label: "Kapasitas",
-        options: [
-          { id: "100ml", name: "100 ml Compact", priceDelta: 0 },
-          { id: "250ml", name: "250 ml Standard", priceDelta: 8000 }
-        ]
-      }
-    ]
-  },
-  {
-    id: "fa-07",
-    name: "Waterproof Florist Stem Tape (Roll)",
-    category: "accessories",
-    categoryName: "Flower Care & Accessories",
-    basePrice: 12000,
-    originalPrice: null,
-    badge: null,
-    rating: 4.8,
-    reviewsCount: 82,
-    image: "https://images.unsplash.com/photo-1589256469067-ea99122bbdc4?auto=format&fit=crop&w=800&q=80",
-    shortDescription: "Selotip tangkai bunga self-adhesive elastis untuk merangkai korsase, buket, dan boutonnieres.",
-    description: "Selotip khusus floristry yang merekat sendiri saat ditarik meregang tanpa meninggalkan bekas lem lengket yang merusak batang bunga.",
-    specifications: {
-      width: "12 mm",
-      length: "30 yard (±27 meter)",
-      features: "Waterproof & Self-sealing saat ditarik"
-    },
-    inStock: true,
-    stock: 120,
-    variations: [
-      {
-        id: "color",
-        label: "Pilihan Warna Selotip",
-        options: [
-          { id: "dark-green", name: "Dark Moss Green", priceDelta: 0 },
-          { id: "light-green", name: "Light Sage Green", priceDelta: 0 },
-          { id: "brown", name: "Bark Brown Rustic", priceDelta: 0 },
-          { id: "white", name: "Bridal Corsage White", priceDelta: 0 }
-        ]
-      }
-    ]
-  },
-  {
     id: "fa-08",
-    name: "Floral Stem Wire Pack (50 Pcs)",
+    name: "Wet Floral Foam",
     category: "accessories",
     categoryName: "Flower Care & Accessories",
-    basePrice: 18000,
+    basePrice: 8000,
     originalPrice: null,
     badge: null,
     rating: 4.7,
     reviewsCount: 64,
-    image: "https://images.unsplash.com/photo-1589256469067-ea99122bbdc4?auto=format&fit=crop&w=800&q=80",
-    shortDescription: "Kawat hijau lentur untuk menopang leher bunga berat seperti gerbera dan mawar agar tegak sempurna.",
-    description: "Kawat bersalut hijau anti-karat yang mudah dibengkokkan namun kuat menopang tangkai bunga yang melengkung lemas. Isi 50 batang per bungkus.",
+    image: "assets/images/3 Pcs Large Dry Wet Floral Foam Blocks For Fresh Artificial Flowers Wedding.jpg",
+    shortDescription: "Busa khusus untuk bunga segar yang mampu menyerap dan menyimpan air. Digunakan sebagai media untuk menancapkan batang bunga agar tetap kokoh dan terjaga kelembapannya.",
+    description: "Wet Floral Foam atau Oasis Basah merupakan media busa khusus yang digunakan dalam pembuatan rangkaian bunga segar. Busa ini memiliki kemampuan menyerap dan menyimpan air sehingga dapat membantu menjaga batang bunga tetap mendapatkan pasokan air selama dirangkai. Teksturnya memudahkan batang bunga ditancapkan dan diatur sesuai bentuk rangkaian yang diinginkan.",
     specifications: {
-      gauge: "22 Gauge (Ideal untuk bunga sedang & berat)",
-      length: "36 cm per batang",
-      pack: "Isi 50 Batang"
+      material: "gabus busa khusus bunga segar",
+      color: "hijau",
+      size: "23 x 11 x 8 cm"
     },
     inStock: true,
     stock: 100,
     variations: [
       {
-        id: "gauge",
-        label: "Ketebalan Kawat",
+        id: "wet foam",
+        label: "pilihan jumlah",
         options: [
-          { id: "gauge-22", name: "Gauge #22 (Standar Fleksibel)", priceDelta: 0 },
-          { id: "gauge-18", name: "Gauge #18 (Tebal Kaku untuk Ranting)", priceDelta: 4000 }
+          { id: "wet foam", name: "single piece (1 pcs)", priceDelta: 0 },
+          { id: "wet foam", name: "box (20 pcs)", priceDelta: 125000 }
         ]
       }
     ]
@@ -2617,7 +2480,7 @@ const FLORE_PRODUCTS = [
     badge: "Sale",
     rating: 4.9,
     reviewsCount: 135,
-    image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/8a027fd5050f671e793d23e4be0f02e8.jpg",
     shortDescription: "Kertas wrapping buket matte waterproof kualitas ekspor Korea anti-sobek dan anti-air.",
     description: "Kertas pembungkus bunga kualitas tertinggi dengan tekstur matte beludru yang tahan air 100%. Tidak akan basah atau robek meskipun terkena tetesan air tangkai bunga.",
     specifications: {
@@ -2635,7 +2498,19 @@ const FLORE_PRODUCTS = [
           { id: "dusty-rose-set", name: "Dusty Rose & Soft Pink (5 Lembar)", priceDelta: 0 },
           { id: "sage-green-set", name: "Sage Green & Eucalyptus (5 Lembar)", priceDelta: 0 },
           { id: "pure-white-set", name: "Crisp Pure White Matte (5 Lembar)", priceDelta: 0 },
-          { id: "charcoal-set", name: "Midnight Charcoal & Grey (5 Lembar)", priceDelta: 0 }
+          { id: "charcoal-set", name: "Midnight Charcoal & Grey (5 Lembar)", priceDelta: 0 },
+          { id: "blush-peach-set", name: "Blush Peach & Coral (5 Lembar)", priceDelta: 0 },
+          { id: "lavender-set", name: "Soft Lavender & Lilac (5 Lembar)", priceDelta: 0 },
+          { id: "blacks-set", name: "Champagne Gold & Beige (5 Lembar)", priceDelta: 0 },
+          { id: "terracotta-set", name: "Warm Terracotta & Rust (5 Lembar)", priceDelta: 0 },
+          { id: "emerald-set", name: "Emerald Forest & Olive (5 Lembar)", priceDelta: 0 },
+          { id: "sunset-set", name: "Sunset Coral & Peach (5 Lembar)", priceDelta: 0 },
+          { id: "ocean-set", name: "Ocean Teal & Aqua (5 Lembar)", priceDelta: 0 },
+          { id: "goldenrod-set", name: "Goldenrod Yellow & Mustard (5 Lembar)", priceDelta: 0 },
+          { id: "maroon-set", name: "Berry Wine & Raspberry (5 Lembar)", priceDelta: 0 },
+          { id: "red rose-set", name: "Peachy Pink & Apricot (5 Lembar)", priceDelta: 0 },
+          
+
         ]
       }
     ]
@@ -2650,7 +2525,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.9,
     reviewsCount: 99,
-    image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/649a3dbe6d6bc45c99612ffed6b0c562.jpg",
     shortDescription: "Pita satin lembut mengkilap dua sisi dengan drape jatuh yang mewah untuk simpul buket.",
     description: "Pita satin premium double-faced (mengkilap di kedua sisi) dengan tepi anyaman rapi yang tidak mudah terburai. Menghasilkan simpul pita yang bervolume dan tampak mahal.",
     specifications: {
@@ -2669,7 +2544,16 @@ const FLORE_PRODUCTS = [
           { id: "sage-green", name: "Sage Green Olive", priceDelta: 0 },
           { id: "champagne", name: "Champagne Gold Pearl", priceDelta: 0 },
           { id: "ivory-white", name: "Ivory Snow White", priceDelta: 0 },
-          { id: "burgundy", name: "Royal Wine Burgundy", priceDelta: 0 }
+          { id: "burgundy", name: "Royal Wine Burgundy", priceDelta: 0 },
+          { id: "blush-pink", name: "Blush Pink Petal", priceDelta: 0 },
+          { id: "lavender", name: "Soft Lilac Lavender", priceDelta: 0 },
+          { id: "peach", name: "Peach Coral Glow", priceDelta: 0 },
+          { id: "emerald-green", name: "Emerald Forest Green", priceDelta: 0 },
+          { id: "sunset-orange", name: "Sunset Coral Orange", priceDelta: 0 },
+          { id: "ocean-blue", name: "Ocean Teal Blue", priceDelta: 0 },
+          { id: "goldenrod", name: "Goldenrod Yellow Mustard", priceDelta: 0 },
+          { id: "maroon", name: "Berry Wine Maroon", priceDelta: 0 },
+          { id: "black", name: "Peachy Pink Apricot", priceDelta: 0 }
         ]
       }
     ]
@@ -2684,7 +2568,7 @@ const FLORE_PRODUCTS = [
     badge: null,
     rating: 4.8,
     reviewsCount: 61,
-    image: "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/7097994f55c0243e673b46872258f477.jpg",
     shortDescription: "Pita organza transparan tipis bertekstur dreamy untuk aransemen gaya ethereal.",
     description: "Memberikan efek ringan dan melayang bagai sutra tipis peri. Sangat cocok dipadukan dengan buket tulip atau mawar putih.",
     specifications: {
@@ -2702,7 +2586,16 @@ const FLORE_PRODUCTS = [
           { id: "crystal-white", name: "Crystal Shimmer White", priceDelta: 0 },
           { id: "fairy-pink", name: "Pastel Fairy Pink", priceDelta: 0 },
           { id: "sage-mist", name: "Sage Mist Green", priceDelta: 0 },
-          { id: "lavender", name: "Soft Lilac Lavender", priceDelta: 0 }
+          { id: "lavender", name: "Soft Lilac Lavender", priceDelta: 0 },
+          { id: "peach", name: "Peach Coral Glow", priceDelta: 0 },
+          { id: "champagne", name: "Champagne Gold Pearl", priceDelta: 0 },
+          { id: "blush-pink", name: "Blush Pink Petal", priceDelta: 0 },
+          { id: "emerald-green", name: "Emerald Forest Green", priceDelta: 0 },
+          { id: "sunset-orange", name: "Sunset Coral Orange", priceDelta: 0 },
+          { id: "ocean-blue", name: "Ocean Teal Blue", priceDelta: 0 },
+          { id: "goldenrod", name: "Goldenrod Yellow Mustard", priceDelta: 0 },
+          { id: "maroon", name: "Berry Wine Maroon", priceDelta: 0 },
+          { id: "black", name: "Black Midnight Elegance", priceDelta: 0 }
         ]
       }
     ]
@@ -2717,7 +2610,7 @@ const FLORE_PRODUCTS = [
     badge: "Recommended",
     rating: 5.0,
     reviewsCount: 180,
-    image: "https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=800&q=80",
+    image: "assets/images/WhatsApp Image 2026-12-20 at 16.51.32.jpeg",
     shortDescription: "Kartu ucapan bertekstur tebal dengan tulisan foil emas timbul dan amplop segel lilin wax seal.",
     description: "Sempurnakan hadiah bunga Anda dengan kartu ucapan super premium bermotif botanical timbul foil emas. Dilengkapi amplop bertekstur kapas dan stempel segel lilin wax seal asli khas FLORE.",
     specifications: {
@@ -2736,7 +2629,12 @@ const FLORE_PRODUCTS = [
           { id: "graduation", name: "Happy Graduation & Success", priceDelta: 0 },
           { id: "anniversary", name: "Happy Anniversary My Love", priceDelta: 0 },
           { id: "congratulations", name: "Congratulations on Your Day", priceDelta: 0 },
-          { id: "with-love", name: "With Love & Gratitude (Universal)", priceDelta: 0 }
+          { id: "with-love", name: "With Love & Gratitude (Universal)", priceDelta: 0 },
+          { id: "thank-you", name: "Thank You Appreciation Card", priceDelta: 0 },
+          { id: "get-well-soon", name: "Get Well Soon & Cheer Up", priceDelta: 0 },
+          { id: "new-home", name: "New Home & Housewarming Wishes", priceDelta: 0 },
+          { id: "baby-shower", name: "Baby Shower & New Arrival Joy", priceDelta: 0 },
+          { id: "wedding", name: "Wedding Wishes & Blessings", priceDelta: 0 }
         ]
       }
     ]
@@ -2759,9 +2657,17 @@ const FLORE_DB = {
   },
 
   // Mendapatkan produk berdasarkan Kategori
+  matchesCategory: function (product, category) {
+    if (!category || category === "all") return true;
+    if (category === "accessories") {
+      return product.category === "accessories" || product.category === "flower care";
+    }
+    return product.category === category;
+  },
+
   getByCategory: function (category) {
     if (!category || category === "all") return FLORE_PRODUCTS;
-    return FLORE_PRODUCTS.filter(p => p.category === category);
+    return FLORE_PRODUCTS.filter(p => this.matchesCategory(p, category));
   },
 
   // Mendapatkan produk berdasarkan Badge (Best Seller, New Arrival, etc.)
@@ -2803,7 +2709,7 @@ const FLORE_DB = {
 
     // Filter Kategori
     if (category && category !== "all") {
-      result = result.filter(p => p.category === category);
+      result = result.filter(p => this.matchesCategory(p, category));
     }
 
     // Filter Harga
@@ -2905,6 +2811,13 @@ const FLORE_DB = {
     return finalPrice;
   }
 };
+
+// Sinkronkan jumlah produk per kategori secara otomatis dari FLORE_PRODUCTS
+FLORE_CATEGORIES.forEach(cat => {
+  cat.count = cat.id === "all"
+    ? FLORE_PRODUCTS.length
+    : FLORE_PRODUCTS.filter(p => FLORE_DB.matchesCategory(p, cat.id)).length;
+});
 
 // Global export
 if (typeof window !== "undefined") {

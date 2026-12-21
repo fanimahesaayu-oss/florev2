@@ -17,6 +17,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFloatingWhatsApp();
   initNewsletter();
   initImageFallbacks();
+  initHeroVideoControls();
   highlightActiveNavLink();
 });
 
@@ -334,9 +335,68 @@ function initNewsletter() {
 // ==========================================
 function initImageFallbacks() {
   document.querySelectorAll("img").forEach(img => {
+    if (img.classList.contains("brand-logo-img")) return;
     img.addEventListener("error", function () {
-      this.src = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80";
+      if (!this.dataset.fallbackApplied) {
+        this.dataset.fallbackApplied = "true";
+        this.src = "assets/images/placeholder.svg";
+      }
     });
+  });
+}
+
+// ==========================================
+// 7B. HERO BACKGROUND VIDEO CONTROLS (Home & About Us)
+// ==========================================
+function initHeroVideoControls() {
+  document.querySelectorAll("[data-hero-video-wrapper]").forEach(wrapper => {
+    const video = wrapper.querySelector("video");
+    const playBtn = wrapper.querySelector("[data-video-toggle-play]");
+    const muteBtn = wrapper.querySelector("[data-video-toggle-mute]");
+    if (!video) return;
+
+    function syncPlayIcon() {
+      if (!playBtn) return;
+      const icon = playBtn.querySelector("i");
+      const paused = video.paused;
+      playBtn.setAttribute("aria-label", paused ? "Putar video latar" : "Jeda video latar");
+      playBtn.setAttribute("title", paused ? "Putar Video" : "Jeda Video");
+      if (icon) icon.className = paused ? "ri-play-fill" : "ri-pause-line";
+    }
+
+    function syncMuteIcon() {
+      if (!muteBtn) return;
+      const icon = muteBtn.querySelector("i");
+      const muted = video.muted;
+      muteBtn.setAttribute("aria-label", muted ? "Aktifkan suara video" : "Bisukan suara video");
+      muteBtn.setAttribute("title", muted ? "Suara Aktif" : "Bisukan Suara");
+      if (icon) icon.className = muted ? "ri-volume-mute-line" : "ri-volume-up-line";
+    }
+
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+        syncPlayIcon();
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        syncMuteIcon();
+      });
+    }
+
+    video.addEventListener("play", syncPlayIcon);
+    video.addEventListener("pause", syncPlayIcon);
+    video.addEventListener("volumechange", syncMuteIcon);
+
+    syncPlayIcon();
+    syncMuteIcon();
   });
 }
 
@@ -392,7 +452,7 @@ function renderProductCard(product) {
     <article class="product-card product-card--minimal" data-id="${product.id}" data-category="${product.category}">
       <a href="product-detail.html?id=${product.id}" class="product-card-overlay-link" aria-label="Lihat detail ${product.name}"></a>
       <div class="product-card-image-wrap">
-        <img src="${product.image}" alt="${product.name}" class="product-card-image" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80'">
+        <img src="${product.image}" alt="${product.name}" class="product-card-image" loading="lazy" onerror="this.onerror=null;this.src='assets/images/placeholder.svg'">
         <div class="product-card-badges">
           ${badgeHtml}
         </div>
