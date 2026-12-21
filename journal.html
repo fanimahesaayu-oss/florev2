@@ -104,17 +104,20 @@
         </button>
 
         <a href="index.html" class="brand-logo">
-          <span class="brand-name">FLORE</span>
-          <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+          <img src="assets/logo/logo-flore.png" alt="Logo FLORE" class="brand-logo-img" onerror="this.style.display='none'">
+          <span class="brand-text-wrap">
+            <span class="brand-name">FLORE</span>
+            <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+          </span>
         </a>
 
         <ul class="nav-menu">
           <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
           <li><a href="shop.html" class="nav-link">Shop / All Products</a></li>
           <li><a href="bouquets.html" class="nav-link">Bouquets</a></li>
-          <li><a href="about.html" class="nav-link">About Us</a></li>
-          <li><a href="journal.html" class="nav-link active">Journal</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="journal.html" class="nav-link active">Journal</a></li>
         </ul>
 
         <div class="header-actions">
@@ -138,21 +141,24 @@
   <div class="mobile-nav-backdrop">
     <div class="mobile-nav-drawer">
       <div class="mobile-nav-header">
-        <div>
-          <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
-          <div style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</div>
-        </div>
+        <a href="index.html" class="brand-logo brand-logo--mobile">
+          <img src="assets/logo/logo-flore.png" alt="Logo FLORE" class="brand-logo-img" onerror="this.style.display='none'">
+          <span class="brand-text-wrap">
+            <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
+            <span style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</span>
+          </span>
+        </a>
         <button type="button" class="mobile-nav-close" aria-label="Tutup Menu">
           <i class="ri-close-line"></i>
         </button>
       </div>
       <div class="mobile-nav-links">
         <a href="index.html" class="mobile-nav-link">Home <i class="ri-arrow-right-s-line"></i></a>
+        <a href="about.html" class="mobile-nav-link">About Us <i class="ri-arrow-right-s-line"></i></a>
         <a href="shop.html" class="mobile-nav-link">Shop / All Products <i class="ri-arrow-right-s-line"></i></a>
-        <a href="bouquets.html" class="mobile-nav-link">Ready Bouquets <i class="ri-arrow-right-s-line"></i></a>
-        <a href="about.html" class="mobile-nav-link">About FLORE <i class="ri-arrow-right-s-line"></i></a>
-        <a href="journal.html" class="mobile-nav-link active">Floral Journal & Tips <i class="ri-arrow-right-s-line"></i></a>
-        <a href="contact.html" class="mobile-nav-link">Contact & Lokasi <i class="ri-arrow-right-s-line"></i></a>
+        <a href="bouquets.html" class="mobile-nav-link">Bouquets <i class="ri-arrow-right-s-line"></i></a>
+        <a href="contact.html" class="mobile-nav-link">Contact <i class="ri-arrow-right-s-line"></i></a>
+        <a href="journal.html" class="mobile-nav-link active">Journal <i class="ri-arrow-right-s-line"></i></a>
         <a href="cart.html" class="mobile-nav-link" style="margin-top: 1rem; background-color: var(--color-soft-blush);">
           <span><i class="ri-shopping-bag-line" style="margin-right: 6px;"></i> Keranjang Belanja</span>
           <span class="badge-count cart-count-badge" style="position: static;">0</span>
@@ -163,7 +169,7 @@
 
   <main>
     <!-- PAGE HEADER -->
-    <section class="page-header">
+    <section class="page-header page-header--banner page-header--journal">
       <div class="container">
         <span class="section-subtitle">Botanical Stories & Guides</span>
         <h1 class="page-title">The FLORE Journal</h1>
@@ -188,11 +194,11 @@
         </div>
 
         <!-- Articles Grid -->
-        <div class="journal-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+        <div class="journal-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));">
           
           <!-- Article 1 -->
           <article class="journal-card" data-article="care-tips">
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" alt="Tips Merawat Bunga Segar" class="journal-card-image">
+            <img src="assets/images/WhatsApp Image 2026-12-21 at 10.11.41.jpeg" alt="Tips Merawat Bunga Segar" class="journal-card-image">
             <div class="journal-card-body">
               <div class="journal-meta">
                 <span>Tips Florist</span>
@@ -214,7 +220,7 @@
 
           <!-- Article 2 -->
           <article class="journal-card" data-article="color-meanings">
-            <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=800&q=80" alt="Makna Warna Bunga" class="journal-card-image">
+            <img src="assets/images/WhatsApp Image 2026-12-21 at 10.11.40 (2).jpeg" alt="Makna Warna Bunga" class="journal-card-image">
             <div class="journal-card-body">
               <div class="journal-meta">
                 <span>Filosofi Bunga</span>
@@ -236,7 +242,7 @@
 
           <!-- Article 3 -->
           <article class="journal-card" data-article="bouquet-inspiration">
-            <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80" alt="Inspirasi Buket Hadiah" class="journal-card-image">
+            <img src="assets/images/WhatsApp Image 2026-12-21 at 11.03.23.jpeg" alt="Inspirasi Buket Hadiah" class="journal-card-image">
             <div class="journal-card-body">
               <div class="journal-meta">
                 <span>Inspirasi Buket</span>
@@ -258,7 +264,7 @@
 
           <!-- Article 4 -->
           <article class="journal-card" data-article="home-decor">
-            <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=800&q=80" alt="Dekorasi Interior Rumah" class="journal-card-image">
+            <img src="assets/images/WhatsApp Image 2026-12-21 at 10.11.40 (1).jpeg" alt="Dekorasi Interior Rumah" class="journal-card-image">
             <div class="journal-card-body">
               <div class="journal-meta">
                 <span>Home Decor</span>
@@ -280,7 +286,7 @@
 
           <!-- Article 5 -->
           <article class="journal-card" data-article="first-date">
-            <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80" alt="Bunga untuk First Date" class="journal-card-image">
+            <img src="assets/images/WhatsApp Image 2026-12-21 at 10.11.40.jpeg" alt="Bunga untuk First Date" class="journal-card-image">
             <div class="journal-card-body">
               <div class="journal-meta">
                 <span>Panduan Hadiah</span>
@@ -344,7 +350,12 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="brand-name">FLORE</span>
+          <a href="index.html" class="brand-logo brand-logo--footer">
+            <img src="assets/logo/logo-flore.png" alt="Logo FLORE" class="brand-logo-img" onerror="this.style.display='none'">
+            <span class="brand-text-wrap">
+              <span class="brand-name">FLORE</span>
+            </span>
+          </a>
           <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: var(--color-dusty-rose); text-transform: uppercase; margin-top: 2px;">Fresh Flower Market & Home Decor</div>
           <p class="footer-description">
             "A Little Bloom, A Lot of Beauty." Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah untuk wilayah Sukoharjo, Solo, dan sekitarnya.
@@ -355,10 +366,12 @@
           <h4 class="footer-heading">Navigasi Utama</h4>
           <ul class="footer-links">
             <li><a href="index.html" class="footer-link">Home</a></li>
+            <li><a href="about.html" class="footer-link">About Us</a></li>
             <li><a href="shop.html" class="footer-link">Shop / All Products</a></li>
-            <li><a href="bouquets.html" class="footer-link">Ready Bouquets</a></li>
+            <li><a href="bouquets.html" class="footer-link">Bouquets</a></li>
+            <li><a href="contact.html" class="footer-link">Contact</a></li>
+            <li><a href="journal.html" class="footer-link">Journal</a></li>
             <li><a href="custom-bouquet.html" class="footer-link">Custom Bouquet Studio</a></li>
-            <li><a href="cart.html" class="footer-link">Keranjang Belanja</a></li>
           </ul>
         </div>
 
@@ -376,7 +389,7 @@
           <div class="footer-contact-list">
             <div class="footer-contact-item">
               <i class="ri-map-pin-2-line"></i>
-              <span>Dusun I, Madegondo, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57552.</span>
+              <span>Jl. Ir. Soekarno, Dusun III, Madegondo, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57566.</span>
             </div>
             <div class="footer-contact-item">
               <i class="ri-whatsapp-line"></i>
@@ -418,7 +431,7 @@
         category: "Tips Florist FLORE",
         readTime: "5 Menit Baca",
         title: "Rahasia Bunga Segar di Dalam Vas Bertahan Hingga 14 Hari",
-        image: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=80",
+        image: "assets/images/WhatsApp Image 2026-12-21 at 10.11.41.jpeg",
         content: `
           <p>Menerima buket bunga yang mekar indah adalah momen yang sangat membahagiakan. Namun, seringkali dalam 2-3 hari bunga mulai menunduk layu. Tahukah Anda bahwa dengan beberapa langkah sederhana, bunga segar potong dapat bertahan mekar prima hingga 10 sampai 14 hari?</p>
           
@@ -442,7 +455,7 @@
         category: "Filosofi & Bahasa Bunga",
         readTime: "4 Menit Baca",
         title: "Bahasa Rahasia Warna Bunga: Memilih Pesan Tanpa Kata",
-        image: "https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=1000&q=80",
+        image: "assets/images/WhatsApp Image 2026-12-21 at 10.11.40 (2).jpeg",
         content: `
           <p>Sejak era Victoria di Eropa abad ke-19, bunga telah menjadi sarana komunikasi rahasia yang dikenal sebagai <em>floriography</em>. Di FLORE, kami menyusun setiap buket dengan pemahaman mendalam tentang harmoni warna dan getaran maknanya.</p>
 
@@ -466,7 +479,7 @@
         category: "Inspirasi Buket Hadiah",
         readTime: "6 Menit Baca",
         title: "Inspirasi Buket Hadiah: Dari Wisuda Kampus Solo Hingga Anniversary",
-        image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=1000&q=80",
+        image: "assets/images/WhatsApp Image 2026-12-21 at 11.03.23.jpeg",
         content: `
           <p>Memilih buket bunga yang tepat untuk momen yang tepat adalah seni tersendiri. Di studio FLORE, kami merangkai berbagai gaya buket yang disesuaikan dengan konteks perayaan Anda di wilayah Solo Raya.</p>
 
@@ -484,7 +497,7 @@
         category: "Home Decor & Styling",
         readTime: "5 Menit Baca",
         title: "Seni Menata Vas & Greenery untuk Nuansa Ruang Bernapas Tenang",
-        image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1000&q=80",
+        image: "assets/images/WhatsApp Image 2026-12-21 at 10.11.40 (1).jpeg",
         content: `
           <p>Rumah adalah tempat kita melepaskan penat setelah seharian beraktivitas di luar. Menghadirkan elemen alam seperti daun eucalyptus dan bunga segar dalam vas pilihan mampu mentransformasi energi ruangan menjadi lebih tenang dan sejuk.</p>
 
@@ -506,7 +519,7 @@
         category: "Etika Hadiah Floral",
         readTime: "4 Menit Baca",
         title: "Jangan Berlebihan! Etika Memberi Bunga di Kencan Pertama",
-        image: "https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=1000&q=80",
+        image: "assets/images/WhatsApp Image 2026-12-21 at 10.11.40.jpeg",
         content: `
           <p>Memberi bunga saat pertama kali berkencan adalah gestur pria sejati yang sangat menawan, asalkan dilakukan dengan takaran yang tepat. Berikut adalah saran dari Master Florist FLORE:</p>
 

@@ -74,8 +74,10 @@
     }
     .flower-pick-img {
       width: 100%;
-      height: 82px;
-      object-fit: cover;
+      height: 96px;
+      object-fit: contain;
+      background-color: #ffffff;
+      padding: 6px;
     }
     .flower-pick-info {
       padding: 0.5rem 0.35rem;
@@ -107,11 +109,14 @@
       margin-bottom: 1.5rem;
       height: 220px;
       position: relative;
+      background-color: #ffffff;
+      border: 1px solid var(--border-light);
     }
     .preview-image-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 8px;
     }
     .preview-summary-list {
       display: flex;
@@ -178,17 +183,20 @@
         </button>
 
         <a href="index.html" class="brand-logo">
-          <span class="brand-name">FLORE</span>
-          <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+          <img src="assets/logo/logo-flore.png" alt="Logo FLORE" class="brand-logo-img" onerror="this.style.display='none'">
+          <span class="brand-text-wrap">
+            <span class="brand-name">FLORE</span>
+            <span class="brand-tagline-sub">Fresh Flowers & Decor</span>
+          </span>
         </a>
 
         <ul class="nav-menu">
           <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="about.html" class="nav-link">About Us</a></li>
           <li><a href="shop.html" class="nav-link">Shop / All Products</a></li>
           <li><a href="bouquets.html" class="nav-link active">Bouquets</a></li>
-          <li><a href="about.html" class="nav-link">About Us</a></li>
-          <li><a href="journal.html" class="nav-link">Journal</a></li>
           <li><a href="contact.html" class="nav-link">Contact</a></li>
+          <li><a href="journal.html" class="nav-link">Journal</a></li>
         </ul>
 
         <div class="header-actions">
@@ -212,21 +220,24 @@
   <div class="mobile-nav-backdrop">
     <div class="mobile-nav-drawer">
       <div class="mobile-nav-header">
-        <div>
-          <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
-          <div style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</div>
-        </div>
+        <a href="index.html" class="brand-logo brand-logo--mobile">
+          <img src="assets/logo/logo-flore.png" alt="Logo FLORE" class="brand-logo-img" onerror="this.style.display='none'">
+          <span class="brand-text-wrap">
+            <span class="brand-name" style="font-size: 1.5rem;">FLORE</span>
+            <span style="font-size: 0.65rem; letter-spacing: 0.15em; color: var(--color-dusty-rose-dark); text-transform: uppercase;">Florist & Home Decor</span>
+          </span>
+        </a>
         <button type="button" class="mobile-nav-close" aria-label="Tutup Menu">
           <i class="ri-close-line"></i>
         </button>
       </div>
       <div class="mobile-nav-links">
         <a href="index.html" class="mobile-nav-link">Home <i class="ri-arrow-right-s-line"></i></a>
+        <a href="about.html" class="mobile-nav-link">About Us <i class="ri-arrow-right-s-line"></i></a>
         <a href="shop.html" class="mobile-nav-link">Shop / All Products <i class="ri-arrow-right-s-line"></i></a>
-        <a href="bouquets.html" class="mobile-nav-link active">Ready Bouquets <i class="ri-arrow-right-s-line"></i></a>
-        <a href="about.html" class="mobile-nav-link">About FLORE <i class="ri-arrow-right-s-line"></i></a>
-        <a href="journal.html" class="mobile-nav-link">Floral Journal & Tips <i class="ri-arrow-right-s-line"></i></a>
-        <a href="contact.html" class="mobile-nav-link">Contact & Lokasi <i class="ri-arrow-right-s-line"></i></a>
+        <a href="bouquets.html" class="mobile-nav-link active">Bouquets <i class="ri-arrow-right-s-line"></i></a>
+        <a href="contact.html" class="mobile-nav-link">Contact <i class="ri-arrow-right-s-line"></i></a>
+        <a href="journal.html" class="mobile-nav-link">Journal <i class="ri-arrow-right-s-line"></i></a>
         <a href="cart.html" class="mobile-nav-link" style="margin-top: 1rem; background-color: var(--color-soft-blush);">
           <span><i class="ri-shopping-bag-line" style="margin-right: 6px;"></i> Keranjang Belanja</span>
           <span class="badge-count cart-count-badge" style="position: static;">0</span>
@@ -235,7 +246,7 @@
       <div class="mobile-nav-footer">
         <div class="mobile-nav-contact">
           <strong>FLORE Studio Sukoharjo</strong><br>
-          Jl. Jend. Sudirman No. 88, Jombor, Sukoharjo.<br>
+          Jl. Ir. Soekarno, Dusun III, Madegondo, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57566.<br>
           <span style="font-size: 0.8rem; color: var(--color-charcoal-muted);">Buka Setiap Hari: 08.00 - 20.00 WIB</span>
         </div>
         <a href="https://wa.me/6287733956596" target="_blank" class="btn btn-whatsapp btn-sm btn-block">
@@ -261,7 +272,7 @@
 
   <main id="custom-bouquet-builder">
     <!-- PAGE HEADER -->
-    <section class="page-header">
+    <section class="page-header page-header--banner page-header--custom">
       <div class="container">
         <span class="section-subtitle">Bespoke Floral Workshop</span>
         <h1 class="page-title">Custom Bouquet Studio</h1>
@@ -309,7 +320,7 @@
                 </div>
                 <div class="flower-pick-grid">
                   <div class="flower-pick-card" data-id="rose">
-                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=400&q=80" alt="Mawar Segar" class="flower-pick-img">
+                    <img src="assets/images/8319bf5015fcd864a8699a245686a302.jpg" alt="Mawar Segar" class="flower-pick-img">
                     <div class="flower-pick-info">
                       <div class="flower-pick-name">+ Mawar Segar</div>
                       <div class="flower-pick-price">Rp 15.000 / tgk</div>
@@ -317,7 +328,7 @@
                   </div>
 
                   <div class="flower-pick-card" data-id="tulip">
-                    <img src="https://images.unsplash.com/photo-1520763185298-1b434c919102?auto=format&fit=crop&w=400&q=80" alt="Tulip Belanda" class="flower-pick-img">
+                    <img src="assets/images/cf37117dc11dd2bc33363103153fac20.jpg" alt="Tulip Belanda" class="flower-pick-img">
                     <div class="flower-pick-info">
                       <div class="flower-pick-name">+ Tulip Holland</div>
                       <div class="flower-pick-price">Rp 35.000 / tgk</div>
@@ -325,7 +336,7 @@
                   </div>
 
                   <div class="flower-pick-card" data-id="lily">
-                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80" alt="Lily Casablanca" class="flower-pick-img">
+                    <img src="assets/images/WhatsApp Image 2026-12-03 at 13.16.17.jpeg" alt="Lily Casablanca" class="flower-pick-img">
                     <div class="flower-pick-info">
                       <div class="flower-pick-name">+ Lily Oriental</div>
                       <div class="flower-pick-price">Rp 45.000 / tgk</div>
@@ -333,7 +344,7 @@
                   </div>
 
                   <div class="flower-pick-card" data-id="sunflower">
-                    <img src="https://images.unsplash.com/photo-1597848212624-a19eb35e2651?auto=format&fit=crop&w=400&q=80" alt="Bunga Matahari" class="flower-pick-img">
+                    <img src="assets/images/99925907080ec11fdfa402d24acd9ec7.jpg" alt="Bunga Matahari" class="flower-pick-img">
                     <div class="flower-pick-info">
                       <div class="flower-pick-name">+ Bunga Matahari</div>
                       <div class="flower-pick-price">Rp 20.000 / tgk</div>
@@ -341,7 +352,7 @@
                   </div>
 
                   <div class="flower-pick-card" data-id="hydrangea">
-                    <img src="https://images.unsplash.com/photo-1507290439931-a861b5a38200?auto=format&fit=crop&w=400&q=80" alt="Hydrangea" class="flower-pick-img">
+                    <img src="assets/images/WhatsApp Image 2026-12-07 at 00.50.41.jpeg" alt="Hydrangea" class="flower-pick-img">
                     <div class="flower-pick-info">
                       <div class="flower-pick-name">+ Hydrangea</div>
                       <div class="flower-pick-price">Rp 38.000 / tgk</div>
@@ -349,7 +360,7 @@
                   </div>
 
                   <div class="flower-pick-card" data-id="lisianthus">
-                    <img src="https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80" alt="Lisianthus" class="flower-pick-img">
+                    <img src="assets/images/1374d092709f18533e0b202299c8466c.jpg" alt="Lisianthus" class="flower-pick-img">
                     <div class="flower-pick-info">
                       <div class="flower-pick-name">+ Lisianthus</div>
                       <div class="flower-pick-price">Rp 24.000 / tgk</div>
@@ -357,7 +368,7 @@
                   </div>
 
                   <div class="flower-pick-card" data-id="babys-breath">
-                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=400&q=80" alt="Baby's Breath" class="flower-pick-img">
+                    <img src="assets/images/a7d9d11e2c6936b7bc9ce1320558c2ba.jpg" alt="Baby's Breath" class="flower-pick-img">
                     <div class="flower-pick-info">
                       <div class="flower-pick-name">+ Baby's Breath</div>
                       <div class="flower-pick-price">Rp 25.000 / bndl</div>
@@ -365,7 +376,7 @@
                   </div>
 
                   <div class="flower-pick-card" data-id="carnation">
-                    <img src="https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=400&q=80" alt="Carnation" class="flower-pick-img">
+                    <img src="assets/images/5abed226744b56b3eb3093c3194af3d8.jpg" alt="Carnation" class="flower-pick-img">
                     <div class="flower-pick-info">
                       <div class="flower-pick-name">+ Anyelir</div>
                       <div class="flower-pick-price">Rp 14.000 / tgk</div>
@@ -470,7 +481,7 @@
               <h3 style="text-align: center; margin-bottom: 1.2rem;">Buket Kustom Anda</h3>
 
               <div class="preview-image-wrap">
-                <img id="custom-preview-image" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" alt="Preview Buket">
+                <img id="custom-preview-image" src="assets/images/8319bf5015fcd864a8699a245686a302.jpg" alt="Preview Buket">
               </div>
 
               <!-- Price Box -->
@@ -550,7 +561,12 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <span class="brand-name">FLORE</span>
+          <a href="index.html" class="brand-logo brand-logo--footer">
+            <img src="assets/logo/logo-flore.png" alt="Logo FLORE" class="brand-logo-img" onerror="this.style.display='none'">
+            <span class="brand-text-wrap">
+              <span class="brand-name">FLORE</span>
+            </span>
+          </a>
           <div style="font-size: 0.7rem; letter-spacing: 0.2em; color: var(--color-dusty-rose); text-transform: uppercase; margin-top: 2px;">Fresh Flower Market & Home Decor</div>
           <p class="footer-description">
             "A Little Bloom, A Lot of Beauty." Menyediakan aneka bunga potong segar, buket wisuda, pernikahan, anniversary, vas estetik, dan dekorasi rumah untuk wilayah Sukoharjo, Solo, dan sekitarnya.
@@ -593,7 +609,7 @@
           <div class="footer-contact-list">
             <div class="footer-contact-item">
               <i class="ri-map-pin-2-line"></i>
-              <span>Dusun I, Madegondo, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57552.</span>
+              <span>Jl. Ir. Soekarno, Dusun III, Madegondo, Kec. Grogol, Kabupaten Sukoharjo, Jawa Tengah 57566.</span>
             </div>
             <div class="footer-contact-item">
               <i class="ri-whatsapp-line"></i>
