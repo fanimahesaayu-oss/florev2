@@ -1,0 +1,668 @@
+/* ===================================================================
+   FLORE - Fresh Flower Market & Home Decor
+   Responsive Stylesheet (responsive.css)
+   Breakpoints: 1200px, 992px, 768px, 576px, 400px
+   =================================================================== */
+
+/* ==========================================
+   MOBILE DRAWER NAVIGATION
+   ========================================== */
+
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(69, 64, 68, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 2100;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-smooth);
+}
+
+.mobile-nav-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-nav-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 82%;
+  max-width: 340px;
+  background-color: var(--color-white);
+  z-index: 2200;
+  transform: translateX(-100%);
+  transition: transform var(--transition-smooth);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.mobile-nav-backdrop.is-open .mobile-nav-drawer {
+  transform: translateX(0);
+}
+
+.mobile-nav-header {
+  padding: 1.5rem 1.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--color-soft-blush);
+}
+
+.mobile-nav-close {
+  font-size: 1.6rem;
+  color: var(--color-charcoal);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.2rem;
+  gap: 0.3rem;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-charcoal);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.mobile-nav-link:hover,
+.mobile-nav-link.active {
+  background-color: var(--color-soft-blush);
+  color: var(--color-dusty-rose-dark);
+  font-weight: 600;
+}
+
+.mobile-nav-link i {
+  color: var(--color-dusty-rose);
+}
+
+.mobile-nav-footer {
+  margin-top: auto;
+  padding: 1.5rem 1.8rem;
+  border-top: 1px solid var(--border-light);
+  background-color: #FBF9FA;
+}
+
+.mobile-nav-contact {
+  font-size: 0.85rem;
+  color: var(--color-charcoal-light);
+  line-height: 1.5;
+  margin-bottom: 1.2rem;
+}
+
+/* ==========================================
+   BREAKPOINTS: LARGE DESKTOPS (< 1200px)
+   ========================================== */
+
+@media (max-width: 1200px) {
+  .brand-logo {
+    gap: 0.55rem;
+  }
+
+  .brand-name {
+    font-size: 1.8rem;
+    letter-spacing: 0.18em;
+  }
+
+  .nav-menu {
+    gap: 1.35rem;
+  }
+
+  .nav-link {
+    font-size: 0.88rem;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.6rem;
+  }
+
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 2rem;
+  }
+}
+
+/* ==========================================
+   BREAKPOINTS: TABLETS (< 992px)
+   ========================================== */
+
+@media (max-width: 992px) {
+  .topbar-content {
+    justify-content: center;
+  }
+
+  .topbar-left {
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .topbar-right {
+    display: none;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    text-align: center;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    justify-content: center;
+  }
+
+  .hero-main-image {
+    height: 420px;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .hero-floating-card {
+    left: 20px;
+    bottom: 20px;
+  }
+
+  .hero-video-section {
+    min-height: 520px;
+    padding: 4rem 0 4.5rem;
+  }
+
+  .hero-video-overlay,
+  .hero-video-section--about .hero-video-overlay,
+  .about-video-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 252, 249, 0.88) 0%,
+      rgba(252, 244, 246, 0.78) 55%,
+      rgba(248, 237, 239, 0.62) 100%
+    );
+  }
+
+  .hero-video-content,
+  .about-video-hero-inner {
+    max-width: 100%;
+    text-align: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-video-hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .about-video-hero {
+    min-height: 440px;
+    padding: 4rem 0 4.5rem;
+  }
+
+  .hero-video-controls {
+    right: 1rem;
+    bottom: 1rem;
+  }
+
+  .promo-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .promo-content p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .testimonials-grid,
+  .journal-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+
+  .shop-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .filter-sidebar {
+    position: static;
+    margin-bottom: 2rem;
+  }
+
+  .product-detail-layout {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  .about-story-grid,
+  .vision-mission-grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .about-img-frame {
+    height: 380px;
+    max-width: 520px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .custom-bouquet-workspace {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .custom-preview-board,
+  .checkout-sidebar-box,
+  .cart-summary-box {
+    position: static !important;
+  }
+
+  .cart-layout,
+  .checkout-layout {
+    grid-template-columns: 1fr !important;
+    gap: 2rem !important;
+  }
+
+  .filter-panel-grid {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+  }
+
+  .custom-flower-row-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .complaint-bottom-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================
+   BREAKPOINTS: MOBILES (< 768px)
+   ========================================== */
+
+@media (max-width: 768px) {
+  .section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  .page-header--simple {
+    padding: 1.7rem 0 1.4rem;
+  }
+
+  .topbar-left {
+    font-size: 0.75rem;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+
+  .contact-info-card,
+  .checkout-form-card,
+  .checkout-sidebar-box,
+  .step-card,
+  .custom-preview-board,
+  .confirmation-card,
+  .vision-card {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .article-modal-box {
+    padding: 1.8rem 1.25rem;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.1rem;
+  }
+
+  .product-card-body {
+    padding: 0.9rem;
+  }
+
+  .product-card-title {
+    font-size: 0.98rem;
+    height: 2.4rem;
+  }
+
+  .product-price-current {
+    font-size: 1rem;
+  }
+
+  .product-card-footer {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .product-card-footer .btn {
+    width: 100%;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonials-grid,
+  .journal-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.8rem;
+  }
+
+  .hero-main-image {
+    height: 340px;
+    border-radius: 120px 120px 16px 16px;
+  }
+
+  .hero-floating-card {
+    display: none;
+  }
+
+  .promo-banner {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .newsletter-box {
+    padding: 2.5rem 1.5rem;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .floating-whatsapp-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 54px;
+    height: 54px;
+    font-size: 1.7rem;
+  }
+
+  .back-to-top-btn {
+    bottom: 84px;
+    right: 24px;
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+  }
+
+  /* Cart table to stacked cards */
+  .cart-table thead {
+    display: none;
+  }
+
+  .cart-table, .cart-table tbody, .cart-table tr, .cart-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .cart-table tr {
+    background-color: var(--color-white);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    margin-bottom: 1.2rem;
+    padding: 1.2rem;
+  }
+
+  .cart-table td {
+    padding: 0.5rem 0;
+    text-align: right;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: none;
+  }
+
+  .cart-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--color-charcoal-muted);
+  }
+
+  .cart-table td.cart-product-cell {
+    text-align: left;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .cart-table td.cart-product-cell::before {
+    display: none;
+  }
+}
+
+/* ==========================================
+   BREAKPOINTS: SMALL MOBILES (< 480px)
+   ========================================== */
+
+@media (max-width: 480px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .navbar {
+    height: 70px;
+    gap: 0.4rem;
+  }
+
+  .mobile-menu-toggle {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    gap: 0.45rem;
+    min-width: 0;
+  }
+
+  .header-actions {
+    gap: 0.15rem;
+    flex-shrink: 0;
+  }
+
+  .header-action-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 1.12rem;
+  }
+
+  .header-actions .btn {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.72rem;
+    gap: 0.3rem;
+    white-space: nowrap;
+  }
+
+  .confirmation-card .btn-whatsapp.btn-lg {
+    padding: 0.95rem 1.2rem !important;
+    font-size: 0.95rem !important;
+    width: 100%;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-name {
+    font-size: 1.35rem;
+    letter-spacing: 0.14em;
+  }
+
+  .brand-tagline-sub {
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+  }
+
+  .brand-logo-img {
+    height: 32px;
+  }
+
+  .brand-logo--mobile .brand-logo-img {
+    height: 32px;
+  }
+
+  .about-img-frame {
+    height: 300px;
+    border-radius: 120px 120px 16px 16px;
+    border-width: 5px;
+  }
+
+  .shop-controls-left {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .shop-inline-search {
+    width: 100%;
+  }
+
+  .page-header--simple .page-title {
+    font-size: 1.75rem;
+  }
+
+  .confirmation-card {
+    padding: 1.4rem 1rem;
+  }
+
+  .hero-video-section {
+    min-height: 500px;
+    padding: 3.2rem 0 4.8rem;
+  }
+
+  .about-video-hero {
+    min-height: 380px;
+    padding: 3rem 0 4.5rem;
+  }
+
+  .hero-video-ctrl-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+
+  .page-header--banner {
+    min-height: 170px;
+    padding: 2.5rem 0;
+  }
+
+  .page-header--shop,
+  .page-header--bouquets,
+  .page-header--journal,
+  .page-header--contact {
+    min-height: 220px;
+    padding: 2.8rem 0;
+    background-position: center 38%;
+  }
+
+  .hero-stats {
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .hero-buttons .btn {
+    width: 100%;
+  }
+
+  .flore-toast {
+    min-width: calc(100vw - 32px);
+    right: 16px;
+    left: 16px;
+  }
+
+  .custom-flower-row-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-logo {
+    gap: 0.35rem;
+  }
+
+  .brand-logo-img {
+    height: 28px;
+  }
+
+  .brand-name {
+    font-size: 1.18rem;
+    letter-spacing: 0.1em;
+  }
+
+  .brand-tagline-sub {
+    font-size: 0.5rem;
+    letter-spacing: 0.08em;
+  }
+}
