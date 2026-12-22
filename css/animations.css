@@ -1,0 +1,940 @@
+/* ===================================================================
+   FLORE - Fresh Flower Market & Home Decor
+   Animations & Micro-Interactions Stylesheet (animations.css)
+
+   Lightweight, GPU-composited, accessible motion system tailored
+   for FLORE's soft, minimalist, editorial florist aesthetic.
+   Respects prefers-reduced-motion: reduce globally.
+   =================================================================== */
+
+:root {
+  --flore-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --flore-ease-soft: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --flore-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --flore-shadow-card-hover:
+    0 18px 42px rgba(194, 135, 151, 0.22),
+    0 6px 16px rgba(69, 64, 68, 0.06);
+  --flore-shadow-soft-hover:
+    0 14px 32px rgba(194, 135, 151, 0.16),
+    0 4px 12px rgba(69, 64, 68, 0.05);
+}
+
+/* ===================================================================
+   1. PAGE TRANSITION (Soft Veil Fade In / Out)
+   =================================================================== */
+
+.flore-page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background-color: var(--bg-body, #FCFBFA);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s var(--flore-ease-soft);
+}
+
+.flore-page-veil.is-entering {
+  opacity: 0.92;
+  transition: none;
+}
+
+.flore-page-veil.is-leaving {
+  opacity: 0.94;
+  transition: opacity 0.22s var(--flore-ease-soft);
+}
+
+/* Soft content lift when page opens */
+html.flore-motion-ready main {
+  animation: florePageRise 0.55s var(--flore-ease-out) both;
+}
+
+@keyframes florePageRise {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===================================================================
+   2. NAVBAR INTERACTIONS & SCROLL PROGRESS BAR
+   =================================================================== */
+
+.site-header {
+  transition:
+    background-color 0.35s var(--flore-ease-out),
+    box-shadow 0.35s var(--flore-ease-out),
+    border-color 0.35s var(--flore-ease-out),
+    backdrop-filter 0.35s var(--flore-ease-out);
+}
+
+.site-header .navbar {
+  transition: height 0.35s var(--flore-ease-out);
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 28px rgba(69, 64, 68, 0.06);
+  border-bottom-color: rgba(217, 167, 181, 0.35);
+}
+
+/* Ultra-thin reading/scroll progress indicator along header bottom */
+.flore-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--color-soft-blush), var(--color-dusty-rose), var(--color-dusty-rose-dark));
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.88;
+}
+
+.brand-logo {
+  transition: transform 0.3s var(--flore-ease-out), opacity 0.3s ease;
+}
+
+.brand-logo:hover {
+  transform: translateY(-1px);
+}
+
+.nav-link {
+  transition: color 0.28s var(--flore-ease-out);
+}
+
+.nav-link::after {
+  left: 50%;
+  width: 100%;
+  height: 1.5px;
+  transform: translateX(-50%) scaleX(0);
+  transform-origin: center;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-dusty-rose), var(--color-dusty-rose-dark));
+  transition: transform 0.32s var(--flore-ease-out);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+  transform: translateX(-50%) scaleX(1);
+}
+
+.header-action-btn {
+  transition:
+    background-color 0.25s var(--flore-ease-out),
+    color 0.25s var(--flore-ease-out),
+    transform 0.28s var(--flore-ease-spring);
+}
+
+.header-action-btn:hover {
+  transform: translateY(-2px);
+}
+
+.header-action-btn:active {
+  transform: scale(0.92);
+}
+
+/* Badge bump on cart / wishlist updates */
+.badge-count.is-bumped {
+  animation: floreBadgeBump 0.45s var(--flore-ease-spring);
+}
+
+@keyframes floreBadgeBump {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.38); }
+  70%  { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+/* Staggered mobile drawer links */
+.mobile-nav-backdrop .mobile-nav-link {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 0.32s var(--flore-ease-out),
+    transform 0.32s var(--flore-ease-out),
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.mobile-nav-backdrop.is-open .mobile-nav-link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mobile-nav-backdrop.is-open .mobile-nav-link:nth-child(1) { transition-delay: 0.05s; }
+.mobile-nav-backdrop.is-open .mobile-nav-link:nth-child(2) { transition-delay: 0.09s; }
+.mobile-nav-backdrop.is-open .mobile-nav-link:nth-child(3) { transition-delay: 0.13s; }
+.mobile-nav-backdrop.is-open .mobile-nav-link:nth-child(4) { transition-delay: 0.17s; }
+.mobile-nav-backdrop.is-open .mobile-nav-link:nth-child(5) { transition-delay: 0.21s; }
+.mobile-nav-backdrop.is-open .mobile-nav-link:nth-child(6) { transition-delay: 0.25s; }
+.mobile-nav-backdrop.is-open .mobile-nav-link:nth-child(7) { transition-delay: 0.29s; }
+
+/* ===================================================================
+   3. HERO ANIMATION (Home, About Us & Inner Page Headers)
+   =================================================================== */
+
+@keyframes floreHeroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floreHeroMediaFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+html.flore-motion-ready .hero-video-content .hero-label,
+html.flore-motion-ready .hero-video-content .hero-title,
+html.flore-motion-ready .hero-video-content .hero-description,
+html.flore-motion-ready .hero-video-content .hero-buttons,
+html.flore-motion-ready .hero-video-content .hero-stats,
+html.flore-motion-ready .hero-section .hero-label,
+html.flore-motion-ready .hero-section .hero-title,
+html.flore-motion-ready .hero-section .hero-description,
+html.flore-motion-ready .hero-section .hero-buttons,
+html.flore-motion-ready .hero-section .hero-stats {
+  opacity: 0;
+  animation: floreHeroFadeUp 0.85s var(--flore-ease-out) forwards;
+}
+
+html.flore-motion-ready .hero-video-content .hero-label,
+html.flore-motion-ready .hero-section .hero-label {
+  animation-delay: 0.08s;
+}
+
+html.flore-motion-ready .hero-video-content .hero-title,
+html.flore-motion-ready .hero-section .hero-title {
+  animation-delay: 0.2s;
+}
+
+html.flore-motion-ready .hero-video-content .hero-description,
+html.flore-motion-ready .hero-section .hero-description {
+  animation-delay: 0.34s;
+}
+
+html.flore-motion-ready .hero-video-content .hero-buttons,
+html.flore-motion-ready .hero-section .hero-buttons {
+  animation-delay: 0.46s;
+}
+
+html.flore-motion-ready .hero-video-content .hero-stats,
+html.flore-motion-ready .hero-section .hero-stats {
+  animation-delay: 0.58s;
+}
+
+html.flore-motion-ready .hero-video-controls {
+  opacity: 0;
+  animation: floreHeroFadeUp 0.7s var(--flore-ease-out) 0.65s forwards;
+}
+
+html.flore-motion-ready .hero-main-image {
+  opacity: 0;
+  animation: floreHeroMediaFade 0.95s var(--flore-ease-out) 0.25s forwards;
+}
+
+/* Inner Page Header Entrance */
+html.flore-motion-ready .page-header .section-subtitle,
+html.flore-motion-ready .page-header .page-title,
+html.flore-motion-ready .page-header .breadcrumb {
+  opacity: 0;
+  animation: floreHeroFadeUp 0.7s var(--flore-ease-out) forwards;
+}
+
+html.flore-motion-ready .page-header .section-subtitle {
+  animation-delay: 0.06s;
+}
+
+html.flore-motion-ready .page-header .page-title {
+  animation-delay: 0.16s;
+}
+
+html.flore-motion-ready .page-header .breadcrumb {
+  animation-delay: 0.26s;
+}
+
+/* ===================================================================
+   4. SCROLL REVEAL ANIMATION
+   =================================================================== */
+
+html.flore-motion-ready .flore-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.68s var(--flore-ease-out),
+    transform 0.68s var(--flore-ease-out);
+  transition-delay: var(--flore-delay, 0ms);
+}
+
+html.flore-motion-ready .flore-reveal--soft {
+  transform: translateY(14px);
+  transition-duration: 0.58s;
+}
+
+html.flore-motion-ready .flore-reveal--left {
+  transform: translateX(-22px);
+}
+
+html.flore-motion-ready .flore-reveal--right {
+  transform: translateX(22px);
+}
+
+html.flore-motion-ready .flore-reveal--scale {
+  transform: translateY(14px) scale(0.975);
+}
+
+html.flore-motion-ready .flore-reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+/* Once revealed, clear delay so hover transitions stay snappy */
+html.flore-motion-ready .flore-reveal.is-settled {
+  transition-delay: 0ms;
+}
+
+/* Flower divider subtle reveal */
+.divider-flower::before,
+.divider-flower::after {
+  transition: transform 0.7s var(--flore-ease-out), opacity 0.7s ease;
+}
+
+html.flore-motion-ready .section-header.flore-reveal .divider-flower::before {
+  transform: scaleX(0);
+  transform-origin: right center;
+}
+
+html.flore-motion-ready .section-header.flore-reveal .divider-flower::after {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+html.flore-motion-ready .section-header.flore-reveal.is-revealed .divider-flower::before,
+html.flore-motion-ready .section-header.flore-reveal.is-revealed .divider-flower::after {
+  transform: scaleX(1);
+}
+
+.divider-flower i {
+  display: inline-block;
+  animation: floreBloomBreathe 5.5s ease-in-out infinite;
+}
+
+@keyframes floreBloomBreathe {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.1) rotate(6deg); }
+}
+
+/* Newly rendered product cards (e.g. Shop filter/sort updates) */
+@keyframes floreCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+html.flore-motion-ready .flore-card-enter {
+  animation: floreCardFadeIn 0.48s var(--flore-ease-out) var(--flore-delay, 0ms) both;
+}
+
+/* ===================================================================
+   5. PRODUCT & CARD HOVER EFFECTS
+   =================================================================== */
+
+.product-card {
+  transition:
+    transform 0.45s var(--flore-ease-out),
+    box-shadow 0.45s var(--flore-ease-out),
+    border-color 0.45s var(--flore-ease-out);
+}
+
+.category-card,
+.feature-box,
+.testimonial-card,
+.journal-card,
+.vision-card,
+.value-card,
+.step-card,
+.contact-info-card,
+.flower-pick-card {
+  transition:
+    transform 0.42s var(--flore-ease-out),
+    box-shadow 0.42s var(--flore-ease-out),
+    border-color 0.42s var(--flore-ease-out);
+}
+
+/* Keep card body solidly above slightly zoomed sibling images (e.g. journal-card) */
+.journal-card-body {
+  position: relative;
+  z-index: 1;
+  background-color: var(--color-white);
+}
+
+.journal-card-image {
+  transition: transform 0.7s var(--flore-ease-out);
+  will-change: transform;
+}
+
+.product-card-image {
+  transition: transform 0.7s var(--flore-ease-out);
+}
+
+.category-card-img {
+  transition: transform 0.7s var(--flore-ease-out);
+}
+
+.about-img-frame img,
+.detail-gallery-main img,
+.preview-image-wrap img,
+.flower-pick-img,
+.custom-flower-row-thumb,
+.author-avatar {
+  transition: transform 0.65s var(--flore-ease-out);
+}
+
+.promo-grid > div:last-child img {
+  transition: transform 0.7s var(--flore-ease-out), box-shadow 0.5s var(--flore-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: var(--flore-shadow-card-hover);
+    border-color: rgba(217, 167, 181, 0.5);
+  }
+
+  .product-card:hover .product-card-image {
+    transform: scale(1.06);
+  }
+
+  .category-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: var(--flore-shadow-card-hover);
+  }
+
+  .category-card--photo:hover .category-card-img {
+    transform: scale(1.065);
+  }
+
+  .journal-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--flore-shadow-soft-hover);
+    border-color: rgba(217, 167, 181, 0.42);
+  }
+
+  .journal-card:hover .journal-card-image {
+    transform: scale(1.055);
+  }
+
+  .feature-box:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--flore-shadow-soft-hover);
+  }
+
+  .feature-box:hover .feature-icon {
+    transform: scale(1.08);
+    background-color: var(--color-dusty-rose);
+    color: var(--color-white);
+  }
+
+  .testimonial-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--flore-shadow-soft-hover);
+    border-color: rgba(217, 167, 181, 0.4);
+  }
+
+  .testimonial-card:hover .author-avatar {
+    transform: scale(1.07);
+  }
+
+  .vision-card:hover,
+  .value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--flore-shadow-soft-hover);
+    border-color: rgba(217, 167, 181, 0.42);
+  }
+
+  .value-card:hover .value-number {
+    transform: scale(1.06);
+  }
+
+  .about-img-frame:hover img {
+    transform: scale(1.045);
+  }
+
+  .promo-grid > div:last-child img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
+  }
+
+  .detail-gallery-main:hover img {
+    transform: scale(1.035);
+  }
+
+  .flower-pick-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--flore-shadow-soft-hover);
+  }
+
+  .flower-pick-card:hover .flower-pick-img {
+    transform: scale(1.06);
+  }
+
+  .preview-image-wrap:hover img {
+    transform: scale(1.04);
+  }
+
+  .custom-flower-row:hover .custom-flower-row-thumb {
+    transform: scale(1.08);
+  }
+}
+
+.feature-icon,
+.value-number,
+.vision-icon {
+  transition: transform 0.38s var(--flore-ease-out), background-color 0.35s ease, color 0.35s ease;
+}
+
+.vision-card:hover .vision-icon {
+  transform: scale(1.07);
+}
+
+/* Product card title smooth color */
+.product-card-title {
+  transition: color 0.28s var(--flore-ease-out);
+}
+
+/* Wishlist heart pop */
+.product-card-wishlist-btn.is-popping i,
+#detail-wishlist-toggle-btn.is-popping i {
+  animation: floreHeartPop 0.42s var(--flore-ease-spring);
+}
+
+@keyframes floreHeartPop {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.38); }
+  65%  { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+/* ===================================================================
+   6. BUTTON INTERACTIONS (Hover Sheen, Tactile Press & Ripple)
+   =================================================================== */
+
+.btn {
+  transition:
+    background-color 0.3s var(--flore-ease-out),
+    color 0.3s var(--flore-ease-out),
+    border-color 0.3s var(--flore-ease-out),
+    box-shadow 0.32s var(--flore-ease-out),
+    transform 0.24s var(--flore-ease-out);
+}
+
+/* Subtle diagonal silk sheen on solid buttons */
+.btn-primary::before,
+.btn-secondary::before,
+.btn-whatsapp::before,
+.btn-dark::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.26) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  transition: left 0.65s var(--flore-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover::before,
+  .btn-secondary:hover::before,
+  .btn-whatsapp:hover::before,
+  .btn-dark:hover::before {
+    left: 140%;
+  }
+
+  .btn:hover i[class*="arrow-right"],
+  .category-link-btn:hover i[class*="arrow-right"],
+  .journal-readmore:hover i[class*="arrow-right"] {
+    transform: translateX(3px);
+  }
+
+  .btn:hover i[class*="arrow-left"] {
+    transform: translateX(-3px);
+  }
+}
+
+.btn i,
+.category-link-btn i,
+.journal-readmore i {
+  transition: transform 0.28s var(--flore-ease-out);
+}
+
+/* Tactile press feedback */
+.btn:active:not([disabled]),
+.variation-btn:active,
+.shop-cat-pill:active,
+.filter-toggle-btn:active,
+.complaint-cat-btn:active,
+.qty-btn:active,
+.hero-video-ctrl-btn:active,
+.back-to-top-btn:active,
+.floating-whatsapp-btn:active,
+.footer-social-btn:active {
+  transform: scale(0.96);
+}
+
+/* Soft click ripple ink */
+.flore-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.42);
+  transform: scale(0);
+  animation: floreRipple 0.58s var(--flore-ease-out) forwards;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn-outline .flore-ripple,
+.btn-outline-dark .flore-ripple,
+.shop-cat-pill:not(.active) .flore-ripple,
+.variation-btn .flore-ripple {
+  background-color: rgba(217, 167, 181, 0.28);
+}
+
+@keyframes floreRipple {
+  to {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* Gentle pulse halo on floating WhatsApp button */
+.floating-whatsapp-btn {
+  animation: floreWaPulse 4.2s ease-in-out infinite;
+}
+
+.floating-whatsapp-btn:hover {
+  animation: none;
+}
+
+@keyframes floreWaPulse {
+  0%, 72%, 100% {
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.42), 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+  84% {
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.48), 0 0 0 11px rgba(37, 211, 102, 0.14);
+  }
+  96% {
+    box-shadow: 0 6px 24px rgba(37, 211, 102, 0.42), 0 0 0 18px rgba(37, 211, 102, 0);
+  }
+}
+
+/* ===================================================================
+   7. FLOWER & PETAL DECORATIONS (Subtle, Non-Intrusive)
+   =================================================================== */
+
+.flore-petals-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Keep promo-banner & newsletter content strictly above decorative petals */
+.section-bg-blush,
+.newsletter-box,
+.page-header {
+  position: relative;
+}
+
+.section-bg-blush > .container,
+.newsletter-box > *:not(.flore-petals-layer),
+.promo-banner > .promo-grid {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-video-section .flore-petals-layer {
+  z-index: 1;
+}
+
+.hero-video-container {
+  z-index: 2;
+}
+
+.flore-petal {
+  position: absolute;
+  top: -36px;
+  left: var(--petal-x, 50%);
+  width: var(--petal-size, 14px);
+  height: calc(var(--petal-size, 14px) * 1.32);
+  border-radius: 68% 32% 62% 38% / 60% 42% 58% 40%;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    var(--petal-color, rgba(217, 167, 181, 0.58)) 55%,
+    var(--petal-color-deep, rgba(194, 135, 151, 0.42)) 100%
+  );
+  opacity: 0;
+  box-shadow: 0 2px 6px rgba(194, 135, 151, 0.14);
+  animation:
+    florePetalFall var(--petal-duration, 16s) linear var(--petal-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.flore-petal--sage {
+  --petal-color: rgba(168, 182, 160, 0.48);
+  --petal-color-deep: rgba(142, 158, 134, 0.34);
+  border-radius: 80% 18% 78% 20% / 76% 24% 76% 24%;
+}
+
+.flore-petal--blush {
+  --petal-color: rgba(248, 224, 231, 0.72);
+  --petal-color-deep: rgba(217, 167, 181, 0.46);
+}
+
+.flore-petal--rose {
+  --petal-color: rgba(217, 167, 181, 0.52);
+  --petal-color-deep: rgba(194, 135, 151, 0.36);
+}
+
+@keyframes florePetalFall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.55);
+  }
+  50% {
+    transform: translate3d(var(--petal-sway, 28px), 46vh, 0) rotate(130deg);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.48);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--petal-sway, 28px) * -0.6), 92vh, 0) rotate(260deg);
+  }
+}
+
+/* Contained variant for smaller sections (cards, banners, headers) */
+.flore-petals-layer--contained .flore-petal {
+  animation-name: florePetalDrift;
+}
+
+@keyframes florePetalDrift {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+  }
+  18% {
+    opacity: var(--petal-opacity, 0.48);
+  }
+  55% {
+    transform: translate3d(var(--petal-sway, 22px), 160px, 0) rotate(110deg);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.42);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--petal-sway, 22px) * -0.5), 320px, 0) rotate(220deg);
+  }
+}
+
+/* Reduce petal count gently on mobile for crisp performance */
+@media (max-width: 768px) {
+  .flore-petal:nth-child(n+4) {
+    display: none;
+  }
+}
+
+/* ===================================================================
+   8. INTERACTIVE PANELS, MODALS, TABS & FAQ
+   =================================================================== */
+
+/* Filter panel smooth reveal on shop.html */
+.shop-filter-panel.is-open {
+  animation: florePanelOpen 0.36s var(--flore-ease-out) both;
+}
+
+@keyframes florePanelOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Product detail tab panel fade */
+.tab-content-panel.active {
+  animation: floreTabFade 0.38s var(--flore-ease-out) both;
+}
+
+@keyframes floreTabFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* FAQ answer gentle unfold */
+.faq-item.is-open .faq-answer {
+  animation: floreTabFade 0.32s var(--flore-ease-out) both;
+}
+
+/* Modals soft pop-in */
+.wishlist-modal-backdrop .wishlist-modal-box,
+.article-modal-backdrop .article-modal-box {
+  transform: translateY(14px) scale(0.98);
+  transition: transform 0.34s var(--flore-ease-out);
+}
+
+.wishlist-modal-backdrop.is-open .wishlist-modal-box,
+.article-modal-backdrop.is-open .article-modal-box {
+  transform: translateY(0) scale(1);
+}
+
+/* Custom Bouquet flower row entrance */
+.custom-flower-row {
+  animation: floreCardFadeIn 0.38s var(--flore-ease-out) both;
+}
+
+/* Confirmation success badge soft bloom */
+.confirmation-badge-success {
+  animation: floreSuccessBloom 0.72s var(--flore-ease-spring) 0.15s both;
+}
+
+@keyframes floreSuccessBloom {
+  0%   { opacity: 0; transform: scale(0.5); }
+  65%  { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Smooth footer link hover */
+.footer-link {
+  transition: color 0.25s var(--flore-ease-out), padding-left 0.25s var(--flore-ease-out);
+}
+
+.footer-social-btn {
+  transition:
+    background-color 0.28s var(--flore-ease-out),
+    color 0.28s var(--flore-ease-out),
+    transform 0.3s var(--flore-ease-spring);
+}
+
+.footer-social-btn:hover {
+  transform: translateY(-3px) scale(1.06);
+}
+
+/* Subtle cart table row hover */
+.cart-table tbody tr {
+  transition: background-color 0.25s var(--flore-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cart-table tbody tr:hover {
+    background-color: #FDF9FA;
+  }
+}
+
+/* Subtle focus glow enhancement */
+.form-control {
+  transition:
+    border-color 0.25s var(--flore-ease-out),
+    box-shadow 0.25s var(--flore-ease-out),
+    background-color 0.25s ease;
+}
+
+/* ===================================================================
+   9. ACCESSIBILITY: RESPECT REDUCED MOTION
+   =================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .flore-petals-layer,
+  .flore-page-veil,
+  .flore-scroll-progress,
+  .flore-ripple {
+    display: none !important;
+  }
+
+  html.flore-motion-ready .flore-reveal,
+  html.flore-motion-ready .hero-video-content .hero-label,
+  html.flore-motion-ready .hero-video-content .hero-title,
+  html.flore-motion-ready .hero-video-content .hero-description,
+  html.flore-motion-ready .hero-video-content .hero-buttons,
+  html.flore-motion-ready .hero-video-content .hero-stats,
+  html.flore-motion-ready .hero-video-controls,
+  html.flore-motion-ready .hero-section .hero-label,
+  html.flore-motion-ready .hero-section .hero-title,
+  html.flore-motion-ready .hero-section .hero-description,
+  html.flore-motion-ready .hero-section .hero-buttons,
+  html.flore-motion-ready .hero-section .hero-stats,
+  html.flore-motion-ready .hero-main-image,
+  html.flore-motion-ready .page-header .section-subtitle,
+  html.flore-motion-ready .page-header .page-title,
+  html.flore-motion-ready .page-header .breadcrumb,
+  .mobile-nav-backdrop .mobile-nav-link {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .floating-whatsapp-btn,
+  .divider-flower i,
+  .hero-floating-card,
+  .hero-floating-badge {
+    animation: none !important;
+  }
+}
